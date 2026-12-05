@@ -2392,7 +2392,7 @@ window.__ModuleLoader__.load({
 			// 无条件保留。改动需刷新页面生效（Typert Remote 仅请求/响应，无推送通道）。
 			var sidebarEnabled = true;
 			try {
-				var sidebarSnapshot = await remote.getSettings();
+				var sidebarSnapshot = unwrap(await remote.getSettings());
 				sidebarEnabled = sidebarSnapshot.config.sidebarEntryEnabled !== false;
 			} catch (error) {
 				sidebarEnabled = true; // 快照读取失败按 schema 默认值（开）兜底
