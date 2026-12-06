@@ -619,6 +619,14 @@ export function logMetaEvent(selfId: string, event: OneBotEvent, minLevel: Confi
 export function apply(ctx: Context, config: Config): void {
   // D4a: honor the deprecated config names before any consumer reads them.
   config = resolveDeprecatedConfig(config)
+  // #72: the reverse-mode accessToken guard must run synchronously in apply —
+  // an async-effect rejection is swallowed by cordis (fiber stays ACTIVE), so
+  // a reverse + empty-token mount used to show ACTIVE with no WS server up.
+  // Throwing here puts the plugin into the failed state, visible in plugin
+  // management. startReverseServer keeps its own guard (defensive double-check).
+  if (config.mode === 'reverse' && config.accessToken === '') {
+    throw new Error('dsh-onebot: reverse mode requires a non-empty accessToken')
+  }
   // T6 (PR port faceStyle)：[CQ:face] 呈现风格是模块级解析行为（cq.ts
   // faceToEmoji），apply 时接线一次；非法值由 setFaceStyle 回落 'name'。
   setFaceStyle(config.faceStyle)

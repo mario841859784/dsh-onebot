@@ -14,7 +14,7 @@ import { apply, Config, name, defaultMediaDir } from '../src/index.js'
  */
 const bridgeDepsCaptured = vi.hoisted(() => [] as Array<{ config?: { monoFamilies?: readonly string[] } }>)
 /** Issue #37: start/stop call counters so the failure-rollback is observable. */
-const bridgeLifecycle = vi.hoisted(() => ({ startCalls: 0, stopCalls: 0 }))
+const bridgeLifecycle = vi.hoisted(() => ({ startCalls: 0, stopCalls: 0, failStart: false }))
 vi.mock('../src/bridge.js', () => ({
   ChatBridge: class {
     constructor(deps: { config?: { monoFamilies?: readonly string[] } }) {
@@ -22,6 +22,7 @@ vi.mock('../src/bridge.js', () => ({
     }
     start(): void {
       bridgeLifecycle.startCalls++
+      if (bridgeLifecycle.failStart) throw new Error('bridge start failure')
     }
     async stop(): Promise<void> {
       bridgeLifecycle.stopCalls++
@@ -242,28 +243,64 @@ describe('plugin entry', () => {
     const logSpy = vi.spyOn(console, 'log').mockImplementation(() => undefined)
     bridgeLifecycle.startCalls = 0
     bridgeLifecycle.stopCalls = 0
+    // #72 后 reverse + 空 accessToken 在 apply 同步段即抛、到不了 effect；
+    // 本用例仍要验证 async effect 内失败的回滚链路，改由 mock 的 bridge.start()
+    // 抛错触发（失败发生在 bridge.start 之后，unwind 语义不变）。
+    bridgeLifecycle.failStart = true
     try {
       const effectSpy = vi.spyOn(ctx as { effect: (cb: () => unknown, label?: string) => unknown }, 'effect')
-      // Reverse mode (T5 前默认) + 空 accessToken 使 connection.start() 在
-      // async effect 内同步抛错；T5 默认翻转为 forward 后显式钉回该失败路径。
-      apply(ctx as never, Config({ mediaDir, port: 0, mode: 'reverse', accessToken: '', botQQ: '10002', sttEnabled: false, sensitivePatterns: [] }))
+      apply(ctx as never, Config({ mediaDir, port: 0, mode: 'reverse', accessToken: 'test-token', botQQ: '10002', sttEnabled: false, sensitivePatterns: [] }))
       const effect = effectSpy.mock.results[0]?.value as { then: (onFulfilled?: unknown, onRejected?: (error: unknown) => unknown) => unknown }
       await expect(new Promise((resolve, reject) => {
         effect.then(resolve, reject)
-      })).rejects.toThrow('reverse mode requires a non-empty accessToken')
+      })).rejects.toThrow('bridge start failure')
       // The failure is surfaced through the plugin log, not swallowed.
       const errorLine = errorSpy.mock.calls.map(call => String(call[0])).join('\n')
       expect(errorLine).toContain('dsh-onebot 启动失败')
-      expect(errorLine).toContain('reverse mode requires a non-empty accessToken')
+      expect(errorLine).toContain('bridge start failure')
       // The already-started bridge was rolled back.
       expect(bridgeLifecycle.startCalls).toBe(1)
       expect(bridgeLifecycle.stopCalls).toBe(1)
       // And the plugin never claims to be mounted.
       expect(logSpy.mock.calls.some(call => String(call[0]).includes('mounted'))).toBe(false)
     } finally {
+      bridgeLifecycle.failStart = false
       errorSpy.mockRestore()
       logSpy.mockRestore()
     }
+  })
+
+  it('#72: reverse mode with an empty accessToken throws synchronously in apply, before the lifecycle effect', () => {
+    const mediaDir = mkdtempSync(join(tmpdir(), 'onebot-plugin-'))
+    const { ctx } = makeCtx()
+    const effectSpy = vi.spyOn(ctx as { effect: (cb: () => unknown, label?: string) => unknown }, 'effect')
+    expect(() => apply(ctx as never, Config({ mediaDir, port: 0, mode: 'reverse', accessToken: '', botQQ: '10002', sttEnabled: false, sensitivePatterns: [] })))
+      .toThrow('dsh-onebot: reverse mode requires a non-empty accessToken')
+    // The guard sits in apply's sync part: the effect is never even registered,
+    // so cordis cannot swallow the failure — the plugin lands in the failed state.
+    expect(effectSpy).not.toHaveBeenCalled()
+  })
+
+  it('#72: forward mode is unaffected — no throw even with an empty accessToken', async () => {
+    const mediaDir = mkdtempSync(join(tmpdir(), 'onebot-plugin-'))
+    const { ctx } = makeCtx()
+    const effectSpy = vi.spyOn(ctx as { effect: (cb: () => unknown, label?: string) => unknown }, 'effect')
+    // 死端口出站 URL：保持离线确定性（connection.spec 同款做法），连接失败
+    // 走异步重连路径，不影响本用例断言的「apply 不抛」。
+    expect(() => apply(ctx as never, Config({ mediaDir, port: 0, mode: 'forward', url: 'ws://127.0.0.1:1', accessToken: '', botQQ: '10002', sttEnabled: false, sensitivePatterns: [] })))
+      .not.toThrow()
+    const disposer = effectSpy.mock.results[0].value as () => Promise<void>
+    await disposer()
+  })
+
+  it('#72: reverse mode with a valid accessToken does not throw', async () => {
+    const mediaDir = mkdtempSync(join(tmpdir(), 'onebot-plugin-'))
+    const { ctx } = makeCtx()
+    const effectSpy = vi.spyOn(ctx as { effect: (cb: () => unknown, label?: string) => unknown }, 'effect')
+    expect(() => apply(ctx as never, Config({ mediaDir, port: 0, mode: 'reverse', accessToken: 'test-token', botQQ: '10002', sttEnabled: false, sensitivePatterns: [] })))
+      .not.toThrow()
+    const disposer = effectSpy.mock.results[0].value as () => Promise<void>
+    await disposer()
   })
 
   it('derives a sensible default media dir', () => {
