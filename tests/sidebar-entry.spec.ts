@@ -45,14 +45,15 @@ function loadClientModule(): Record<string, unknown> {
 const client = loadClientModule()
 
 /** apply 桩 ctx：捕获 inject/register/effect，remote 按给定快照（或错误）应答。 */
-function runApply(config: Record<string, unknown> | Error) {
+function runApply(config: Record<string, unknown> | Error | null) {
   const injected: string[] = []
   const registered: Array<{ descriptor: Record<string, unknown>; render: unknown }> = []
   const effectLabels: string[] = []
   const remote = {
     getSettings: async () => {
       if (config instanceof Error) throw config
-      return { revision: 1, entryActive: true, config, secrets: [], groups: [], effect: 'restart' }
+      if (config === null) return { ok: false, error: { message: 'remote unavailable' } }
+      return { ok: true, value: { revision: 1, entryActive: true, config, secrets: [], groups: [], effect: 'restart' } }
     },
   }
   const ctx = {
@@ -124,11 +125,17 @@ describe('T11 侧边栏入口 — 开关关与兜底', () => {
     expect(result.injected).toEqual(['plugins.bundle.config'])
     expect(registeredOf(result, 'main')).toHaveLength(0)
     expect(registeredOf(result, 'sidebar.panellist')).toHaveLength(0)
-    expect(registeredOf(result, 'plugins.bundle.config')).toHaveLength(1)
+    const settingsSlots = registeredOf(result, 'plugins.bundle.config')
+    expect(settingsSlots).toHaveLength(1)
+    const element = (settingsSlots[0].render as (props: Record<string, unknown>) => StubElement)({})
+    expect(element.type).toBe(client.OnebotSettingsPanel)
   })
 
-  it('getSettings 抛错：按 schema 默认值（开）兜底，两侧成对注册', async () => {
-    const result = await runApply(new Error('remote unavailable'))
+  it.each([
+    ['返回错误', null],
+    ['抛错', new Error('remote unavailable')],
+  ] as const)('getSettings %s：按 schema 默认值（开）兜底，两侧成对注册', async (_label, failure) => {
+    const result = await runApply(failure)
     expect(result.injected).toContain('main')
     expect(result.injected).toContain('sidebar.panellist')
     expect(registeredOf(result, 'main')[0].descriptor.key).toBe(registeredOf(result, 'sidebar.panellist')[0].descriptor.id)
