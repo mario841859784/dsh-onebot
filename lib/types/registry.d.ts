@@ -222,6 +222,11 @@ export declare class ChatRegistry {
     /** Per-chat switchable retired sessions (/session history), newest first. */
     private switchableByChat;
     private mappingSaveTimer;
+    /** #56: snapshot of chat-sessions.json at the last load/save so saveMapping
+     * can detect out-of-band user edits, preserve untouched disk entries, warn,
+     * and retain a .bak copy before writing. */
+    private lastSyncedMapping;
+    private lastSyncedMappingRaw;
     /** Resolves once the on-disk chat mapping has been loaded (wired by the bridge's start()). */
     mappingLoaded: Promise<void>;
     constructor(deps: RegistryDeps);
@@ -301,6 +306,13 @@ export declare class ChatRegistry {
      * chat: the normal save path covers it. */
     noteWorkspaceOverride(chatId: ChatId): void;
     saveMapping(): Promise<void>;
+    /** #56: read the current on-disk mapping before writing, detect external
+     * user edits against lastSyncedMappingRaw, preserve a .bak copy when disk
+     * diverged, and merge by chatId so untouched hand-edits survive saves. */
+    private mergeWithDiskMapping;
+    /** #56: retain a .bak copy of chat-sessions.json before overwriting an
+     * externally-modified file (mirrors quarantineCorruptMapping COPYFILE_EXCL). */
+    private backupMappingBeforeOverwrite;
     saveMappingDebounced(): void;
     /** B8c: dispose chats whose last activity is older than chatIdleEvictDays
      * (0 disables; default 7). Called before each inbound message: the session
