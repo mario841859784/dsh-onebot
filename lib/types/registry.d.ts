@@ -203,6 +203,16 @@ export declare function findLatestSessionForChat(sessionsRoot: string, sessionId
  * and the shared create/resume assembly. Created by the ChatBridge
  * constructor; the bridge delegates its same-name registry methods here.
  */
+/** #62: detect non-transient host write-handle ownership conflict. */
+export declare function isWriteHandleOwnedError(error: unknown): boolean;
+/** #62: thrown when resuming a mapped/evicted session fails because another
+ * instance still holds its write handle — prevents silent retire + fork and
+ * lets the bridge surface a rate-limited user-visible notice. */
+export declare class SessionWriteHandleOwnedError extends Error {
+    readonly chatId: ChatId;
+    readonly sessionId: string;
+    constructor(chatId: ChatId, sessionId: string, cause: unknown);
+}
 export declare class ChatRegistry {
     private readonly deps;
     /** Live chats by chat id. */

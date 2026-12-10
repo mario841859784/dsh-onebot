@@ -308,6 +308,28 @@ export async function findLatestSessionForChat(
  * and the shared create/resume assembly. Created by the ChatBridge
  * constructor; the bridge delegates its same-name registry methods here.
  */
+/** #62: detect non-transient host write-handle ownership conflict. */
+export function isWriteHandleOwnedError(error: unknown): boolean {
+  return /already owned by an active write handle/i.test(describeError(error))
+}
+
+/** #62: thrown when resuming a mapped/evicted session fails because another
+ * instance still holds its write handle — prevents silent retire + fork and
+ * lets the bridge surface a rate-limited user-visible notice. */
+export class SessionWriteHandleOwnedError extends Error {
+  readonly chatId: ChatId
+  readonly sessionId: string
+  constructor(chatId: ChatId, sessionId: string, cause: unknown) {
+    super(
+      'session ' + sessionId + ' for ' + chatId + ' is already owned by an active write handle',
+      { cause },
+    )
+    this.name = 'SessionWriteHandleOwnedError'
+    this.chatId = chatId
+    this.sessionId = sessionId
+  }
+}
+
 export class ChatRegistry {
   private readonly deps: RegistryDeps
   /** Live chats by chat id. */
@@ -491,6 +513,10 @@ export class ChatRegistry {
           this.evictedChats.delete(chatId)
           return resumed
         } catch (error) {
+          if (isWriteHandleOwnedError(error)) {
+            this.deps.log('error', 'resume of ' + chatId + ' @ ' + evicted.session + ' blocked because another instance owns its write handle (mapping kept, not retiring; restart the DSH host): ' + describeError(error))
+            throw new SessionWriteHandleOwnedError(chatId, evicted.session, error)
+          }
           this.retireSession(evicted.session)
           // T3-R2: mirror the blocked-snapshot fast path above — the failed
           // resume retires the session but must not lose the snapshot's
@@ -690,7 +716,10 @@ export class ChatRegistry {
         // path; a retry that fails again takes the existing retire +
         // fresh-create fallback there. Only a session the persistence layer
         // no longer knows about is retired here (the old behavior).
-        if (await this.hasPersistedLog(makeSessionId(sessionId))) {
+        if (isWriteHandleOwnedError(error)) {
+          this.evictedChats.set(chatId, typeof entry === 'object' && entry !== null ? entry : { session: sessionId })
+          this.deps.log('error', 'resume failed for ' + chatId + ' @ ' + sessionId + ' (session write handle is already owned by another instance; mapping kept, restart the DSH host to recover): ' + describeError(error))
+        } else if (await this.hasPersistedLog(makeSessionId(sessionId))) {
           this.evictedChats.set(chatId, typeof entry === 'object' && entry !== null ? entry : { session: sessionId })
           this.deps.log('warn', 'resume failed for ' + chatId + ' @ ' + sessionId + ' (session log still on disk; mapping kept for a retry on the next message): ' + describeError(error))
         } else {

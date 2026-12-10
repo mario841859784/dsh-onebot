@@ -351,10 +351,6 @@ export interface BridgeDeps {
     /** Log line callback (level, message). */
     log(level: 'info' | 'warn' | 'error' | 'debug', message: string): void;
 }
-/**
- * Bridge between OneBot events and dsh agents. Create via the constructor and
- * call start() from the plugin's effect; call stop() on disposal.
- */
 export declare class ChatBridge {
     private readonly deps;
     /** Outbound pipeline (D1-PR2): the same-name bridge methods below delegate here. */
@@ -418,6 +414,8 @@ export declare class ChatBridge {
      * running turn (one notice per turn; cleared at turn/end and on chat
      * removal — bounded by the chat population). */
     private readonly queueNoticeChats;
+    /** #62: per-chat last-sent timestamp for WRITE_HANDLE_OWNED_NOTICE. */
+    private readonly writeHandleNoticeAt;
     /** T2-B2: the chat's outstanding ask_user_question batch, keyed by chat id
      * (memory only — a restart loses it and the model re-asks). Populated from
      * the card relay's onQuestionCall, consumed by interceptQuestionAnswer,

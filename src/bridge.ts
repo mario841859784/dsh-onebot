@@ -40,7 +40,7 @@ import { OutboundPipeline } from './outbound.js'
 // 群聊旁观 (#58)：未通过 @ 门控的群消息进旁听缓冲，规则触发回顾回合。
 import { BystanderTracker, BYSTANDER_DEFAULTS, type BystanderSettings } from './bystander.js'
 import type { ForwardNodeInput, OutboundSegment, SendOptions } from './outbound.js'
-import { ChatRegistry } from './registry.js'
+import { ChatRegistry, SessionWriteHandleOwnedError } from './registry.js'
 import type { ChatAgent } from './registry.js'
 import { InboundPipeline, normalizeOneBot11 } from './inbound.js'
 import type { InboundMessageInfo, NormalizedInbound, QuotedMessageData } from './inbound.js'
@@ -378,6 +378,11 @@ export interface BridgeDeps {
  * Bridge between OneBot events and dsh agents. Create via the constructor and
  * call start() from the plugin's effect; call stop() on disposal.
  */
+/** #62: rate limit and user-visible message when a session write handle is
+ * held by another instance (e.g. after hot reload). */
+const WRITE_HANDLE_NOTICE_COOLDOWN_MS = 5 * 60 * 1000
+const WRITE_HANDLE_OWNED_NOTICE = '当前会话正被另一个实例占用，为避免丢失上下文未新建会话，请重启 DSH 宿主后再试。'
+
 export class ChatBridge {
   private readonly deps: BridgeDeps
   /** Outbound pipeline (D1-PR2): the same-name bridge methods below delegate here. */
@@ -441,6 +446,8 @@ export class ChatBridge {
    * running turn (one notice per turn; cleared at turn/end and on chat
    * removal — bounded by the chat population). */
   private readonly queueNoticeChats = new Set<ChatId>()
+  /** #62: per-chat last-sent timestamp for WRITE_HANDLE_OWNED_NOTICE. */
+  private readonly writeHandleNoticeAt = new Map<ChatId, number>()
   /** T2-B2: the chat's outstanding ask_user_question batch, keyed by chat id
    * (memory only — a restart loses it and the model re-asks). Populated from
    * the card relay's onQuestionCall, consumed by interceptQuestionAnswer,
@@ -802,6 +809,18 @@ export class ChatBridge {
     } catch (error) {
       scope?.emit('dispatch', { ok: false, reason: '入站处理失败: ' + describeError(error) })
       this.deps.log('error', 'inbound handling failed: ' + describeError(error) + errorStack(error))
+      if (error instanceof SessionWriteHandleOwnedError) {
+        const now = Date.now()
+        const lastAt = this.writeHandleNoticeAt.get(error.chatId) ?? 0
+        if (now - lastAt >= WRITE_HANDLE_NOTICE_COOLDOWN_MS) {
+          this.writeHandleNoticeAt.set(error.chatId, now)
+          try {
+            await this.sendMsg(error.chatId, [{ type: 'text', data: { text: WRITE_HANDLE_OWNED_NOTICE } }], {})
+          } catch (sendError) {
+            this.deps.log('warn', 'write-handle notice send failed for ' + error.chatId + ': ' + describeError(sendError))
+          }
+        }
+      }
     } finally {
       session?.end()
     }
