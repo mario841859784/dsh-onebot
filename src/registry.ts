@@ -327,6 +327,11 @@ export class ChatRegistry {
   /** Per-chat switchable retired sessions (/session history), newest first. */
   private switchableByChat = new Map<ChatId, SwitchableSession[]>()
   private mappingSaveTimer: ReturnType<typeof setTimeout> | undefined
+  /** #56: snapshot of chat-sessions.json at the last load/save so saveMapping
+   * can detect out-of-band user edits, preserve untouched disk entries, warn,
+   * and retain a .bak copy before writing. */
+  private lastSyncedMapping: Record<string, string | PersistedChatSettings> = {}
+  private lastSyncedMappingRaw: string | undefined
   /** Resolves once the on-disk chat mapping has been loaded (wired by the bridge's start()). */
   mappingLoaded: Promise<void> = Promise.resolve()
 
@@ -615,6 +620,8 @@ export class ChatRegistry {
       return
     }
     const mapping = parsed as Record<string, string | PersistedChatSettings>
+    this.lastSyncedMappingRaw = content
+    this.lastSyncedMapping = { ...mapping }
     this.deps.log('debug', 'mapping file has ' + Object.keys(mapping).length + ' chat(s)')
     // #61 建议 2（启动恢复会话开关）：startupResumeEnabled=false 时启动完全跳过
     // resume——不 resume、不 retire、不把 mapping 条目停入 evictedChats 作重试
@@ -874,9 +881,112 @@ export class ChatRegistry {
         if (settings.interimOverride === undefined && settings.goal === undefined && (settings.workspacePath === undefined || settings.workspacePath === '') && (settings.silentUntil === undefined || settings.silentUntil <= Date.now())) continue
         mapping[chatId] = persistEntry(makeSessionId(sessionIdForChat(chatId)), settings.interimOverride, settings.goal, settings.workspacePath, settings.silentUntil)
       }
-      await writeFile(this.mappingPath(), JSON.stringify(mapping, null, 2), 'utf8')
+      const merged = await this.mergeWithDiskMapping(mapping)
+      const serialized = JSON.stringify(merged, null, 2)
+      await writeFile(this.mappingPath(), serialized, 'utf8')
+      this.lastSyncedMappingRaw = serialized
+      this.lastSyncedMapping = { ...merged }
     } catch (error) {
       this.deps.log('warn', 'mapping save failed: ' + describeError(error))
+    }
+  }
+
+  /** #56: read the current on-disk mapping before writing, detect external
+   * user edits against lastSyncedMappingRaw, preserve a .bak copy when disk
+   * diverged, and merge by chatId so untouched hand-edits survive saves. */
+  private async mergeWithDiskMapping(
+    memMapping: Record<string, string | PersistedChatSettings>,
+  ): Promise<Record<string, string | PersistedChatSettings>> {
+    let diskRaw: string | undefined
+    try {
+      diskRaw = await readFile(this.mappingPath(), 'utf8')
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException)?.code !== 'ENOENT') {
+        this.deps.log('warn', 'mapping pre-save read failed; writing memory snapshot: ' + describeError(error))
+      }
+      return memMapping
+    }
+    let diskParsed: unknown
+    try {
+      diskParsed = JSON.parse(diskRaw) as unknown
+    } catch (error) {
+      this.deps.log('warn', 'mapping on disk is unparseable before save; backing up to .bak before writing: ' + describeError(error))
+      await this.backupMappingBeforeOverwrite()
+      return memMapping
+    }
+    if (diskParsed === null || typeof diskParsed !== 'object' || Array.isArray(diskParsed)) {
+      this.deps.log('warn', 'mapping on disk is not a JSON object before save; backing up to .bak before writing')
+      await this.backupMappingBeforeOverwrite()
+      return memMapping
+    }
+    const diskMapping = diskParsed as Record<string, string | PersistedChatSettings>
+    const externalModified = this.lastSyncedMappingRaw === undefined
+      ? Object.keys(diskMapping).length > 0
+      : diskRaw !== this.lastSyncedMappingRaw
+
+    const canonical = (v: string | PersistedChatSettings | undefined): string =>
+      v === undefined ? '' : JSON.stringify(v)
+
+    const merged: Record<string, string | PersistedChatSettings> = {}
+    const preservedDiskOnly: string[] = []
+    const keptDiskEdits: string[] = []
+    const conflictMemoryWins: string[] = []
+
+    const allKeys = new Set<string>([...Object.keys(diskMapping), ...Object.keys(memMapping)])
+    for (const chatId of allKeys) {
+      const diskVal = diskMapping[chatId]
+      const memVal = memMapping[chatId]
+      const lastVal = this.lastSyncedMapping[chatId]
+      if (diskVal !== undefined && memVal === undefined) {
+        // Keep disk-only keys that were added or modified externally; if the
+        // disk still holds our exact lastSyncedMapping value, the plugin
+        // intentionally removed the entry (e.g. healSessionCollision / resetChat).
+        const wasKnownUnchanged = lastVal !== undefined && canonical(diskVal) === canonical(lastVal)
+        if (!wasKnownUnchanged) {
+          merged[chatId] = diskVal
+          if (externalModified) preservedDiskOnly.push(chatId)
+        }
+      } else if (diskVal === undefined && memVal !== undefined) {
+        merged[chatId] = memVal
+      } else if (diskVal !== undefined && memVal !== undefined) {
+        const diskChanged = canonical(diskVal) !== canonical(lastVal)
+        const memChanged = canonical(memVal) !== canonical(lastVal)
+        if (diskChanged && !memChanged) {
+          merged[chatId] = diskVal
+          keptDiskEdits.push(chatId)
+        } else if (diskChanged && memChanged) {
+          merged[chatId] = memVal
+          conflictMemoryWins.push(chatId)
+        } else {
+          merged[chatId] = memVal
+        }
+      }
+    }
+
+    if (externalModified) {
+      await this.backupMappingBeforeOverwrite()
+      const parts: string[] = []
+      if (preservedDiskOnly.length > 0) parts.push('preserved disk-only=' + preservedDiskOnly.join(','))
+      if (keptDiskEdits.length > 0) parts.push('kept disk edits=' + keptDiskEdits.join(','))
+      if (conflictMemoryWins.length > 0) parts.push('memory won conflicts=' + conflictMemoryWins.join(','))
+      this.deps.log(
+        'warn',
+        'mapping file was modified externally before save; backed up to .bak and merged' +
+          (parts.length > 0 ? ' (' + parts.join('; ') + ')' : ''),
+      )
+    }
+    return merged
+  }
+
+  /** #56: retain a .bak copy of chat-sessions.json before overwriting an
+   * externally-modified file (mirrors quarantineCorruptMapping COPYFILE_EXCL). */
+  private async backupMappingBeforeOverwrite(): Promise<void> {
+    try {
+      await copyFile(this.mappingPath(), this.mappingPath() + '.bak', constants.COPYFILE_EXCL)
+    } catch (copyError) {
+      if ((copyError as NodeJS.ErrnoException)?.code !== 'EEXIST') {
+        this.deps.log('warn', 'mapping .bak copy failed: ' + describeError(copyError))
+      }
     }
   }
 
