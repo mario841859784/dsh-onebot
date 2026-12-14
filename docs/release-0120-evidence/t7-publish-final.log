@@ -1,0 +1,122 @@
+# T7 publish 最终棒(2026-12-14 23:30, publish-final 委派自 lead; tree-db24e1b038d16305, task t7-release)
+# 发布对象 commit e27ba1b(chore(release): 0.12.0), 隔离 worktree /tmp/dsh-release-0120(--detach), node_modules 复制自主树(不 npm install)
+# 门1 build: DSH_ROOT=/vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules ./scripts/build.sh => BUILD_RC=0
+# 门2 pack: npm pack --dry-run => total files 95, 无 .bak、无 dsh.plugin.json, shasum 8f90f8f2deeb278d7293100330a641e3ac5187ac, 472.4 kB
+# 门3 whoami: set -a; source /vol2/@appshare/Harness/workspace/project1/.secrets/dsh-release-tokens.env; set +a + 临时 /tmp/npmrc-pub => mario841859784(通过)
+# 结果: PUBLISH_RC=1, E403 E_STAGE_REQUIRED(非 2FA/OTP 类); 临时 npmrc 发布后立即删除; token 泄漏扫描 0 命中
+# 结论: 第三枚 token 具备 bypass-2FA(过了 2FA 关), 但 npm 将 bypass-2FA granular token 限制为仅能 staging 区发布 —— 直接 publish 被拒
+
+npm notice
+npm notice package: dsh-onebot-qq@0.12.0
+npm notice Tarball Contents
+npm notice 1.5kB LICENSE
+npm notice 72.4kB README.en.md
+npm notice 65.8kB README.md
+npm notice 2.0kB cordis.patch.yml
+npm notice 2.8kB lib/ask-foreground.js
+npm notice 10.0kB lib/ask-tool.js
+npm notice 85.8kB lib/bridge.js
+npm notice 9.2kB lib/bystander.js
+npm notice 6.0kB lib/card-relay.js
+npm notice 7.1kB lib/chat-tails.js
+npm notice 11.5kB lib/chat.js
+npm notice 170.9kB lib/client.js
+npm notice 73.1kB lib/commands.js
+npm notice 31.2kB lib/connection.js
+npm notice 22.3kB lib/cq.js
+npm notice 23.4kB lib/deferred.js
+npm notice 1.2kB lib/errors.js
+npm notice 6.8kB lib/gif-sheet.js
+npm notice 14.8kB lib/health.js
+npm notice 6.6kB lib/image-shrink.js
+npm notice 7.6kB lib/inbound-queue.js
+npm notice 46.5kB lib/inbound.js
+npm notice 51.3kB lib/index.js
+npm notice 10.7kB lib/inject.js
+npm notice 16.5kB lib/interim.js
+npm notice 26.0kB lib/media.js
+npm notice 14.6kB lib/napcat-api.js
+npm notice 827B lib/notices.js
+npm notice 42.9kB lib/outbound.js
+npm notice 2.4kB lib/poke.js
+npm notice 3.3kB lib/prompt-setup.js
+npm notice 12.8kB lib/prompt.js
+npm notice 7.7kB lib/qq-faces.js
+npm notice 2.5kB lib/question-answer.js
+npm notice 10.4kB lib/record.js
+npm notice 3.9kB lib/ref.js
+npm notice 70.9kB lib/registry.js
+npm notice 11.0kB lib/replay.js
+npm notice 36.5kB lib/settings-remote.js
+npm notice 4.6kB lib/split.js
+npm notice 15.1kB lib/stt.js
+npm notice 9.7kB lib/t2i/canvas.js
+npm notice 14.3kB lib/t2i/elements.js
+npm notice 12.9kB lib/t2i/fonts.js
+npm notice 3.8kB lib/t2i/index.js
+npm notice 7.5kB lib/t2i/measure.js
+npm notice 6.1kB lib/t2i/parser.js
+npm notice 27.3kB lib/tools.js
+npm notice 16.3kB lib/trace.js
+npm notice 2.9kB lib/types/ask-foreground.d.ts
+npm notice 4.9kB lib/types/ask-tool.d.ts
+npm notice 45.1kB lib/types/bridge.d.ts
+npm notice 4.9kB lib/types/bystander.d.ts
+npm notice 3.7kB lib/types/card-relay.d.ts
+npm notice 2.4kB lib/types/chat-tails.d.ts
+npm notice 9.7kB lib/types/chat.d.ts
+npm notice 56B lib/types/client.d.ts
+npm notice 15.1kB lib/types/commands.d.ts
+npm notice 8.0kB lib/types/connection.d.ts
+npm notice 6.0kB lib/types/cq.d.ts
+npm notice 9.4kB lib/types/deferred.d.ts
+npm notice 945B lib/types/errors.d.ts
+npm notice 1.4kB lib/types/gif-sheet.d.ts
+npm notice 4.3kB lib/types/health.d.ts
+npm notice 1.7kB lib/types/image-shrink.d.ts
+npm notice 4.8kB lib/types/inbound-queue.d.ts
+npm notice 17.9kB lib/types/inbound.d.ts
+npm notice 17.3kB lib/types/index.d.ts
+npm notice 4.8kB lib/types/inject.d.ts
+npm notice 11.0kB lib/types/interim.d.ts
+npm notice 6.8kB lib/types/media.d.ts
+npm notice 5.4kB lib/types/napcat-api.d.ts
+npm notice 1.4kB lib/types/notices.d.ts
+npm notice 18.8kB lib/types/outbound.d.ts
+npm notice 1.9kB lib/types/poke.d.ts
+npm notice 1.7kB lib/types/prompt-setup.d.ts
+npm notice 2.6kB lib/types/prompt.d.ts
+npm notice 498B lib/types/qq-faces.d.ts
+npm notice 969B lib/types/question-answer.d.ts
+npm notice 4.6kB lib/types/record.d.ts
+npm notice 4.0kB lib/types/ref.d.ts
+npm notice 25.1kB lib/types/registry.d.ts
+npm notice 2.1kB lib/types/replay.d.ts
+npm notice 13.9kB lib/types/settings-remote.d.ts
+npm notice 1.7kB lib/types/split.d.ts
+npm notice 5.0kB lib/types/stt.d.ts
+npm notice 4.4kB lib/types/t2i/canvas.d.ts
+npm notice 1.8kB lib/types/t2i/elements.d.ts
+npm notice 3.8kB lib/types/t2i/fonts.d.ts
+npm notice 1.4kB lib/types/t2i/index.d.ts
+npm notice 3.2kB lib/types/t2i/measure.d.ts
+npm notice 1.8kB lib/types/t2i/parser.d.ts
+npm notice 2.3kB lib/types/tools.d.ts
+npm notice 9.7kB lib/types/trace.d.ts
+npm notice 3.9kB package.json
+npm notice Tarball Details
+npm notice name: dsh-onebot-qq
+npm notice version: 0.12.0
+npm notice filename: dsh-onebot-qq-0.12.0.tgz
+npm notice package size: 472.4 kB
+npm notice unpacked size: 1.4 MB
+npm notice shasum: 8f90f8f2deeb278d7293100330a641e3ac5187ac
+npm notice integrity: sha512-6zvwv488gDtGf[...]TlI/DFS4y8fhQ==
+npm notice total files: 95
+npm notice
+npm notice Publishing to https://registry.npmjs.org/ with tag latest and default access
+npm notice This token can only publish to a staging area. Run `npm stage publish` to publish this version, then approve it. (E_STAGE_REQUIRED)
+npm error code E403
+npm error 403 403 Forbidden - PUT https://registry.npmjs.org/dsh-onebot-qq - This token can only publish to a staging area. Run `npm stage publish` to publish this version, then approve it. (E_STAGE_REQUIRED)
+npm error 403 In most cases, you or one of your dependencies are requesting a package version that is forbidden by your security policy, or on a server you do not have access to.
+npm error A complete log of this run can be found in: /vol2/@appshare/Harness/.npm/_logs/2026-12-14T15_30_06_236Z-debug-0.log

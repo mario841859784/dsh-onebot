@@ -1,0 +1,76 @@
+=== PR74 中文回评 2026-12-14 21:34:03 ===
+https://github.com/mario841859784/dsh-onebot/pull/74#issuecomment-7700651462
+=== PR74 merge 2026-12-14 21:34:05 ===
+state=OPEN mergeSha=null
+=== main pull 2026-12-14 21:34:08 ===
+Already up to date.
+e27ba1b chore(release): 0.12.0
+=== main build 2026-12-14 21:34:10 ===
+drwxr-xr-x 2 Harness Harness  4096 Nov  4 10:02 t2i
+-rwxr-xr-x 1 Harness Harness  2292 Dec 14 21:34 tools.d.ts
+-rwxr-xr-x 1 Harness Harness  9658 Dec 14 21:34 trace.d.ts
+=== main vitest full 2026-12-14 21:34:15 ===
+ ✓ .agents/worktrees/dsh-f107cbd9-d4e2/tests/sidebar-entry.spec.ts (6 tests) 16ms
+ ✓ tests/prompt.spec.ts (3 tests) 8ms
+ ✓ .agents/worktrees/dsh-da4aa451-9d45/tests/issue46-host-meta.spec.ts (14 tests) 14ms
+ ✓ tests/issue46-host-meta.spec.ts (14 tests) 15ms
+ ✓ .agents/worktrees/dsh-da4aa451-9d45/tests/prompt.spec.ts (3 tests) 4ms
+ ✓ .agents/worktrees/dsh-f107cbd9-d4e2/tests/prompt.spec.ts (3 tests) 4ms
+
+ Test Files  191 passed (191)
+      Tests  3575 passed | 15 skipped (3590)
+   Start at  21:34:16
+   Duration  157.84s (transform 8.11s, setup 0ms, collect 84.39s, tests 322.84s, environment 63ms, prepare 21.66s)
+
+=== PR74 merge+rebuild pipeline done 2026-12-14 21:36:54 ===
+pr74 isDraft=true
+pr73 isDraft=false
+pr76 isDraft=false
+=== mark ready ===
+=== PR74 merge retry 2026-12-14 21:37:34 ===
+MERGE_OK
+state=MERGED mergeSha=b27ede262120b76d96f7a4312870e8b8c6e83a01
+=== main pull 2026-12-14 21:37:40 ===
+=== main build 2026-12-14 21:37:41 ===
+-rwxr-xr-x 1 Harness Harness  2292 Dec 14 21:37 tools.d.ts
+-rwxr-xr-x 1 Harness Harness  9658 Dec 14 21:37 trace.d.ts
+=== main vitest full 2026-12-14 21:37:46 ===
+ ✓ .agents/worktrees/dsh-da4aa451-9d45/tests/stt-find.spec.ts (7 tests | 4 skipped) 25ms
+ ✓ tests/prompt.spec.ts (3 tests) 7ms
+ ✓ .agents/worktrees/dsh-da4aa451-9d45/tests/prompt.spec.ts (3 tests) 6ms
+ ✓ .agents/worktrees/dsh-f107cbd9-d4e2/tests/prompt.spec.ts (3 tests) 4ms
+
+ Test Files  191 passed (191)
+      Tests  3575 passed | 15 skipped (3590)
+   Start at  21:37:47
+   Duration  161.38s (transform 8.41s, setup 0ms, collect 87.85s, tests 327.59s, environment 57ms, prepare 22.24s)
+
+=== PR74 merge+rebuild done 2026-12-14 21:40:29 ===
+=== verify divergence (read-only) 2026-12-14 21:41:46 ===
+origin/main b27ede2 parents:29966ea c4c981a
+local main  e27ba1b parents:29966ea
+merge-base: 29966ea544bd98acfdad88ff72acec38d50479a7
+e27ba1b on remote branches: (empty=not pushed)
+b27ede262120b76d96f7a4312870e8b8c6e83a01	refs/heads/main
+=== worktree status before write ===
+?? .expert-routing/
+?? .lib-backup-20261104-100157.tar.gz
+?? docs/design/pr-issue75-plan.md
+?? dsh-onebot-snowluma.lock
+=== local merge origin/main (git-channel pull) 2026-12-14 21:41:47 ===
+e27ba1b chore(release): 0.12.0
+29966ea chore(release): 0.11.3 (T3)
+2e5c0e6 fix(connection): reverse 模式空 accessToken 在 apply 同步段即抛，插件进入失败状态 (T2)
+=== main build 2026-12-14 21:41:47 ===
+-rwxr-xr-x 1 Harness Harness  2292 Dec 14 21:41 tools.d.ts
+-rwxr-xr-x 1 Harness Harness  9658 Dec 14 21:41 trace.d.ts
+=== main vitest full 2026-12-14 21:41:51 ===
+ ✓ .agents/worktrees/dsh-da4aa451-9d45/tests/prompt.spec.ts (3 tests) 5ms
+ ✓ .agents/worktrees/dsh-f107cbd9-d4e2/tests/prompt.spec.ts (3 tests) 5ms
+
+ Test Files  192 passed (192)
+      Tests  3577 passed | 15 skipped (3592)
+   Start at  21:41:52
+   Duration  156.44s (transform 7.69s, setup 0ms, collect 81.84s, tests 324.25s, environment 54ms, prepare 20.46s)
+
+=== PR74 main rebuild done 2026-12-14 21:44:29 ===

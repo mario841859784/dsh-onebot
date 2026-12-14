@@ -1,0 +1,53 @@
+# t7-publish-continue（T7 步骤 2 续跑，release-continue，2026-12-14 22:40:21 +0800）
+## 前提与隔离
+- 发布对象：commit e27ba1b（chore(release): 0.12.0），git worktree /tmp/dsh-release-0120 --detach，全程不碰主树工作树（主树另有并行会话未提交改动）。
+- token 仅经环境变量注入：set -a; source dsh-release-tokens.env; set +a + 临时 .npmrc（_authToken=${NPM_TOKEN}）；publish 后立即 rm .npmrc。本日志无 token 值。
+## 1. worktree 创建与版本门
+HEAD is now at e27ba1b chore(release): 0.12.0
+name=dsh-onebot-qq version=0.12.0；engines.dsh 含 >=0.3.0-alpha.1 <0.4.0-0 分支；peerDependencies 10 项（7×@deepseek-ai/dsh-* + @deepseek-ai/cordis ^4.0.2 + @deepseek-ai/schemastery（含 >=3.20.0-alpha.4 <3.21.0-0）+ schemastery ^3.18.0）。
+## 2. npm install
+
+Run `npm audit` for details.
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+INSTALL_RC=0
+## 3. build（DSH_ROOT=/vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules ./scripts/build.sh）
+-rw-r--r-- 1 Harness Harness  2292 Dec 14 22:38 tools.d.ts
+-rw-r--r-- 1 Harness Harness  9658 Dec 14 22:38 trace.d.ts
+BUILD_RC=0（lib/ 与 lib/types/ 全量产出）
+## 4. npm pack --dry-run
+npm notice filename: dsh-onebot-qq-0.12.0.tgz
+npm notice package size: 472.4 kB
+npm notice unpacked size: 1.4 MB
+npm notice shasum: 8f90f8f2deeb278d7293100330a641e3ac5187ac
+npm notice integrity: sha512-6zvwv488gDtGf[...]TlI/DFS4y8fhQ==
+npm notice total files: 95
+npm notice
+dsh-onebot-qq-0.12.0.tgz
+禁含检查：无 .bak、无 dsh.plugin.json；total files: 95（符合预期 95 左右）
+## 5. npm whoami（token 有效性门）
+mario841859784
+## 6. npm publish → E403 阻塞
+npm notice integrity: sha512-6zvwv488gDtGf[...]TlI/DFS4y8fhQ==
+npm notice total files: 95
+npm notice
+npm notice Publishing to https://registry.npmjs.org/ with tag latest and default access
+npm error code E403
+npm error 403 403 Forbidden - PUT https://registry.npmjs.org/dsh-onebot-qq - Two-factor authentication or granular access token with bypass 2fa enabled is required to publish packages.
+npm error 403 In most cases, you or one of your dependencies are requesting a package version that is forbidden by your security policy, or on a server you do not have access to.
+npm error A complete log of this run can be found in: /vol2/@appshare/Harness/.npm/_logs/2026-12-14T14_38_58_146Z-debug-0.log
+PUBLISH_RC=1
+## 7. npm profile get（2FA 模式诊断）
+npm notice npm tokens that bypass 2FA are being restricted for account changes and direct publishing. Learn how to prepare: https://gh.io/npm-gat-bypass2fa-deprecation
+npm error code E403
+npm error 403 403 Forbidden - GET https://registry.npmjs.org/-/npm/v1/user
+npm error 403 In most cases, you or one of your dependencies are requesting a package version that is forbidden by your security policy, or on a server you do not have access to.
+npm error A complete log of this run can be found in: /vol2/@appshare/Harness/.npm/_logs/2026-12-14T14_40_19_595Z-debug-0.log
+## 8. 诊断与结论
+- whoami 通过（mario841859784）→ token 认证有效；印证此前 E401 系验证方法缺陷（env 变量无 export 前缀，source 后不导出，${NPM_TOKEN} 展开为空）。
+- publish E403 原文：Two-factor authentication or granular access token with bypass 2fa enabled is required to publish packages. → 账号安全策略要求 publish 提供 2FA OTP，或改用勾选 bypass-2fa 的 granular access token。
+- 止步：未现场改动账号设置/插件声明；等待用户处置后从步骤 2 的 publish 一步续跑（worktree/构建/pack 门已全部通过，可复用）。
+## 9. 清理
+- 临时 .npmrc 已删（已确认）；worktree remove 于收尾执行并记录。

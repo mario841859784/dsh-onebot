@@ -1,0 +1,42 @@
+# T7 staging 发布记录(2026-12-14,编排者 lead 亲自执行)
+
+## token 实弹史(三枚,均为 Granular)
+1. npm_OojF…(第一枚):whoami E401 — 后证实为验证方法缺陷(env 无 export 前缀,source 后 ${NPM_TOKEN} 展开为空),token 真伪不可考
+2. npm_9D5Z…(第二枚):whoami 过(mario841859784),publish E403「Two-factor authentication or granular access token with bypass 2fa enabled is required」
+3. npm_8MBz…(第三枚,dsh-2,Bypass 2FA ✅):whoami 过,publish E403 `E_STAGE_REQUIRED` —
+   原文:"This token can only publish to a staging area. Run `npm stage publish` to publish this version, then approve it."
+   根因:2026-09 起 npm 将 bypass-2FA GAT 的直发收紧为 staged publishing(gh.io/npm-gat-bypass2fa-deprecation;
+   参考 github.blog/changelog/2026-09-18-stage-only-npm-tokens-for-safer-automation)。
+   Classic token 已于 2025-12-09 全部吊销,无 Classic 可用。
+
+## staging 发布(npm 11.19.1)
+- worktree:/tmp/dsh-release-stage @ e27ba1b(chore(release): 0.12.0,--detach),主树未触碰
+- node_modules:复制主树(环境既有 ERESOLVE,先例方案)
+- DSH_ROOT=/vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules ./scripts/build.sh → RC=0
+- npm pack:dsh-onebot-qq-0.12.0.tgz,472.4 kB,95 files,shasum 8f90f8f2deeb278d7293100330a641e3ac5187ac
+  (与 publish-final 棒 pack --dry-run 的 shasum 逐字一致,构建可复现)
+- npm stage publish:成功
+  * stage id: 1447ed1a-2793-459e-9861-2708d7ea9cbf
+  * package: dsh-onebot-qq@0.12.0, tag latest, access public
+  * staged by: mario841859784,2026-12-14T15:40:56.923Z
+  * status: validating(staged 时点)
+- 待办:维护者(mario841859784)网页或 CLI 批准(需交互 2FA,编排者不得代输 OTP)
+  * 网页:npmjs.com → dsh-onebot-qq 包页 → "Staged" 条目 → Approve
+  * CLI:npm stage approve 1447ed1a-2793-459e-9861-2708d7ea9cbf(会提示 OTP)
+- 批准后待办(编排者):npm view --prefer-online 核验 latest=0.12.0 + engines.dsh 七分支 + 8 peer 分支;
+  dsh plugin --profile web add dsh-onebot-qq@0.12.0(D1 实测闭环);去豁免复核;清理 worktree。
+- token 卫生:临时 npmrc 即用即删;token 值未出现在本文件与任何日志。
+
+## 批准与 live(2026-12-14 23:55,用户网页批准后编排者核验)
+- npm stage list:「No staged versions」= 已批准转正
+- npm view --prefer-online:version=0.12.0,dist-tags latest=0.12.0,engines.dsh 含第七分支
+  >=0.3.0-alpha.1 <0.4.0-0,8 peer 全含 0.3.0-alpha.1 分支(schemastery 含 >=3.20.0-alpha.4 <3.21.0-0)
+- live:dsh plugin --profile web add dsh-onebot-qq@0.12.0 → EXIT=0,「+ dsh-onebot-qq 0.12.0」;
+  输出零条与本插件相关的 incompatible/compat 告警(仅有的两条属既有旧插件
+  dsh-better-reasoning-effort@0.5.4 与 dsh-mcp-connector@0.2.125,与本次无关);
+  **决策点 D1 实测闭环**:engines 新分支+cordis ^4.0.2 在宿主 dsh 0.3.0-alpha.1
+  (cordis 4.2.0-alpha.4)安装门放行,免豁免达成
+- 去豁免复核:dsh plugin --profile web list 正常列出 dsh-onebot-qq@0.12.0 无 incompatible 标记;
+  compatibility.json 文件不存在(从未有本插件豁免),无陈旧豁免需 revoke
+- worktree /tmp/dsh-release-stage 已 remove 清理
+- **T7 六步全部完成,0.12.0 上架生效**

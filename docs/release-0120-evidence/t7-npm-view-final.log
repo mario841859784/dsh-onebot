@@ -1,0 +1,6 @@
+# T7 publish 最终棒后的 registry 只读快照(2026-12-14 23:31, publish-final; npm view --prefer-online)
+# 前提: publish E403 E_STAGE_REQUIRED(见 t7-publish-final.log), 本快照确认 0.12.0 未落地、无部分状态
+version = '0.11.3'
+dist-tags.latest = '0.11.3'
+versions 尾部(实读输出): "0.10.0", "0.11.0", "0.11.1", "0.11.2", "0.11.3"  ← 无 0.12.0
+# 步骤 5(0.12.0 字段核验: engines.dsh 0.3.0 分支 / 8 peer 含 schemastery)未执行 —— 依赖 publish 成功

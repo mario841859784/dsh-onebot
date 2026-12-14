@@ -1,0 +1,25 @@
+# T9b 过程日志（issue75-b-exec · 2026-12-14）
+
+## 只读核实
+- 主工作树 git status：M DEVLOG.md；?? .expert-routing/ .lib-backup-20261104-100157.tar.gz docs/design/pr-issue75-plan.md docs/pr-processing-evidence/ dsh-onebot-snowluma.lock（T10 发版会话改动，全程未触碰，未用 restore/clean/checkout --）
+- git fetch origin：d65b974..5e6cfcc main；origin/main 含 `5e6cfcc Merge pull request #77`（批次 A 已合入，基线符合）
+- 现状定位（#77 后行号）：`expandForward` src/inbound.ts:966、`nodeContentText` src/inbound.ts:1079、`truncateForwardLines` :1056、`FORWARD_MAX_LINES/CHARS` :1048、cq.ts forward id fallback `seg.data.id ?? seg.data.resId` :446-449
+
+## worktree 与依赖
+- git worktree add /tmp/dsh-issue75b -b fix/issue75-nested-forward-expand origin/main → HEAD 5e6cfcc
+- npm install 失败：ERESOLVE（dsh-llm@0.2.0-rc.2 peer cordis ~4.0.4 vs 树内 ~4.1.0，环境既有冲突，非本任务引入）
+- 处置：cp -a 主树 node_modules（224M，含 devDeps tsc/vitest）→ worktree 本地副本；不用 symlink（link-host.sh 会写穿回主树 node_modules，红线）
+- build.sh 内 link-host.sh 在 worktree 自身 node_modules 内建 @deepseek-ai 链接（DSH_ROOT=/vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules）
+
+## 实施与验证
+- 改动：src/inbound.ts（expandForward 加 depth/visited、nodeContentText async+forward 分支、FORWARD_MAX_DEPTH=2）、tests/issue75-nested-forward.spec.ts 新建
+- 首轮 spec 4/5 过：防环用例 mock 分支写岔（fwd-loop 未走自引用分支）→ 修正 mock → 5/5
+- DSH_ROOT=… ./scripts/build.sh 通过；npx tsc --noEmit 通过
+- npx vitest run 全量：Test Files 68 passed (68) / Tests 1209 passed | 5 skipped (1214)，一轮全绿无 flake
+- git status 核对提交范围：仅 src/inbound.ts、lib/inbound.js、lib/types/inbound.d.ts、tests/issue75-nested-forward.spec.ts（无 lockfile 变化）
+
+## 提交与 PR
+- commit `55d003e` fix(inbound): 嵌套合并转发递归展开（4 files, +336/-43）
+- push -u origin fix/issue75-nested-forward-expand 成功
+- gh pr create --base main → https://github.com/mario841859784/dsh-onebot/pull/78（Fixes #75，中文 body：方案要点/async 取舍/无重试理由引用 issue 原文/验证数字/验收对照，风格对齐 PR #77）
+- 收尾：git worktree remove /tmp/dsh-issue75b 完成；本地与远端分支保留待评审合并

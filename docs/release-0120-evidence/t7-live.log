@@ -2,3 +2,5 @@
 
 只读观察(2026-12-14):web profile(/vol2/@appshare/Harness/.dsh/profiles/web)当前 8 个插件,不含 dsh-onebot-qq;headless/local-pkgs/web 三 profile 均未检出 dsh-onebot-qq。届时 add dsh-onebot-qq@0.12.0 为首次安装而非升级;compat 告警与 D1(cordis ^4.0.2 vs 宿主 4.2.0-alpha.4)以届时实测为准。
 web profile compatibility.json 无 dsh-onebot-qq 豁免条目(全文见 t7-summary.md 步骤 5)。
+
+# release-continue 续跑 2026-12-14 22:40:21 +0800：publish 仍阻塞（npm E403：账号要求 2FA OTP 或 bypass-2fa granular token，细节见 t7-publish-continue.log），registry 上无 0.12.0 → live add 未执行（上方未执行标记保持有效）

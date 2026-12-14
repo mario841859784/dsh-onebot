@@ -1091,3 +1091,16 @@ docker restart 会丢登录态（需重新扫码/QCE 登录）
 - **semver 矩阵结论**（npx semver CLI 实测，semver 非运行时依赖、未新增）：新范围下 0.1.7-rc.2 / 0.2.0-rc.1 / 0.2.1 / 0.2.2-0（旧分支回归点）与 0.3.0-alpha.1 / 0.3.0-beta.1 / 0.3.0-rc.1 / 0.3.0 / 0.3.1 = true；0.3.0-alpha.0 / 0.4.0-0 / 0.4.0-alpha.1 = false；schemastery 新范围 3.20.0-alpha.4 = true、3.20.0-alpha.3 / 3.21.0-0 = false（3.19.0 = true：既有 `^3.18.0` 本就覆盖 stable 3.19.x，规划期望笔误、以实测为准）；旧范围下 0.3.0-alpha.1 为空（失配坐实）。`grep -rn '<0.3.0-0' --exclude-dir=node_modules .` 复核：src/ 与 lib/ 零命中，剩余命中均为保留旧分支语义（package.json/lock/dsh.plugin.json 的历史分支）、历史文档记录（DEVLOG 旧条目、semver-matrix 旧矩阵节、release-050 证据、计划书）与 gitignored 副本（.agents/worktrees）——无活代码硬编码。
 - **验证链路**：DSH_ROOT=/vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules ./scripts/build.sh（link-host 20 包全部重链 0.3.0 宿主；node_modules 符号链接重链属构建机制、不入库）→ `npx tsc --noEmit` 0 错误 → `npx vitest run` 全绿（191 文件 3575 通过 + 15 skipped，Duration 160s）→ git diff 复核无意外漂移，HEAD 仍 29966ea 未 commit；声明改动后的独立复核轮（build/tsc/vitest 复跑 + npm pack 清单 + git status 终核）记录于 docs/release-0120-evidence/t6-summary.md 与同目录 t6-*.log。
 - **发版说明**：本轮止步于版本声明与文档，工作树改动不提交为预期状态；commit（单笔 chore(release): 0.12.0，无代码改动）→ npm publish（token 仅经环境变量）→ live 升级去豁免（`dsh plugin --profile web add` 安装期 compat 校验零告警即免豁免达成）→ cordis 安装门实测与陈旧豁免撤销，均属发版子任务、需用户批准后执行。证据：docs/release-0120-evidence/。
+- fix(registry): saveMapping 写前合并磁盘条目并在外部修改时告警留 .bak，防手改 mapping 被静默覆盖（PR #74, fixes #56）
+- fix(registry): 区分 write-handle 占用等非瞬时 resume 失败，不误 retire 并向会话发限频提示（PR #73, refs #62）
+- feat(inbound): make burst merge max wait cap configurable——inboxQueueMaxWaitMs 默认 3000 向后兼容，0=不封顶（PR #76）
+
+## 2026-12-14 收口 0.12.1（patch：PR #74/#73/#76/#77/#78 合入，兼容声明沿 0.12.0 扩 0.3.0 线）
+
+- **定位**：0.12.0（0.3.0 线兼容声明版）之后首个 patch——main 上已合入的 5 个 PR 打包发版，零配置破坏、零新增依赖；engines.dsh 第七分支与 8 个 peer 的 `>=0.3.0-alpha.1 <0.4.0-0` 兼容声明沿 0.12.0 原样携带（0.12.1 用户升级即同时获得 0.3.0 线兼容与下列修复）。
+- fix(registry): saveMapping 写前合并磁盘条目并在外部修改时告警留 .bak，防手改 mapping 被静默覆盖（PR #74, fixes #56）
+- fix(registry): 区分 write-handle 占用等非瞬时 resume 失败，不误 retire 并向会话发限频提示（PR #73, refs #62）
+- feat(inbound): make burst merge max wait cap configurable——inboxQueueMaxWaitMs 默认 3000 向后兼容，0=不封顶（PR #76）
+- fix(inbound): 引用合并转发展开为实际内容，引用路径接 expandForward（PR #77, fixes #75）
+- fix(inbound): 嵌套合并转发递归展开（PR #78, fixes #75）
+- **发版说明**：单笔 chore(release): 0.12.1 → 远端 reconcile（merge origin/main 并入 #77/#78）→ push → npm stage publish（bypass-2FA token 走 staged publishing，先例 t7-stage.log）；批准后 npm view 核验与 live 升级由编排者接手。证据：docs/release-0120-evidence/t10-stage.log。

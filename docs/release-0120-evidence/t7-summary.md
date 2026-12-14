@@ -69,3 +69,87 @@
 3. 约 80s 后 `npm view --prefer-online dsh-onebot-qq version engines.dsh peerDependencies` 核验 0.12.0 与 0.3.0-alpha.1 分支。
 4. `dsh plugin --profile web add dsh-onebot-qq@0.12.0`(首次安装;观察无 incompatible/compat 告警 = 免豁免达成 + D1 闭环;若 add 因 compat 拒绝则止步记录)。
 5. 复核 compatibility.json(现无条目,预期仍无)→ 证据补录 t7-npm-view.log / t7-live.log 实测内容并更新本文。
+
+---
+
+# 续跑与更正(2026-12-14 22:42,release-continue 委派自 lead;本文下方为本节最终口径,上方原文仅作历史存照)
+
+## 更正一:「NPM_TOKEN 失效(E401)」结论作废
+
+- 本文原步骤 2 结论「NPM_TOKEN 已失效」**有误,予以更正**:E401 系验证方法缺陷——env 文件内变量无 `export` 前缀,`source` 后变量不进入 npm 子进程,临时 .npmrc 的 `${NPM_TOKEN}` 展开为空 → 未带认证 → E401。正确做法:`set -a; source "<env>"; set +a`。
+- token 实际有效(旧 token 是否真过期已不可考,现用 token=编排者验证通过的 npm_9D5Z… 一枚):本次续跑经 `set -a` 注入后 `npm whoami` 通过,返回账号 mario841859784。
+
+## 步骤 2 续跑过程(worktree 隔离,全程不碰主树)
+
+- 发布对象:commit e27ba1b(`chore(release): 0.12.0`,入库 28 文件,原表「25 文件」系 amend 前口径);`git worktree add /tmp/dsh-release-0120 e27ba1b --detach` 隔离,主树 lib/ 未被依赖(主树另有并行会话未提交改动)。
+- 门禁实测:npm install 通过 → `DSH_ROOT=/vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules ./scripts/build.sh` 通过(lib/ 全量产出,BUILD_RC=0)→ `npm pack --dry-run` total files=95(符合预期),无 .bak、无 dsh.plugin.json。
+- token 注入:`set -a; source …; set +a` + 临时 .npmrc(`_authToken=${NPM_TOKEN}`)→ whoami 门通过 → `npm publish` → **E403** → .npmrc 即删。全程日志无 token 值(已扫描确认),详见 t7-publish-continue.log。
+
+## 新阻塞点:publish E403(与已更正的 E401 无关,为账号侧安全策略)
+
+- 原文:`npm error 403 403 Forbidden - PUT https://registry.npmjs.org/dsh-onebot-qq - Two-factor authentication or granular access token with bypass 2fa enabled is required to publish packages.`
+- 诊断:whoami 通过而 publish 被拒 → 账号对 publish 强制 2FA,且现 token(疑为 granular、无 bypass-2fa 权限)不满足豁免条件;`npm profile get` 亦 403(token 无账号/资料读取权限),npm 同时广播「bypass-2FA token 正被限制用于直接发布」(gh.io/npm-gat-bypass2fa-deprecation)。
+- 用户侧处置选项(任一,处置后从步骤 2 的 publish 一步续跑;worktree/build/pack/whoami 门已全部通过,重开 worktree 复跑即可):
+  1. 换 classic **Automation** 类型 token 写入 env 文件(对 publish 免 OTP);
+  2. granular token 勾选 bypass 2FA(注意 npm 正在限制该能力,时效存疑);
+  3. 用户在场时带单次 OTP 发布(`npm publish --otp=<code>`,验证码不经 agent 之手)。
+
+## 六步状态表(续跑后最终口径)
+
+| 步骤 | 状态 | 要点(最终) |
+| --- | --- | --- |
+| 1. commit | ✅ 完成 | e27ba1b,28 文件 |
+| 2. npm publish | ❌ 阻塞(新阻塞点 E403) | install/build/pack/whoami 门全过;publish 需 2FA OTP 或 bypass-2fa granular token,待用户处置 |
+| 3. npm view 核验 | ⛔ 未执行 | 依赖步骤 2;发布前快照:公网 latest 仍 0.11.3(t7-npm-view-0120.log) |
+| 4. live add 0.12.0 | ⛔ 未执行 | 依赖步骤 2;registry 无 0.12.0 不做无效尝试;**决策点 D1(cordis ^4.0.2 vs 宿主 4.2.0-alpha.4 安装门)仍未实测闭环**,dsh CLI 本身可用(0.3.0-alpha.1) |
+| 5. 去豁免复核 | ✅ 复核一致 | /vol2/@appshare/Harness/.dsh/profiles/web/compatibility.json 仍仅两条他插件旧豁免(dsh-better-reasoning-effort@0.5.0、dsh-mcp-connector@0.2.59,均指 0.2.0-rc.1),无 dsh-onebot-qq 条目 → **无陈旧豁免,无需 revoke** |
+| 6. 证据归档 | ✅ 本轮更新 | 新增 t7-publish-continue.log(脱敏)、t7-npm-view-0120.log;t7-live.log 追记续跑状态;本文追加本节 |
+
+## 收尾与工作树说明
+
+- 临时 .npmrc 已删;worktree /tmp/dsh-release-0120 已移除(唯一脏项为本任务 npm install 的 package-lock.json 漂移 295+/11-,属本任务临时产物,确认后 --force 移除)。
+- 主树 git status --porcelain:原有未提交项(M DEVLOG.md、.expert-routing/、.lib-backup-20261104-100157.tar.gz、docs/design/pr-issue75-plan.md、docs/pr-processing-evidence/、dsh-onebot-snowluma.lock)未触碰 + 本轮证据改动(M docs/release-0120-evidence/t7-live.log,已跟踪文件)+ 新增 2 个 .log——**注意:新增 t7-publish-continue.log、t7-npm-view-0120.log 被 .gitignore `*.log` 规则忽略为未跟踪,T10 发版 commit 需照先例 `git add -f`**(先例:0.5.0 用 .txt 后缀与本目录首次 -f 入库)。
+- 本轮所有证据未 commit,留给 T10 发版 commit(照任务书)。
+
+---
+
+# 最终棒终态(2026-12-14 23:30–23:39,publish-final 委派自 lead;第三枚 bypass-2FA granular token 实弹验证)
+
+## 隔离与门禁(全部通过)
+
+- worktree add /tmp/dsh-release-0120 e27ba1b --detach(确认 e27ba1b 为 main HEAD 祖先;未 npm install,node_modules cp -a 复制自主树,上棒验证方案)。
+- 门 1 build:`DSH_ROOT=/vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules ./scripts/build.sh` → BUILD_RC=0。
+- 门 2 pack:`npm pack --dry-run` → **total files 95**,无 .bak、无 dsh.plugin.json;shasum 8f90f8f2deeb278d7293100330a641e3ac5187ac,472.4 kB。
+- 门 3 whoami:`set -a; source /vol2/@appshare/Harness/workspace/project1/.secrets/dsh-release-tokens.env; set +a` + 临时 /tmp/npmrc-pub → **mario841859784(通过)**。
+
+## publish E403 止步(错误类别与上棒不同:非 2FA/OTP 类)
+
+- 原文:`npm error 403 403 Forbidden - PUT https://registry.npmjs.org/dsh-onebot-qq - This token can only publish to a staging area. Run \`npm stage publish\` to publish this version, then approve it. (E_STAGE_REQUIRED)`
+- **结论(上棒预设模板「第三枚 token 实测同样无 bypass 权限」不成立,予以更正)**:第三枚 token **具备 bypass-2FA**——过了 2FA 关(whoami 通过,且 403 文案非 Two-factor authentication 类);被拒的真正原因是 **npm 已将 bypass-2FA granular token 限制为仅能发布到 staging 区**(E_STAGE_REQUIRED),与上棒 publish 时广播的 gh.io/npm-gat-bypass2fa-deprecation 限制一致。本棒按任务书红线未尝试 `npm stage publish` 或任何绕过。
+- registry 无部分状态:publish 后只读快照 latest 仍 0.11.3、versions 无 0.12.0(t7-npm-view-final.log);步骤 5 字段核验与步骤 6 live add 未执行(依赖 publish 成功),**决策点 D1(cordis ^4.0.2 vs 宿主 4.2.0-alpha.4 安装门)仍未实测闭环**。
+- 去豁免复核(只读):/vol2/@appshare/Harness/.dsh/profiles/web/compatibility.json 仍仅 2 条他插件旧豁免,无 dsh-onebot-qq 条目 → **无陈旧豁免,与上棒复核一致**。
+
+## 用户处置选项(任一完成后从 publish 一步续跑;worktree/build/pack/whoami 门全过,复开 worktree 即可)
+
+1. 换 **Classic Automation** 类型 token 写入 env 文件(预期不受 staging 限制,可直发);
+2. `npm stage publish` + 用户在 npmjs.com 网页批准(批准需用户在场;本棒按「不尝试任何绕过」红线未执行,仅供决策);
+3. 用户在场时带单次 OTP(`npm publish --otp=<code>`,验证码不经 agent 之手)。
+
+## 六步状态表(最终棒终态)
+
+| 步骤 | 状态 | 要点 |
+| --- | --- | --- |
+| 1. commit | ✅ 完成(前棒) | e27ba1b,28 文件 |
+| 2. npm publish | ❌ 阻塞(E403 E_STAGE_REQUIRED,新类别) | 门禁全过;第三枚 token 有 bypass-2FA 但被 npm 限制为 staging-only 发布 |
+| 3. npm view 核验 | ⛔ 未执行 | 依赖步骤 2;发布后快照 latest 仍 0.11.3,无 0.12.0(t7-npm-view-final.log) |
+| 4. live add 0.12.0 | ⛔ 未执行 | 依赖步骤 2;不做无效尝试;**D1 仍未实测闭环** |
+| 5. 去豁免复核 | ✅ 复核一致 | compatibility.json 无 dsh-onebot-qq 条目,无陈旧豁免 |
+| 6. 证据归档 | ✅ 本棒更新 | 新增 t7-publish-final.log / t7-npm-view-final.log / t7-live-final.log;本文追加本节 |
+
+## 收尾
+
+- 临时 npmrc 发布后立即删除;worktree /tmp/dsh-release-0120 已 remove --force(仅本任务产物);/tmp 中间日志已清;全程日志与证据 token 泄漏扫描 0 命中。
+- 主树 git status --porcelain:仅原有未提交项(M DEVLOG.md、M t7-live.log、M t7-summary.md 系上棒遗留,.expert-routing/、.lib-backup-20261104-100157.tar.gz、docs/design/pr-issue75-plan.md、docs/pr-processing-evidence/、dsh-onebot-snowluma.lock 未触碰)+ 新增 3 个 .log(被 .gitignore `*.log` 忽略为未跟踪,**T10 发版 commit 照先例 git add -f**)。
+- 本棒所有证据未 commit,留 T10(照任务书)。
+
+Open objectives: 0.12.0 publish 成功后的步骤 5/6(字段核验、live add + D1 闭环)待用户处置 token 后续跑 (t7-release)。

@@ -1,0 +1,5 @@
+# t7-npm-view-0120 (release-continue 续跑, 2026-12-14 22:40:20 +0800)
+## 状态：publish 未成功（npm E403：需 2FA OTP 或 bypass-2fa granular token，见 t7-publish-continue.log）→ 步骤 3 后置核验未执行
+## 发布前 registry 快照（--prefer-online）
+version = '0.11.3'
+dist-tags = { latest: '0.11.3' }

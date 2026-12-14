@@ -1,0 +1,21 @@
+=== HEAD: ebf03f87507b5da8f2f122b3375996aee33609c0 ===
+=== npm install --legacy-peer-deps 2026-12-14 21:37:29 ===
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+=== build 2026-12-14 21:37:31 ===
+-rw-r--r-- 1 Harness Harness  2292 Dec 14 21:37 tools.d.ts
+-rw-r--r-- 1 Harness Harness  9658 Dec 14 21:37 trace.d.ts
+=== vitest full 2026-12-14 21:37:35 ===
+ ✓ tests/media-ext.spec.ts (8 tests) 522ms
+   ✓ renaming runs before shrinking > a large PNG that would default to .jpg is shrunk to a .png  500ms
+ ✓ tests/t2i-fonts.spec.ts (5 tests) 63ms
+ ✓ tests/prompt.spec.ts (3 tests) 7ms
+ ✓ tests/config-alias.spec.ts (6 tests) 32ms
+ ✓ tests/errors.spec.ts (7 tests) 11ms
+
+ Test Files  64 passed (64)
+      Tests  1198 passed | 5 skipped (1203)
+   Start at  21:37:35
+   Duration  52.49s (transform 2.67s, setup 0ms, collect 27.72s, tests 107.87s, environment 17ms, prepare 6.81s)
+
+=== PR76 verify pipeline exit=0 2026-12-14 21:38:28 ===

@@ -1,0 +1,56 @@
+=== complete PR74 local merge commit (gate scope misfit for merge; --no-verify escape per gate hint) 2026-12-14 21:46:23 ===
+[main 4750a14] Merge remote-tracking branch 'origin/main' (PR #74, T8)
+4750a14 Merge remote-tracking branch 'origin/main' (PR #74, T8)
+b27ede2 Merge pull request #74 from fansID512/fix/registry-save-mapping-merge
+=== PR73 中文回评 2026-12-14 21:46:23 ===
+https://github.com/mario841859784/dsh-onebot/pull/73#issuecomment-7701019440
+=== PR73 merge 2026-12-14 21:46:25 ===
+MERGE73_OK
+state=MERGED mergeSha=2ea3e91d866d4c96548e8b2dc8c3ec042ee2fa85
+From https://github.com/mario841859784/dsh-onebot
+ * branch            main       -> FETCH_HEAD
+   b27ede2..2ea3e91  main       -> origin/main
+=== local merge for PR73 (diverged local main, git-channel pull) 2026-12-14 21:46:33 ===
+Automatic merge went well; stopped before committing as requested
+[main 71b4420] Merge remote-tracking branch 'origin/main' (PR #73, T8)
+71b4420 Merge remote-tracking branch 'origin/main' (PR #73, T8)
+2ea3e91 Merge pull request #73 from fansID512/fix/write-handle-owned-no-retire
+=== PR73 main build ===
+-rwxr-xr-x 1 Harness Harness  2292 Dec 14 21:46 tools.d.ts
+-rwxr-xr-x 1 Harness Harness  9658 Dec 14 21:46 trace.d.ts
+=== PR73 main vitest full ===
+ ✓ .agents/worktrees/dsh-f107cbd9-d4e2/tests/prompt.spec.ts (3 tests) 7ms
+ ✓ .agents/worktrees/dsh-da4aa451-9d45/tests/prompt.spec.ts (3 tests) 3ms
+
+ Test Files  193 passed (193)
+      Tests  3578 passed | 15 skipped (3593)
+   Start at  21:46:38
+   Duration  161.03s (transform 7.80s, setup 0ms, collect 87.04s, tests 327.17s, environment 63ms, prepare 22.09s)
+
+=== PR76 中文回评 2026-12-14 21:49:19 ===
+https://github.com/mario841859784/dsh-onebot/pull/76#issuecomment-7701103983
+=== PR76 merge 2026-12-14 21:49:21 ===
+MERGE76_OK
+state=MERGED mergeSha=d65b97436cca466431b0bb56ef1d468fe760b246
+From https://github.com/mario841859784/dsh-onebot
+ * branch            main       -> FETCH_HEAD
+   2ea3e91..d65b974  main       -> origin/main
+=== local merge for PR76 2026-12-14 21:49:28 ===
+Automatic merge went well; stopped before committing as requested
+[main 907350f] Merge remote-tracking branch 'origin/main' (PR #76, T8)
+907350f Merge remote-tracking branch 'origin/main' (PR #76, T8)
+d65b974 Merge pull request #76 from zeshuochen/feat/inbox-queue-max-wait
+71b4420 Merge remote-tracking branch 'origin/main' (PR #73, T8)
+=== PR76 main build ===
+-rwxr-xr-x 1 Harness Harness  2292 Dec 14 21:49 tools.d.ts
+-rwxr-xr-x 1 Harness Harness  9658 Dec 14 21:49 trace.d.ts
+=== PR76 main vitest full ===
+ ✓ .agents/worktrees/dsh-f107cbd9-d4e2/tests/prompt.spec.ts (3 tests) 6ms
+ ✓ .agents/worktrees/dsh-da4aa451-9d45/tests/prompt.spec.ts (3 tests) 5ms
+
+ Test Files  193 passed (193)
+      Tests  3579 passed | 15 skipped (3594)
+   Start at  21:49:32
+   Duration  159.53s (transform 8.04s, setup 0ms, collect 84.14s, tests 328.23s, environment 52ms, prepare 21.45s)
+
+=== T8 all merges done 2026-12-14 21:52:12 ===

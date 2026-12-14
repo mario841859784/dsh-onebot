@@ -1,0 +1,6 @@
+# T7 live add 最终棒状态(2026-12-14, publish-final)
+# 未执行: 依赖 publish 成功; registry 无 0.12.0(t7-npm-view-final.log), 与上棒口径一致不做无效尝试
+# 决策点 D1(cordis ^4.0.2 vs 宿主 4.2.0-alpha.4 安装门)仍未实测闭环; dsh CLI 可用(0.3.0-alpha.1)
+# 去豁免复核(只读): /vol2/@appshare/Harness/.dsh/profiles/web/compatibility.json 仍仅 2 条他插件旧豁免
+#   (dsh-better-reasoning-effort@0.5.0、dsh-mcp-connector@0.2.59, 均指 0.2.0-rc.1), 无 dsh-onebot-qq 条目
+#   → 无陈旧豁免, 与上棒复核一致

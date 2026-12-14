@@ -1,0 +1,631 @@
+=== HEAD: c4c981aa721dc4a4f36c82f00b43a664717f2241 ===
+=== npm install 2026-12-14 21:30:59 ===
+npm error code ERESOLVE
+npm error ERESOLVE unable to resolve dependency tree
+npm error
+npm error While resolving: dsh-onebot-qq@0.11.3
+npm error Found: @deepseek-ai/cordis@4.1.0
+npm error node_modules/@deepseek-ai/cordis
+npm error   peer @deepseek-ai/cordis@"^4.0.2" from the root project
+npm error   peer @deepseek-ai/cordis@"~4.1.0" from @deepseek-ai/dsh-agent@0.2.2-rc.5
+npm error   node_modules/@deepseek-ai/dsh-agent
+npm error     peer @deepseek-ai/dsh-agent@">=0.1.5-rc.1 <0.1.6-0 || >=0.1.6-alpha.1 <0.1.7-0 || >=0.1.7-alpha.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.2.2-0 <0.2.3-0" from the root project
+npm error   2 more (@deepseek-ai/cordis-plugin-include, @deepseek-ai/cordis-plugin-loader)
+npm error
+npm error Could not resolve dependency:
+npm error peer @deepseek-ai/cordis@"~4.0.4" from @deepseek-ai/dsh-llm@0.2.0-rc.2
+npm error node_modules/@deepseek-ai/dsh-llm
+npm error   peer @deepseek-ai/dsh-llm@">=0.1.5-rc.1 <0.1.6-0 || >=0.1.6-alpha.1 <0.1.7-0 || >=0.1.7-alpha.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /vol2/@appshare/Harness/.npm/_logs/2026-12-14T13_30_59_384Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /vol2/@appshare/Harness/.npm/_logs/2026-12-14T13_30_59_384Z-debug-0.log
+=== build 2026-12-14 21:31:01 ===
+linked host packages from: /vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules
+build: tsc not found — run 'npm install' in /tmp/dsh-pr74 first
+=== vitest full 2026-12-14 21:31:01 ===
+npm warn exec The following package was not found and will be installed: vitest@5.1.2
+
+ RUN  v5.1.2 /tmp/dsh-pr74
+
+ ❯ tests/registry.spec.ts (0 test)
+ ❯ tests/commands.spec.ts (0 test)
+ ✓ tests/client-settings.spec.ts (60 tests) 140ms
+ ❯ tests/inbound.spec.ts (0 test)
+ ❯ tests/connection.spec.ts (0 test)
+ ❯ tests/deferred.spec.ts (0 test)
+ ❯ tests/interim.spec.ts (0 test)
+ ❯ tests/outbound.spec.ts (0 test)
+ ❯ tests/ask-bridge.spec.ts (0 test)
+ ❯ tests/tools-gate.spec.ts (0 test)
+ ✓ tests/settings-remote.spec.ts (34 tests) 59ms
+ ❯ tests/bridge.spec.ts (0 test)
+ ❯ tests/mapping-settings.spec.ts (0 test)
+ ❯ tests/session-switch.spec.ts (0 test)
+ ❯ tests/t4-port.spec.ts (0 test)
+ ❯ tests/media-guard.spec.ts (0 test)
+ ❯ tests/t2-port.spec.ts (0 test)
+ ❯ tests/reply-mention.spec.ts (0 test)
+ ✓ tests/cq.spec.ts (51 tests) 58ms
+ ❯ tests/steer-queue.spec.ts (0 test)
+ ❯ tests/napcat-api.spec.ts (0 test)
+stderr | tests/plugin.spec.ts
+[dsh-onebot] 挂载失败：peer 依赖解析失败或关键模块缺失 —— 部署副本必须带完整 node_modules 链接集（scripts/link-host.sh 产物），只复制 lib/ 不够。原始错误：Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+
+ ❯ tests/plugin.spec.ts (0 test)
+ ❯ tests/prompt-style.spec.ts (0 test)
+ ✓ tests/t3-port.spec.ts (14 tests) 52ms
+ ❯ tests/trace.spec.ts (0 test)
+ ❯ tests/session-v4-persistence.spec.ts (0 test)
+ ❯ tests/session-preview.spec.ts (0 test)
+stderr | tests/inject.spec.ts
+[dsh-onebot] 挂载失败：peer 依赖解析失败或关键模块缺失 —— 部署副本必须带完整 node_modules 链接集（scripts/link-host.sh 产物），只复制 lib/ 不够。原始错误：Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+
+ ❯ tests/inject.spec.ts (0 test)
+ ❯ tests/health-ref.spec.ts (0 test)
+ ❯ tests/interim-machine.spec.ts (0 test)
+ ❯ tests/issue27-notices.spec.ts (0 test)
+ ❯ tests/t7-port.spec.ts (0 test)
+ ❯ tests/issue61-restart-resume.spec.ts (0 test)
+ ❯ tests/issue61-startup-resume-toggle.spec.ts (0 test)
+ ❯ tests/health.spec.ts (0 test)
+ ❯ tests/issue56-mapping-merge.spec.ts (0 test)
+ ❯ tests/record-replay.spec.ts (0 test)
+ ❯ tests/image-shrink.spec.ts (0 test)
+ ❯ tests/t1-port.spec.ts (0 test)
+ ❯ tests/issue46-host-meta.spec.ts (0 test)
+ ✓ tests/sidebar-entry.spec.ts (7 tests) 16ms
+ ❯ tests/stt-dsh.spec.ts (0 test)
+ ✓ tests/bystander.spec.ts (11 tests) 25ms
+ ❯ tests/t2i-render.spec.ts (0 test)
+stderr | tests/reaction.spec.ts
+[dsh-onebot] 挂载失败：peer 依赖解析失败或关键模块缺失 —— 部署副本必须带完整 node_modules 链接集（scripts/link-host.sh 产物），只复制 lib/ 不够。原始错误：Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+
+ ❯ tests/reaction.spec.ts (0 test)
+stderr | tests/t24-title-sync.spec.ts
+[dsh-onebot] 挂载失败：peer 依赖解析失败或关键模块缺失 —— 部署副本必须带完整 node_modules 链接集（scripts/link-host.sh 产物），只复制 lib/ 不够。原始错误：Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+
+ ❯ tests/t24-title-sync.spec.ts (0 test)
+ ❯ tests/media-cleanup.spec.ts (0 test)
+stderr | tests/t5-port.spec.ts
+[dsh-onebot] 挂载失败：peer 依赖解析失败或关键模块缺失 —— 部署副本必须带完整 node_modules 链接集（scripts/link-host.sh 产物），只复制 lib/ 不够。原始错误：Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+
+ ❯ tests/t5-port.spec.ts (0 test)
+stderr | tests/t6-port.spec.ts
+[dsh-onebot] 挂载失败：peer 依赖解析失败或关键模块缺失 —— 部署副本必须带完整 node_modules 链接集（scripts/link-host.sh 产物），只复制 lib/ 不够。原始错误：Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+
+ ❯ tests/t6-port.spec.ts (0 test)
+ ❯ tests/stt-blocking.spec.ts (0 test)
+ ❯ tests/stt-silk.spec.ts (0 test)
+stderr | tests/user-questions-resolve.spec.ts
+[dsh-onebot] 挂载失败：peer 依赖解析失败或关键模块缺失 —— 部署副本必须带完整 node_modules 链接集（scripts/link-host.sh 产物），只复制 lib/ 不够。原始错误：Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+
+ ❯ tests/issue26-reply-echo.spec.ts (0 test)
+ ❯ tests/user-questions-resolve.spec.ts (0 test)
+ ✓ tests/chat.spec.ts (20 tests) 23ms
+ ✓ tests/t2i-parser.spec.ts (19 tests) 36ms
+ ✓ tests/poke.spec.ts (8 tests) 30ms
+ ✓ tests/split.spec.ts (30 tests) 34ms
+stderr | tests/hotfix-043.spec.ts
+[dsh-onebot] 挂载失败：peer 依赖解析失败或关键模块缺失 —— 部署副本必须带完整 node_modules 链接集（scripts/link-host.sh 产物），只复制 lib/ 不够。原始错误：Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+
+ ❯ tests/hotfix-043.spec.ts (0 test)
+ ✓ tests/stt-find.spec.ts (7 tests | 4 skipped) 17ms
+ ❯ tests/media-ext.spec.ts (0 test)
+ ✓ tests/t2i-measure.spec.ts (10 tests) 21ms
+stderr | tests/config-alias.spec.ts
+[dsh-onebot] 挂载失败：peer 依赖解析失败或关键模块缺失 —— 部署副本必须带完整 node_modules 链接集（scripts/link-host.sh 产物），只复制 lib/ 不够。原始错误：Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+
+ ❯ tests/config-alias.spec.ts (0 test)
+ ❯ tests/t2i-fonts.spec.ts (0 test)
+ ✓ tests/prompt.spec.ts (3 tests) 9ms
+ ✓ tests/errors.spec.ts (7 tests) 8ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 51 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/ask-bridge.spec.ts [ tests/ask-bridge.spec.ts ]
+ FAIL  tests/health.spec.ts [ tests/health.spec.ts ]
+ FAIL  tests/interim-machine.spec.ts [ tests/interim-machine.spec.ts ]
+ FAIL  tests/issue27-notices.spec.ts [ tests/issue27-notices.spec.ts ]
+ FAIL  tests/issue46-host-meta.spec.ts [ tests/issue46-host-meta.spec.ts ]
+ FAIL  tests/record-replay.spec.ts [ tests/record-replay.spec.ts ]
+ FAIL  tests/steer-queue.spec.ts [ tests/steer-queue.spec.ts ]
+ FAIL  tests/t2-port.spec.ts [ tests/t2-port.spec.ts ]
+ FAIL  tests/t4-port.spec.ts [ tests/t4-port.spec.ts ]
+ FAIL  tests/tools-gate.spec.ts [ tests/tools-gate.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+ ❯ src/connection.ts:11:1
+      9| import { randomUUID, timingSafeEqual } from 'node:crypto'
+     10| import type { IncomingMessage } from 'node:http'
+     11| import WebSocket, { WebSocketServer } from 'ws'
+       | ^
+     12|
+     13| import { describeError, errorStack } from './errors.js'
+ ❯ src/outbound.ts:18:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  tests/bridge.spec.ts [ tests/bridge.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/helpers/bridge-harness.ts
+ ❯ tests/helpers/bridge-harness.ts:15:1
+     13| import { Context } from '@deepseek-ai/cordis'
+     14| import type { SessionEvent } from '@deepseek-ai/dsh-session'
+     15| import WebSocket from 'ws'
+       | ^
+     16|
+     17| import { OneBotConnection } from '../../src/connection.js'
+ ❯ tests/bridge.spec.ts:16:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  tests/commands.spec.ts [ tests/commands.spec.ts ]
+ FAIL  tests/inbound.spec.ts [ tests/inbound.spec.ts ]
+ FAIL  tests/issue26-reply-echo.spec.ts [ tests/issue26-reply-echo.spec.ts ]
+ FAIL  tests/media-cleanup.spec.ts [ tests/media-cleanup.spec.ts ]
+ FAIL  tests/media-guard.spec.ts [ tests/media-guard.spec.ts ]
+ FAIL  tests/napcat-api.spec.ts [ tests/napcat-api.spec.ts ]
+ FAIL  tests/prompt-style.spec.ts [ tests/prompt-style.spec.ts ]
+ FAIL  tests/reply-mention.spec.ts [ tests/reply-mention.spec.ts ]
+ FAIL  tests/session-preview.spec.ts [ tests/session-preview.spec.ts ]
+ FAIL  tests/stt-blocking.spec.ts [ tests/stt-blocking.spec.ts ]
+Error: Cannot find package '@napi-rs/canvas' imported from /tmp/dsh-pr74/src/image-shrink.ts
+ ❯ src/image-shrink.ts:18:1
+     16|
+     17| import { readFile, writeFile } from 'node:fs/promises'
+     18| import { createCanvas, loadImage } from '@napi-rs/canvas'
+       | ^
+     19| import type { Image, SKRSContext2D } from '@napi-rs/canvas'
+     20|
+ ❯ src/media.ts:12:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  tests/config-alias.spec.ts [ tests/config-alias.spec.ts ]
+ FAIL  tests/hotfix-043.spec.ts [ tests/hotfix-043.spec.ts ]
+ FAIL  tests/inject.spec.ts [ tests/inject.spec.ts ]
+ FAIL  tests/plugin.spec.ts [ tests/plugin.spec.ts ]
+ FAIL  tests/reaction.spec.ts [ tests/reaction.spec.ts ]
+ FAIL  tests/t24-title-sync.spec.ts [ tests/t24-title-sync.spec.ts ]
+ FAIL  tests/t5-port.spec.ts [ tests/t5-port.spec.ts ]
+ FAIL  tests/t6-port.spec.ts [ tests/t6-port.spec.ts ]
+ FAIL  tests/user-questions-resolve.spec.ts [ tests/user-questions-resolve.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+ ❯ src/connection.ts:11:1
+      9| import { randomUUID, timingSafeEqual } from 'node:crypto'
+     10| import type { IncomingMessage } from 'node:http'
+     11| import WebSocket, { WebSocketServer } from 'ws'
+       | ^
+     12|
+     13| import { describeError, errorStack } from './errors.js'
+ ❯ src/index.ts:52:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  tests/connection.spec.ts [ tests/connection.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/connection.spec.ts
+ ❯ tests/connection.spec.ts:3:1
+      1| import { afterEach, describe, expect, it, vi } from 'vitest'
+      2| import net from 'node:net'
+      3| import WebSocket, { WebSocketServer } from 'ws'
+       | ^
+      4| import { OneBotConnection } from '../src/connection.js'
+      5| import type { OneBotEvent } from '../src/connection.js'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  tests/deferred.spec.ts [ tests/deferred.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+ ❯ src/connection.ts:11:1
+      9| import { randomUUID, timingSafeEqual } from 'node:crypto'
+     10| import type { IncomingMessage } from 'node:http'
+     11| import WebSocket, { WebSocketServer } from 'ws'
+       | ^
+     12|
+     13| import { describeError, errorStack } from './errors.js'
+ ❯ tests/deferred.spec.ts:30:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  tests/health-ref.spec.ts [ tests/health-ref.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+ ❯ src/connection.ts:11:1
+      9| import { randomUUID, timingSafeEqual } from 'node:crypto'
+     10| import type { IncomingMessage } from 'node:http'
+     11| import WebSocket, { WebSocketServer } from 'ws'
+       | ^
+     12|
+     13| import { describeError, errorStack } from './errors.js'
+ ❯ tests/health-ref.spec.ts:27:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  tests/image-shrink.spec.ts [ tests/image-shrink.spec.ts ]
+Error: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock
+ ❯ tests/image-shrink.spec.ts:5:1
+      3| import { tmpdir } from 'node:os'
+      4| import { join } from 'node:path'
+      5| import { createCanvas, loadImage } from '@napi-rs/canvas'
+       | ^
+      6| import { MAX_DECODE_EDGE, shrinkImage } from '../src/image-shrink.js'
+      7|
+
+Caused by: Error: Cannot find package '@napi-rs/canvas' imported from /tmp/dsh-pr74/tests/image-shrink.spec.ts
+ ❯ tests/image-shrink.spec.ts:13:18
+ ❯ tests/image-shrink.spec.ts:5:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  tests/interim.spec.ts [ tests/interim.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/interim.spec.ts
+ ❯ tests/interim.spec.ts:16:1
+     14| import { Context } from '@deepseek-ai/cordis'
+     15| import type {} from '@deepseek-ai/dsh-session'
+     16| import WebSocket from 'ws'
+       | ^
+     17|
+     18| import { OneBotConnection } from '../src/connection.js'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  tests/issue56-mapping-merge.spec.ts [ tests/issue56-mapping-merge.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/issue56-mapping-merge.spec.ts
+ ❯ tests/issue56-mapping-merge.spec.ts:17:1
+     15| import { join } from 'node:path'
+     16| import { Context } from '@deepseek-ai/cordis'
+     17| import WebSocket from 'ws'
+       | ^
+     18| import type {} from '@deepseek-ai/dsh-session'
+     19|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  tests/issue61-restart-resume.spec.ts [ tests/issue61-restart-resume.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/issue61-restart-resume.spec.ts
+ ❯ tests/issue61-restart-resume.spec.ts:22:1
+     20| import { join } from 'node:path'
+     21| import { Context } from '@deepseek-ai/cordis'
+     22| import WebSocket from 'ws'
+       | ^
+     23| import type {} from '@deepseek-ai/dsh-session'
+     24|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  tests/issue61-startup-resume-toggle.spec.ts [ tests/issue61-startup-resume-toggle.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/issue61-startup-resume-toggle.spec.ts
+ ❯ tests/issue61-startup-resume-toggle.spec.ts:25:1
+     23| import { join } from 'node:path'
+     24| import { Context } from '@deepseek-ai/cordis'
+     25| import WebSocket from 'ws'
+       | ^
+     26| import type {} from '@deepseek-ai/dsh-session'
+     27|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  tests/mapping-settings.spec.ts [ tests/mapping-settings.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+ ❯ src/connection.ts:11:1
+      9| import { randomUUID, timingSafeEqual } from 'node:crypto'
+     10| import type { IncomingMessage } from 'node:http'
+     11| import WebSocket, { WebSocketServer } from 'ws'
+       | ^
+     12|
+     13| import { describeError, errorStack } from './errors.js'
+ ❯ tests/mapping-settings.spec.ts:15:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  tests/media-ext.spec.ts [ tests/media-ext.spec.ts ]
+Error: Cannot find package '@napi-rs/canvas' imported from /tmp/dsh-pr74/tests/media-ext.spec.ts
+ ❯ tests/media-ext.spec.ts:13:1
+     11| import { tmpdir } from 'node:os'
+     12| import { join } from 'node:path'
+     13| import { createCanvas } from '@napi-rs/canvas'
+       | ^
+     14|
+     15| import { MediaStore, matchImageExt, sniffImageExt } from '../src/media…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  tests/outbound.spec.ts [ tests/outbound.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+ ❯ src/connection.ts:11:1
+      9| import { randomUUID, timingSafeEqual } from 'node:crypto'
+     10| import type { IncomingMessage } from 'node:http'
+     11| import WebSocket, { WebSocketServer } from 'ws'
+       | ^
+     12|
+     13| import { describeError, errorStack } from './errors.js'
+ ❯ tests/outbound.spec.ts:15:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL  tests/registry.spec.ts [ tests/registry.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/registry.spec.ts
+ ❯ tests/registry.spec.ts:16:1
+     14| import { join } from 'node:path'
+     15| import { Context } from '@deepseek-ai/cordis'
+     16| import WebSocket from 'ws'
+       | ^
+     17| import type {} from '@deepseek-ai/dsh-session'
+     18|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL  tests/session-switch.spec.ts [ tests/session-switch.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/src/connection.ts
+ ❯ src/connection.ts:11:1
+      9| import { randomUUID, timingSafeEqual } from 'node:crypto'
+     10| import type { IncomingMessage } from 'node:http'
+     11| import WebSocket, { WebSocketServer } from 'ws'
+       | ^
+     12|
+     13| import { describeError, errorStack } from './errors.js'
+ ❯ tests/session-switch.spec.ts:18:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL  tests/session-v4-persistence.spec.ts [ tests/session-v4-persistence.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/session-v4-persistence.spec.ts
+ ❯ tests/session-v4-persistence.spec.ts:27:1
+     25| import { join } from 'node:path'
+     26| import { Context } from '@deepseek-ai/cordis'
+     27| import WebSocket from 'ws'
+       | ^
+     28|
+     29| import { OneBotConnection } from '../src/connection.js'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL  tests/stt-dsh.spec.ts [ tests/stt-dsh.spec.ts ]
+Error: Cannot find package 'silk-wasm' imported from /tmp/dsh-pr74/tests/stt-dsh.spec.ts
+ ❯ tests/stt-dsh.spec.ts:17:1
+     15|
+     16| import { afterEach, describe, expect, it, vi } from 'vitest'
+     17| import { encode } from 'silk-wasm'
+       | ^
+     18|
+     19| import { pcm16ToWav, type SpeechToTextLike, type SttConfig, Transcribe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL  tests/stt-silk.spec.ts [ tests/stt-silk.spec.ts ]
+Error: Cannot find package 'silk-wasm' imported from /tmp/dsh-pr74/tests/stt-silk.spec.ts
+ ❯ tests/stt-silk.spec.ts:15:1
+     13| import { join } from 'node:path'
+     14|
+     15| import { encode } from 'silk-wasm'
+       | ^
+     16|
+     17| import { isSilkData, pcm16ToWav, Transcriber, writeSilkWav } from '../…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
+
+ FAIL  tests/t1-port.spec.ts [ tests/t1-port.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/helpers/bridge-harness.ts
+ ❯ tests/helpers/bridge-harness.ts:15:1
+     13| import { Context } from '@deepseek-ai/cordis'
+     14| import type { SessionEvent } from '@deepseek-ai/dsh-session'
+     15| import WebSocket from 'ws'
+       | ^
+     16|
+     17| import { OneBotConnection } from '../../src/connection.js'
+ ❯ tests/t1-port.spec.ts:4:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
+
+ FAIL  tests/t2i-fonts.spec.ts [ tests/t2i-fonts.spec.ts ]
+Error: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock
+ ❯ src/t2i/fonts.ts:14:1
+     12|  */
+     13|
+     14| import { GlobalFonts, createCanvas } from '@napi-rs/canvas'
+       | ^
+     15| import { existsSync, mkdtempSync, readFileSync, writeFileSync } from '…
+     16| import { tmpdir } from 'node:os'
+ ❯ tests/t2i-fonts.spec.ts:32:1
+
+Caused by: Error: Cannot find package '@napi-rs/canvas' imported from /tmp/dsh-pr74/tests/t2i-fonts.spec.ts
+ ❯ tests/t2i-fonts.spec.ts:18:18
+ ❯ src/t2i/fonts.ts:14:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
+
+ FAIL  tests/t2i-render.spec.ts [ tests/t2i-render.spec.ts ]
+Error: Cannot find package '@napi-rs/canvas' imported from /tmp/dsh-pr74/tests/t2i-render.spec.ts
+ ❯ tests/t2i-render.spec.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { createCanvas, loadImage } from '@napi-rs/canvas'
+       | ^
+      3| import { renderTextImage, CARD_WIDTH } from '../src/t2i/index.js'
+      4| import { FontManager } from '../src/t2i/fonts.js'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯
+
+ FAIL  tests/t7-port.spec.ts [ tests/t7-port.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/helpers/bridge-harness.ts
+ ❯ tests/helpers/bridge-harness.ts:15:1
+     13| import { Context } from '@deepseek-ai/cordis'
+     14| import type { SessionEvent } from '@deepseek-ai/dsh-session'
+     15| import WebSocket from 'ws'
+       | ^
+     16|
+     17| import { OneBotConnection } from '../../src/connection.js'
+ ❯ tests/t7-port.spec.ts:24:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯
+
+ FAIL  tests/trace.spec.ts [ tests/trace.spec.ts ]
+Error: Cannot find package 'ws' imported from /tmp/dsh-pr74/tests/helpers/bridge-harness.ts
+ ❯ tests/helpers/bridge-harness.ts:15:1
+     13| import { Context } from '@deepseek-ai/cordis'
+     14| import type { SessionEvent } from '@deepseek-ai/dsh-session'
+     15| import WebSocket from 'ws'
+       | ^
+     16|
+     17| import { OneBotConnection } from '../../src/connection.js'
+ ❯ tests/trace.spec.ts:18:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯
+
+
+ Test Files  51 failed | 14 passed (65)
+      Tests  277 passed | 4 skipped (281)
+   Start at  21:31:17
+   Duration  7.43s (import 27%, transform 27%, tests 23%, worker 22%, environment 1%)
+
+    Isolate  65 workers spawned · ~193ms startup each (spawn + environment, per file)
+             at least ~3.99s faster with isolate: false — reuses workers across files instead of one per file
+
+=== PR74 verify pipeline exit=1 2026-12-14 21:31:25 ===
+=== retry: npm install --legacy-peer-deps 2026-12-14 21:32:25 ===
+
+added 75 packages, removed 20 packages, and changed 2 packages in 2s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+=== build 2026-12-14 21:32:27 ===
+linked host packages from: /vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules
+=== Compiling src → lib (tsc Version 5.9.3, dsh install: /vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules) ===
+=== Build complete ===
+lib/:
+total 988
+drwxr-xr-x 4 Harness Harness   4096 Dec 14 21:30 .
+drwxr-xr-x 8 Harness Harness   4096 Dec 14 21:31 ..
+-rw-r--r-- 1 Harness Harness   2828 Dec 14 21:32 ask-foreground.js
+-rw-r--r-- 1 Harness Harness   9977 Dec 14 21:32 ask-tool.js
+-rw-r--r-- 1 Harness Harness  85754 Dec 14 21:32 bridge.js
+-rw-r--r-- 1 Harness Harness   9167 Dec 14 21:32 bystander.js
+-rw-r--r-- 1 Harness Harness   5968 Dec 14 21:32 card-relay.js
+-rw-r--r-- 1 Harness Harness   7060 Dec 14 21:32 chat-tails.js
+-rw-r--r-- 1 Harness Harness  11544 Dec 14 21:32 chat.js
+-rw-r--r-- 1 Harness Harness 170938 Dec 14 21:32 client.js
+-rw-r--r-- 1 Harness Harness  73135 Dec 14 21:32 commands.js
+-rw-r--r-- 1 Harness Harness  31164 Dec 14 21:32 connection.js
+-rw-r--r-- 1 Harness Harness  22336 Dec 14 21:32 cq.js
+-rw-r--r-- 1 Harness Harness  23431 Dec 14 21:32 deferred.js
+-rw-r--r-- 1 Harness Harness   1241 Dec 14 21:32 errors.js
+-rw-r--r-- 1 Harness Harness   6804 Dec 14 21:32 gif-sheet.js
+-rw-r--r-- 1 Harness Harness  14752 Dec 14 21:32 health.js
+-rw-r--r-- 1 Harness Harness   6628 Dec 14 21:32 image-shrink.js
+-rw-r--r-- 1 Harness Harness   7585 Dec 14 21:32 inbound-queue.js
+-rw-r--r-- 1 Harness Harness  46475 Dec 14 21:32 inbound.js
+-rw-r--r-- 1 Harness Harness  51335 Dec 14 21:32 index.js
+-rw-r--r-- 1 Harness Harness  10725 Dec 14 21:32 inject.js
+-rw-r--r-- 1 Harness Harness  16459 Dec 14 21:32 interim.js
+-rw-r--r-- 1 Harness Harness  26029 Dec 14 21:32 media.js
+-rw-r--r-- 1 Harness Harness  14617 Dec 14 21:32 napcat-api.js
+-rw-r--r-- 1 Harness Harness    827 Dec 14 21:32 notices.js
+-rw-r--r-- 1 Harness Harness  42930 Dec 14 21:32 outbound.js
+-rw-r--r-- 1 Harness Harness   2371 Dec 14 21:32 poke.js
+-rw-r--r-- 1 Harness Harness   3329 Dec 14 21:32 prompt-setup.js
+-rw-r--r-- 1 Harness Harness  12831 Dec 14 21:32 prompt.js
+-rw-r--r-- 1 Harness Harness   7667 Dec 14 21:32 qq-faces.js
+-rw-r--r-- 1 Harness Harness   2477 Dec 14 21:32 question-answer.js
+-rw-r--r-- 1 Harness Harness  10407 Dec 14 21:32 record.js
+-rw-r--r-- 1 Harness Harness   3930 Dec 14 21:32 ref.js
+-rw-r--r-- 1 Harness Harness  76217 Dec 14 21:32 registry.js
+-rw-r--r-- 1 Harness Harness  10961 Dec 14 21:32 replay.js
+-rw-r--r-- 1 Harness Harness  36477 Dec 14 21:32 settings-remote.js
+-rw-r--r-- 1 Harness Harness   4607 Dec 14 21:32 split.js
+-rw-r--r-- 1 Harness Harness  15138 Dec 14 21:32 stt.js
+drwxr-xr-x 2 Harness Harness   4096 Dec 14 21:30 t2i
+-rw-r--r-- 1 Harness Harness  27327 Dec 14 21:32 tools.js
+-rw-r--r-- 1 Harness Harness  16259 Dec 14 21:32 trace.js
+drwxr-xr-x 3 Harness Harness   4096 Dec 14 21:30 types
+
+lib/types/:
+total 384
+drwxr-xr-x 3 Harness Harness  4096 Dec 14 21:30 .
+drwxr-xr-x 4 Harness Harness  4096 Dec 14 21:30 ..
+-rw-r--r-- 1 Harness Harness  2858 Dec 14 21:32 ask-foreground.d.ts
+-rw-r--r-- 1 Harness Harness  4873 Dec 14 21:32 ask-tool.d.ts
+-rw-r--r-- 1 Harness Harness 45093 Dec 14 21:32 bridge.d.ts
+-rw-r--r-- 1 Harness Harness  4931 Dec 14 21:32 bystander.d.ts
+-rw-r--r-- 1 Harness Harness  3675 Dec 14 21:32 card-relay.d.ts
+-rw-r--r-- 1 Harness Harness  2427 Dec 14 21:32 chat-tails.d.ts
+-rw-r--r-- 1 Harness Harness  9695 Dec 14 21:32 chat.d.ts
+-rw-r--r-- 1 Harness Harness    56 Dec 14 21:32 client.d.ts
+-rw-r--r-- 1 Harness Harness 15088 Dec 14 21:32 commands.d.ts
+-rw-r--r-- 1 Harness Harness  7967 Dec 14 21:32 connection.d.ts
+-rw-r--r-- 1 Harness Harness  5995 Dec 14 21:32 cq.d.ts
+-rw-r--r-- 1 Harness Harness  9407 Dec 14 21:32 deferred.d.ts
+-rw-r--r-- 1 Harness Harness   945 Dec 14 21:32 errors.d.ts
+-rw-r--r-- 1 Harness Harness  1430 Dec 14 21:32 gif-sheet.d.ts
+-rw-r--r-- 1 Harness Harness  4306 Dec 14 21:32 health.d.ts
+-rw-r--r-- 1 Harness Harness  1657 Dec 14 21:32 image-shrink.d.ts
+-rw-r--r-- 1 Harness Harness  4751 Dec 14 21:32 inbound-queue.d.ts
+-rw-r--r-- 1 Harness Harness 17857 Dec 14 21:32 inbound.d.ts
+-rw-r--r-- 1 Harness Harness 17296 Dec 14 21:32 index.d.ts
+-rw-r--r-- 1 Harness Harness  4757 Dec 14 21:32 inject.d.ts
+-rw-r--r-- 1 Harness Harness 10967 Dec 14 21:32 interim.d.ts
+-rw-r--r-- 1 Harness Harness  6750 Dec 14 21:32 media.d.ts
+-rw-r--r-- 1 Harness Harness  5368 Dec 14 21:32 napcat-api.d.ts
+-rw-r--r-- 1 Harness Harness  1426 Dec 14 21:32 notices.d.ts
+-rw-r--r-- 1 Harness Harness 18751 Dec 14 21:32 outbound.d.ts
+-rw-r--r-- 1 Harness Harness  1886 Dec 14 21:32 poke.d.ts
+-rw-r--r-- 1 Harness Harness  1711 Dec 14 21:32 prompt-setup.d.ts
+-rw-r--r-- 1 Harness Harness  2574 Dec 14 21:32 prompt.d.ts
+-rw-r--r-- 1 Harness Harness   498 Dec 14 21:32 qq-faces.d.ts
+-rw-r--r-- 1 Harness Harness   969 Dec 14 21:32 question-answer.d.ts
+-rw-r--r-- 1 Harness Harness  4567 Dec 14 21:32 record.d.ts
+-rw-r--r-- 1 Harness Harness  3996 Dec 14 21:32 ref.d.ts
+-rw-r--r-- 1 Harness Harness 25800 Dec 14 21:32 registry.d.ts
+-rw-r--r-- 1 Harness Harness  2089 Dec 14 21:32 replay.d.ts
+-rw-r--r-- 1 Harness Harness 13866 Dec 14 21:32 settings-remote.d.ts
+-rw-r--r-- 1 Harness Harness  1693 Dec 14 21:32 split.d.ts
+-rw-r--r-- 1 Harness Harness  4959 Dec 14 21:32 stt.d.ts
+drwxr-xr-x 2 Harness Harness  4096 Dec 14 21:30 t2i
+-rw-r--r-- 1 Harness Harness  2292 Dec 14 21:32 tools.d.ts
+-rw-r--r-- 1 Harness Harness  9658 Dec 14 21:32 trace.d.ts
+=== vitest full 2026-12-14 21:32:31 ===
+[dsh-onebot] starting (mode=forward, media=/tmp/onebot-ask-resolve-vBRoy0, admins=0, trace=off)
+
+stdout | tests/user-questions-resolve.spec.ts > plugin entry wires userQuestions into the bridge > loads without the service and picks it up when the provider arrives later
+[dsh-onebot] mounted (mode=forward, media=/tmp/onebot-ask-resolve-vBRoy0, admins=0, trace=off)
+
+stderr | tests/user-questions-resolve.spec.ts > plugin entry wires userQuestions into the bridge > loads without the service and picks it up when the provider arrives later
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:3001
+
+ ✓ tests/user-questions-resolve.spec.ts (4 tests) 299ms
+stderr | tests/issue26-reply-echo.spec.ts > #26：回复正文不拼接后到/回显的用户消息 > queue：第二条消息进入下一回合（独立 followup），其原文不得出现在任何回复正文里
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue26-reply-echo.spec.ts > #26：回复正文不拼接后到/回显的用户消息 > steer：第一条回复发出前第二条消息插话进当前回合，其原文不得拼进该回合回复
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39641 (path /ws or /)
+
+ ✓ tests/poke.spec.ts (8 tests) 19ms
+ ✓ tests/split.spec.ts (30 tests) 26ms
+stderr | tests/issue26-reply-echo.spec.ts > #26：回复正文不拼接后到/回显的用户消息 > steer：第一条回复发出前第二条消息插话进当前回合，其原文不得拼进该回合回复
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/issue26-reply-echo.spec.ts (2 tests) 613ms
+   ✓ #26：回复正文不拼接后到/回显的用户消息 > queue：第二条消息进入下一回合（独立 followup），其原文不得出现在任何回复正文里  345ms
+ ✓ tests/stt-find.spec.ts (7 tests | 4 skipped) 14ms
+stderr | tests/media-ext.spec.ts > matchImageExt > keeps .jpeg for JPEG content and keeps the path when the file is missing
+[dsh-onebot] image type check failed, keeping name: ENOENT: no such file or directory, open '/tmp/onebot-ext-B8AoMb/gone.jpg'
+
+ ✓ tests/t2i-measure.spec.ts (10 tests) 12ms
+ ✓ tests/hotfix-043.spec.ts (2 tests) 117ms
+ ✓ tests/media-ext.spec.ts (8 tests) 472ms
+   ✓ renaming runs before shrinking > a large PNG that would default to .jpg is shrunk to a .png  451ms
+ ✓ tests/t2i-fonts.spec.ts (5 tests) 61ms
+ ✓ tests/prompt.spec.ts (3 tests) 6ms
+ ✓ tests/config-alias.spec.ts (6 tests) 52ms
+ ✓ tests/errors.spec.ts (7 tests) 8ms
+
+ Test Files  65 passed (65)
+      Tests  1199 passed | 5 skipped (1204)
+   Start at  21:32:32
+   Duration  50.98s (transform 2.67s, setup 0ms, collect 25.76s, tests 107.60s, environment 18ms, prepare 6.05s)
+
+=== PR74 verify pipeline exit=0 2026-12-14 21:33:23 ===

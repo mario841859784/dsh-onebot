@@ -1,0 +1,2781 @@
+
+ RUN  v3.2.7 /tmp/dsh-issue75a
+
+stdout | tests/inbound.spec.ts > inbound pipeline > runs the full inbound→agent→outbound pipeline
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37383 (path /ws or /)
+
+stdout | tests/mapping-settings.spec.ts > mapping-file settings persistence (M3-D4b) > persists /mode and /goal through the command setters and restores them on restart
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43941 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands > routes slash commands before the model: /new opens a fresh session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40161 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > runs the full inbound→agent→outbound pipeline
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > sends an error notice on a failed turn
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46423 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > routes slash commands before the model: /new opens a fresh session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > routes slash commands before the model: /stop cancels, unknown goes to the model
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40133 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > sends an error notice on a failed turn
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > keeps hostile group nicknames from forging prefix lines (M1-A7)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36759 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > routes slash commands before the model: /stop cancels, unknown goes to the model
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > blocks slash commands for non-admin users
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40619 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > keeps hostile group nicknames from forging prefix lines (M1-A7)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > strips control characters and truncates overlong group nicknames (M1-A7)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38871 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > blocks slash commands for non-admin users
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/inbound.spec.ts > inbound pipeline > strips control characters and truncates overlong group nicknames (M1-A7)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > renders the member /help card (memberVisible rows only) for a non-admin (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42175 (path /ws or /)
+
+stdout | tests/inbound.spec.ts > inbound pipeline > hands a QQ card to the model as text inside the boundary, and the photo after it keeps its slot
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43013 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > renders the member /help card (memberVisible rows only) for a non-admin (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/inbound.spec.ts > inbound pipeline > hands a QQ card to the model as text inside the boundary, and the photo after it keeps its slot
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /new retires the chat agent and starts a fresh session on the next message
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42733 (path /ws or /)
+
+stdout | tests/inbound.spec.ts > inbound pipeline > expands a quoted QQ card, and an escaped bracket in it does not come back through the quote path
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33129 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > expands a quoted QQ card, and an escaped bracket in it does not come back through the quote path
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > expands a forward message through NapCat node format (get_forward_msg with id+message_id)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33027 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /new retires the chat agent and starts a fresh session on the next message
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /model shows the current model and switches with provider/model
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37953 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > expands a forward message through NapCat node format (get_forward_msg with id+message_id)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > collects forward-embedded images into the media pipeline and recurses into nested nodes
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42587 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > collects forward-embedded images into the media pipeline and recurses into nested nodes
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > accepts all three forward node shapes: data.message, data.content, top-level node.message, and flat content
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33563 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /model shows the current model and switches with provider/model
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /model --default rewrites the deployment default without touching the session selection (M2-C5a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44171 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > accepts all three forward node shapes: data.message, data.content, top-level node.message, and flat content
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > truncates expanded forwards beyond 50 nodes with a self-serve marker
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34913 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /model --default rewrites the deployment default without touching the session selection (M2-C5a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /model rejects unknown argument combinations with the usage line (M2-C5a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43649 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > truncates expanded forwards beyond 50 nodes with a self-serve marker
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > truncates expanded forwards beyond 8000 characters with a self-serve marker
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40737 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > truncates expanded forwards beyond 8000 characters with a self-serve marker
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > reports forward expansion failure with the resId so the model can self-serve
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36395 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /model rejects unknown argument combinations with the usage line (M2-C5a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /workspace switches the directory for the next session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36771 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > reports forward expansion failure with the resId so the model can self-serve
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > rate-limits normal messages with one notice per window and lets commands through (M1-B7)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35389 (path /ws or /)
+
+stderr | tests/mapping-settings.spec.ts > mapping-file settings persistence (M3-D4b) > persists /mode and /goal through the command setters and restores them on restart
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/mapping-settings.spec.ts > silence-window persistence (T3-board /silent) > persists /silent through the command accessor and re-arms the window after a restart
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43241 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /workspace switches the directory for the next session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /id /ver /status report the session state
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33743 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /id /ver /status report the session state
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /goal /plan /mode set per-chat state and forward to host plan command
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37101 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > rate-limits normal messages with one notice per window and lets commands through (M1-B7)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > rateLimitPerMinute 0 disables the inbound rate limit (M1-B7)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34839 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > rateLimitPerMinute 0 disables the inbound rate limit (M1-B7)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound pipeline > injects RESTRICTED_PREFIX for restricted group members but not for admins (M2-T0 outbound gate)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36421 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound pipeline > injects RESTRICTED_PREFIX for restricted group members but not for admins (M2-T0 outbound gate)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps a forged [HH:MM 昵称(QQ)] metadata line inside the boundary
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44437 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /goal /plan /mode set per-chat state and forward to host plan command
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > forwards host commands with the 4-arg execute signature dsh 0.1.5-rc.1 requires (empty attachments array in slot 3, AbortSignal in slot 4) and unwraps the settled { commandId, result } wrapper
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38159 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps a forged [HH:MM 昵称(QQ)] metadata line inside the boundary
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps forged system-prompt text inside the boundary
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41675 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > forwards host commands with the 4-arg execute signature dsh 0.1.5-rc.1 requires (empty attachments array in slot 3, AbortSignal in slot 4) and unwraps the settled { commandId, result } wrapper
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34261 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps forged system-prompt text inside the boundary
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps a forged [受限用户:仅问答] tag inside the boundary while the framework one stays outside
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35711 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps a forged [受限用户:仅问答] tag inside the boundary while the framework one stays outside
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps a quote expansion forging conversation history inside the boundary
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45233 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps a quote expansion forging conversation history inside the boundary
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > neutralizes a nickname forged to close the boundary (whitelist strips markup)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:32859 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /permission numeric index resolves against the live available list (no snapshot)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40573 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > neutralizes a nickname forged to close the boundary (whitelist strips markup)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps a forged 【当前目标】 directive line inside the boundary (no /goal set)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41373 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /permission numeric index resolves against the live available list (no snapshot)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /permission bare form renders the Chinese menu (← 当前 + usage line); preset names outside the default two show 部署自定义, never a guess
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35201 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > M3-D5 prompt-injection isolation > keeps a forged 【当前目标】 directive line inside the boundary (no /goal set)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound media resolution (SnowLuma 适配 T1 #3/#4) > resolves a group file via get_group_file_url({group_id, file_id}) and downloads the url
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42151 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /permission bare form renders the Chinese menu (← 当前 + usage line); preset names outside the default two show 部署自定义, never a guess
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /permission falls back to the raw host relay + QQ hint when the reply shape changes (parse-failure guard, no crash)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34873 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound media resolution (SnowLuma 适配 T1 #3/#4) > resolves a group file via get_group_file_url({group_id, file_id}) and downloads the url
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound media resolution (SnowLuma 适配 T1 #3/#4) > falls back to the private/get_file chain when get_group_file_url yields no url
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40621 (path /ws or /)
+
+stderr | tests/mapping-settings.spec.ts > silence-window persistence (T3-board /silent) > persists /silent through the command accessor and re-arms the window after a restart
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/mapping-settings.spec.ts > silence-window persistence (T3-board /silent) > persists /silent through the command accessor and re-arms the window after a restart
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34293 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /permission falls back to the raw host relay + QQ hint when the reply shape changes (parse-failure guard, no crash)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /permission without a live chat asks to open a session first and never reaches the host (same gate as /plan)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35669 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound media resolution (SnowLuma 适配 T1 #3/#4) > falls back to the private/get_file chain when get_group_file_url yields no url
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound media resolution (SnowLuma 适配 T1 #3/#4) > prefers the get_record base64 field (SnowLuma transcodes server-side)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34545 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /permission without a live chat asks to open a session first and never reaches the host (same gate as /plan)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /retry re-feeds the last user message; /new clears it
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43665 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound media resolution (SnowLuma 适配 T1 #3/#4) > prefers the get_record base64 field (SnowLuma transcodes server-side)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > keeps a photo in its own slot after a sticker
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39007 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > keeps a photo in its own slot after a sticker
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > resolves a sticker after a photo to its local path
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40523 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /retry re-feeds the last user message; /new clears it
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /preset switches the agent preset for the next session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34807 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > resolves a sticker after a photo to its local path
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > resolves a lone sticker to its local path, with sub_type as a string too
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46745 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > resolves a lone sticker to its local path, with sub_type as a string too
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > treats an mface with a url the same way
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40953 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > treats an mface with a url the same way
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > keeps a plain [表情包] when the sticker download fails, and the photo keeps its slot
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35697 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /preset switches the agent preset for the next session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /ocr recognizes the most recent inbound image
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39555 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > keeps a plain [表情包] when the sticker download fails, and the photo keeps its slot
+[dsh-onebot] media resolve failed: download failed: HTTP 404 for http://127.0.0.1:34371/missing
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > keeps a plain [表情包] when the sticker download fails, and the photo keeps its slot
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > keeps a plain [表情包] when the sticker download fails, and the photo keeps its slot
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:32895 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /ocr recognizes the most recent inbound image
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > command messages carrying media skip media downloads (M1-C6a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37717 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > keeps a plain [表情包] when the sticker download fails, and the photo keeps its slot
+[dsh-onebot] media resolve failed: download failed: HTTP 404 for http://127.0.0.1:39161/missing
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > keeps a plain [表情包] when the sticker download fails, and the photo keeps its slot
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > gives two stickers with the same file name one slot each
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41563 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > command messages carrying media skip media downloads (M1-C6a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /ocr resolves the image registered from a command message (M1-C6a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35879 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > gives two stickers with the same file name one slot each
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > gives two stickers with the same file name one slot each
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45199 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /ocr resolves the image registered from a command message (M1-C6a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /help lists the full routed command table for an admin (M2-T0 command table)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37539 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > gives two stickers with the same file name one slot each
+[dsh-onebot] media resolve failed: download failed: HTTP 404 for http://127.0.0.1:40343/missing
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > gives two stickers with the same file name one slot each
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > does not let a sticker fill the slot of a photo that failed to download
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41845 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /help lists the full routed command table for an admin (M2-T0 command table)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37755 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > does not let a sticker fill the slot of a photo that failed to download
+[dsh-onebot] media resolve failed: download failed: HTTP 404 for http://127.0.0.1:40897/missing
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > does not let a sticker fill the slot of a photo that failed to download
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > lands the replacement on a hand-typed identical label placed ahead of the sticker
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36275 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > lands the replacement on a hand-typed identical label placed ahead of the sticker
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > inbound stickers next to photos > leaves messages without stickers alone
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42891 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > inbound stickers next to photos > leaves messages without stickers alone
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > 群聊旁观 (#58) > 默认关：未 @ 的群消息零行为（不缓冲不派发）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39139 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > 群聊旁观 (#58) > 默认关：未 @ 的群消息零行为（不缓冲不派发）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > 群聊旁观 (#58) > 开启后：未 @ 群消息进缓冲，问句触发一次回顾回合（member 角色文本形状）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43953 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /healthcheck is an equivalent alias of /doctor: same handler, same output (T1 rename)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46381 (path /ws or /)
+
+stderr | tests/mapping-settings.spec.ts > silence-window persistence (T3-board /silent) > persists /silent through the command accessor and re-arms the window after a restart
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/mapping-settings.spec.ts (20 tests) 7132ms
+   ✓ mapping-file settings persistence (M3-D4b) > persists /mode and /goal through the command setters and restores them on restart  2258ms
+   ✓ silence-window persistence (T3-board /silent) > persists /silent through the command accessor and re-arms the window after a restart  4790ms
+stderr | tests/commands.spec.ts > commands > /healthcheck is an equivalent alias of /doctor: same handler, same output (T1 rename)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /doctor test sends a marker through the full outbound pipeline and reports success with latency (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46693 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /doctor test sends a marker through the full outbound pipeline and reports success with latency (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /doctor test reports a send failure describeError-style without crashing the router (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36143 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /doctor test reports a send failure describeError-style without crashing the router (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33593 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > 群聊旁观 (#58) > 开启后：未 @ 群消息进缓冲，问句触发一次回顾回合（member 角色文本形状）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inbound.spec.ts > 群聊旁观 (#58) > 忙回合跳过：agent 运行中触发不派发，冷却不消耗
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46765 (path /ws or /)
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > registers ask_user_question into the agent scope (installChannelScope)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43063 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > registers ask_user_question into the agent scope (installChannelScope)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > intercepts a pure option reply, settles it via userQuestions, receipts, and does not dispatch
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46415 (path /ws or /)
+
+stderr | tests/inbound.spec.ts > 群聊旁观 (#58) > 忙回合跳过：agent 运行中触发不派发，冷却不消耗
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/inbound.spec.ts (52 tests) 8269ms
+   ✓ inbound pipeline > rate-limits normal messages with one notice per window and lets commands through (M1-B7)  574ms
+   ✓ inbound stickers next to photos > keeps a plain [表情包] when the sticker download fails, and the photo keeps its slot  319ms
+   ✓ inbound stickers next to photos > gives two stickers with the same file name one slot each  327ms
+   ✓ 群聊旁观 (#58) > 默认关：未 @ 的群消息零行为（不缓冲不派发）  467ms
+   ✓ 群聊旁观 (#58) > 开启后：未 @ 群消息进缓冲，问句触发一次回顾回合（member 角色文本形状）  661ms
+   ✓ 群聊旁观 (#58) > 忙回合跳过：agent 运行中触发不派发，冷却不消耗  609ms
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > intercepts a pure option reply, settles it via userQuestions, receipts, and does not dispatch
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > intercepts 跳过 as an all-skipped batch and 答:… as the custom answer
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33983 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38167 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > intercepts 跳过 as an all-skipped batch and 答:… as the custom answer
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > falls through when the settle fails (throw / false) and lets the user/message settle event clear the batch
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34979 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > command errors carry a how-to-fix usage/next-step line (usability audit)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38623 (path /ws or /)
+
+stdout | tests/issue27-notices.spec.ts > notices.queue > 缺省 = 默认文案（直证）；自定义 string = 自定义文案且 dedup 不回归（每运行回合至多一条）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33795 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > falls through when the settle fails (throw / false) and lets the user/message settle event clear the batch
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is " 1"
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34351 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > command errors carry a how-to-fix usage/next-step line (usability audit)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > unknown command with a close match suggests candidates and is consumed (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43477 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.queue > 缺省 = 默认文案（直证）；自定义 string = 自定义文案且 dedup 不回归（每运行回合至多一条）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.queue > 自定义 string：文案替换、排队照常、每运行回合至多一条
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34303 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is " 1"
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is "1"
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45137 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > unknown command with a close match suggests candidates and is consumed (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > unknown command without a close match is intercepted by default (unknownCommand: intercept)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42453 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.queue > 自定义 string：文案替换、排队照常、每运行回合至多一条
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.queue > notices.queue=false：排队照常但不发提示（默认/自定义都不发）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37269 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is "1"
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is "1 2"
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41717 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > unknown command without a close match is intercepted by default (unknownCommand: intercept)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > unknownCommand: passthrough restores the fall-through to the model (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34105 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > unknownCommand: passthrough restores the fall-through to the model (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is "1 2"
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is "1,2"
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34269 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands > a path-like first token (/tmp/x) is not a command and still falls through under default intercept (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38181 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.queue > notices.queue=false：排队照常但不发提示（默认/自定义都不发）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.queue > notices.queue=""：排队照常但不发提示（默认/自定义都不发）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35185 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > a path-like first token (/tmp/x) is not a command and still falls through under default intercept (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > non-admin unknown slash commands still hit the admin gate, not the suggestion path (R1 regression)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43037 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is "1,2"
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is "b"
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37433 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > non-admin unknown slash commands still hit the admin gate, not the suggestion path (R1 regression)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34739 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.queue > notices.queue=""：排队照常但不发提示（默认/自定义都不发）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.steerAccepted > 自定义 string：自动回执与 /steer 命令确认都改用自定义文案
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44981 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is "b"
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is " 答:就用方案A"
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33877 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.steerAccepted > 自定义 string：自动回执与 /steer 命令确认都改用自定义文案
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.steerAccepted > false：自动回执不发；/steer 命令确认保持默认文案（命令回执不受开关影响）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45211 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41743 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is " 答:就用方案A"
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is " 跳过"
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38357 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.steerAccepted > false：自动回执不发；/steer 命令确认保持默认文案（命令回执不受开关影响）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.steerAccepted > 空串：自动回执与 /steer 命令确认都不发（steer 本身照常受理）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35857 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35961 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > settles an @bot reply whose text segment is " 跳过"
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > still lets a non-answer @bot message reach the conversation with its mention
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37285 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.steerAccepted > 空串：自动回执与 /steer 命令确认都不发（steer 本身照常受理）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.answerAccepted > 自定义 string：回答回执改用自定义文案
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41589 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > still lets a non-answer @bot message reach the conversation with its mention
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35739 (path /ws or /)
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > drops a bare reply without the mention, as the README says
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46823 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.answerAccepted > 自定义 string：回答回执改用自定义文案
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.answerAccepted > notices.answerAccepted=false：回答回执不发（结算照常）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46217 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies under the default requireMention > drops a bare reply without the mention, as the README says
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies with requireMention: false > does not take an @ of another member as an answer
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34059 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36043 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies with requireMention: false > does not take an @ of another member as an answer
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies with requireMention: false > does not take an @ of an id that starts with the bot id as an answer
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40963 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.answerAccepted > notices.answerAccepted=false：回答回执不发（结算照常）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.answerAccepted > notices.answerAccepted=""：回答回执不发（结算照常）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46223 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44213 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies with requireMention: false > does not take an @ of an id that starts with the bot id as an answer
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies with requireMention: false > settles a bare reply
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35703 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > #17: a throwing model.current() degrades /model and /status to the deployment default instead of crashing
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42617 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies with requireMention: false > settles a bare reply
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/issue27-notices.spec.ts > notices.answerAccepted > notices.answerAccepted=""：回答回执不发（结算照常）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies with requireMention: false > settles an @bot reply
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35117 (path /ws or /)
+
+stdout | tests/issue27-notices.spec.ts > notices.deferredTimeout > 自定义 string：超时提示改用自定义文案（登记照常）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38145 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.deferredTimeout > 自定义 string：超时提示改用自定义文案（登记照常）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.deferredTimeout > notices.deferredTimeout=false：超时提示不发（补发登记照常）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43041 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > #17: a throwing model.current() degrades /model and /status to the deployment default instead of crashing
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > T1 PR port: /stop 清 pendingTurnRoles > clears queued turn roles on /stop so a later host turn is not elevated by a stale role
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41025 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > group replies with requireMention: false > settles an @bot reply
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > never intercepts when no question batch is outstanding
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40579 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T2-B1/B3 bridge integration (tool registration + answer interception) > never intercepts when no question batch is outstanding
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > settles the ask tool instantly from a QQ reply while the foreground wait is live
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42353 (path /ws or /)
+
+stdout | tests/commands.spec.ts > T1 PR port: /stop 清 pendingTurnRoles > does not touch the queue when nothing is pending (no empty-array churn on other chats)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37559 (path /ws or /)
+
+ ✓ tests/commands.spec.ts (46 tests) 13011ms
+   ✓ commands > routes slash commands before the model: /stop cancels, unknown goes to the model  323ms
+   ✓ commands > slash /model shows the current model and switches with provider/model  322ms
+   ✓ commands > slash /workspace switches the directory for the next session  316ms
+   ✓ commands > slash /id /ver /status report the session state  318ms
+   ✓ commands > slash /goal /plan /mode set per-chat state and forward to host plan command  561ms
+   ✓ commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)  399ms
+   ✓ commands > slash /retry re-feeds the last user message; /new clears it  312ms
+   ✓ commands > slash /preset switches the agent preset for the next session  366ms
+   ✓ commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)  936ms
+   ✓ commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)  810ms
+   ✓ commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)  408ms
+   ✓ commands > command errors carry a how-to-fix usage/next-step line (usability audit)  361ms
+   ✓ commands > unknown command with a close match suggests candidates and is consumed (R1)  313ms
+   ✓ commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path  382ms
+   ✓ commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing  322ms
+   ✓ commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears  339ms
+   ✓ commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists  319ms
+   ✓ commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected  372ms
+   ✓ commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains  375ms
+stderr | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > settles the ask tool instantly from a QQ reply while the foreground wait is live
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > still settles instantly with a degraded attach (zero) — fail-open holds the race without a claim
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43545 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.deferredTimeout > notices.deferredTimeout=false：超时提示不发（补发登记照常）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.deferredTimeout > notices.deferredTimeout=""：超时提示不发（补发登记照常）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44929 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > still settles instantly with a degraded attach (zero) — fail-open holds the race without a claim
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > still settles instantly with a degraded attach (throw) — fail-open holds the race without a claim
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37549 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > still settles instantly with a degraded attach (throw) — fail-open holds the race without a claim
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > releases the claim on the hold deadline → pending, and later replies go through answer()
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42097 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.deferredTimeout > notices.deferredTimeout=""：超时提示不发（补发登记照常）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.rateLimited > 自定义 string：频控提示改用自定义文案，每窗口至多一条不回归
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39341 (path /ws or /)
+
+stdout | tests/bridge.spec.ts > ChatBridge > #4a: a blocked turn/end sends the user-facing notice; a completed turn stays silent
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36449 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > releases the claim on the hold deadline → pending, and later replies go through answer()
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > bridge stop releases every claim — no wait outlives the plugin unload
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43821 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > #4a: a blocked turn/end sends the user-facing notice; a completed turn stays silent
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > slash /new retirement is durable: the retired file records the bare id and a restart skips it (registry round-trip)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36937 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > bridge stop releases every claim — no wait outlives the plugin unload
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/issue27-notices.spec.ts > notices.rateLimited > 自定义 string：频控提示改用自定义文案，每窗口至多一条不回归
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.rateLimited > notices.rateLimited=false：限流丢弃照常但提示不发（窗口推进不受影响）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45719 (path /ws or /)
+
+stdout | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > settles a QQ reply that lands inside the attach window (registration precedes the attach await)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40005 (path /ws or /)
+
+stdout | tests/bridge.spec.ts > ChatBridge > slash /new retirement is durable: the retired file records the bare id and a restart skips it (registry round-trip)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44455 (path /ws or /)
+
+stderr | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > settles a QQ reply that lands inside the attach window (registration precedes the attach await)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/ask-bridge.spec.ts > T3-board foreground instant settle (user-questions/request waterfall) > stop() drains a foreground wait that registers during the registry teardown
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45613 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > slash /new retirement is durable: the retired file records the bare id and a restart skips it (registry round-trip)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/bridge.spec.ts > ChatBridge > slash /new retirement is durable: the retired file records the bare id and a restart skips it (registry round-trip)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/issue27-notices.spec.ts > notices.rateLimited > notices.rateLimited=false：限流丢弃照常但提示不发（窗口推进不受影响）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue27-notices.spec.ts > notices.rateLimited > notices.rateLimited=""：限流丢弃照常但提示不发（窗口推进不受影响）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38607 (path /ws or /)
+
+stdout | tests/bridge.spec.ts > ChatBridge > auto-recalls each interim individually after interimRecallMs even before turn/end
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42629 (path /ws or /)
+
+ ✓ tests/ask-bridge.spec.ts (43 tests) 6815ms
+   ✓ T2-B1/B3 bridge integration (tool registration + answer interception) > intercepts a pure option reply, settles it via userQuestions, receipts, and does not dispatch  318ms
+   ✓ T2-B1/B3 bridge integration (tool registration + answer interception) > intercepts 跳过 as an all-skipped batch and 答:… as the custom answer  360ms
+   ✓ T2-B1/B3 bridge integration (tool registration + answer interception) > falls through when the settle fails (throw / false) and lets the user/message settle event clear the batch  359ms
+   ✓ T3-board foreground instant settle (user-questions/request waterfall) > releases the claim on the hold deadline → pending, and later replies go through answer()  359ms
+   ✓ T3-board foreground instant settle (user-questions/request waterfall) > stop() drains a foreground wait that registers during the registry teardown  301ms
+stderr | tests/bridge.spec.ts > ChatBridge > auto-recalls each interim individually after interimRecallMs even before turn/end
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > gates file edits by QQ admin for onebot chats (A1: non-QQ allowed)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34073 (path /ws or /)
+
+stderr | tests/issue27-notices.spec.ts > notices.rateLimited > notices.rateLimited=""：限流丢弃照常但提示不发（窗口推进不受影响）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/issue27-notices.spec.ts (17 tests) 5984ms
+   ✓ notices.queue > 缺省 = 默认文案（直证）；自定义 string = 自定义文案且 dedup 不回归（每运行回合至多一条）  344ms
+   ✓ notices.queue > 自定义 string：文案替换、排队照常、每运行回合至多一条  318ms
+   ✓ notices.queue > notices.queue=false：排队照常但不发提示（默认/自定义都不发）  372ms
+   ✓ notices.queue > notices.queue=""：排队照常但不发提示（默认/自定义都不发）  369ms
+   ✓ notices.steerAccepted > 空串：自动回执与 /steer 命令确认都不发（steer 本身照常受理）  417ms
+   ✓ notices.answerAccepted > notices.answerAccepted=false：回答回执不发（结算照常）  414ms
+   ✓ notices.answerAccepted > notices.answerAccepted=""：回答回执不发（结算照常）  419ms
+   ✓ notices.deferredTimeout > notices.deferredTimeout=false：超时提示不发（补发登记照常）  515ms
+   ✓ notices.deferredTimeout > notices.deferredTimeout=""：超时提示不发（补发登记照常）  507ms
+   ✓ notices.rateLimited > 自定义 string：频控提示改用自定义文案，每窗口至多一条不回归  461ms
+   ✓ notices.rateLimited > notices.rateLimited=false：限流丢弃照常但提示不发（窗口推进不受影响）  420ms
+   ✓ notices.rateLimited > notices.rateLimited=""：限流丢弃照常但提示不发（窗口推进不受影响）  414ms
+stderr | tests/bridge.spec.ts > ChatBridge > gates file edits by QQ admin for onebot chats (A1: non-QQ allowed)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > freezes the edit role per turn in private chats: member turns stay denied and the admin turn is allowed (M1-A2)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40073 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > freezes the edit role per turn in private chats: member turns stay denied and the admin turn is allowed (M1-A2)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > keeps a running member turn member-gated when an admin interjects in a group (M1-A2)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43943 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > keeps a running member turn member-gated when an admin interjects in a group (M1-A2)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > resolves a host-initiated turn role from the chat initiator (T1 PR port: 私聊查管理员名单，群聊 fail-closed member, M1-A2)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37795 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > resolves a host-initiated turn role from the chat initiator (T1 PR port: 私聊查管理员名单，群聊 fail-closed member, M1-A2)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > sets busy at turn/start and clears at turn/end, gating /retry (M1-B7)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35103 (path /ws or /)
+
+stdout | tests/connection.spec.ts > reverse server > accepts a dial-in client and correlates action calls
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46487 (path /ws or /)
+
+stdout | tests/deferred.spec.ts > deferred 集成 — 超时→登记→完成→补发恰一次 > 超时后静音捕获最终文字，turn/end 补发一次；trace/注册表可查；正常路径零重复
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35391 (path /ws or /)
+
+stdout | tests/connection.spec.ts > reverse server > rejects clients with a bad access token
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35039 (path /ws or /)
+
+stderr | tests/connection.spec.ts > reverse server > rejects clients with a bad access token
+[dsh-onebot] rejecting reverse WS client: bad access token
+
+stdout | tests/connection.spec.ts > reverse server > rejects clients with a wrong but present access token (constant-time compare)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38805 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > sets busy at turn/start and clears at turn/end, gating /retry (M1-B7)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > characterization (M2-C2): lastNickname source per assembly path — create seeds it from the message, resume starts empty and the first message re-seeds it
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38373 (path /ws or /)
+
+stderr | tests/connection.spec.ts > reverse server > rejects clients with a wrong but present access token (constant-time compare)
+[dsh-onebot] rejecting reverse WS client: bad access token
+
+stdout | tests/connection.spec.ts > reverse server > accepts clients authenticating via ?access_token= query parameter (SnowLuma)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45037 (path /ws or /)
+
+stderr | tests/deferred.spec.ts > deferred 集成 — 超时→登记→完成→补发恰一次 > 超时后静音捕获最终文字，turn/end 补发一次；trace/注册表可查；正常路径零重复
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/deferred.spec.ts > deferred 集成 — 超时→登记→完成→补发恰一次 > 重启恢复：注册表 pending 条目在新 bridge 实例恢复跟踪并在回合完成后补发（坏行同时降级跳过）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34641 (path /ws or /)
+
+stdout | tests/connection.spec.ts > reverse server > rejects clients with a wrong ?access_token= query parameter
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34003 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > characterization (M2-C2): lastNickname source per assembly path — create seeds it from the message, resume starts empty and the first message re-seeds it
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > characterization (M2-C2): lastNickname source per assembly path — create seeds it from the message, resume starts empty and the first message re-seeds it
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35717 (path /ws or /)
+
+stderr | tests/connection.spec.ts > reverse server > rejects clients with a wrong ?access_token= query parameter
+[dsh-onebot] rejecting reverse WS client: bad access token
+
+stdout | tests/connection.spec.ts > reverse server > fails pending calls on disconnect
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33583 (path /ws or /)
+
+stderr | tests/deferred.spec.ts > deferred 集成 — 超时→登记→完成→补发恰一次 > 重启恢复：注册表 pending 条目在新 bridge 实例恢复跟踪并在回合完成后补发（坏行同时降级跳过）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/deferred.spec.ts > deferred 集成 — 超时→登记→完成→补发恰一次 > 重启恢复：注册表 pending 条目在新 bridge 实例恢复跟踪并在回合完成后补发（坏行同时降级跳过）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44683 (path /ws or /)
+
+stderr | tests/connection.spec.ts > reverse server > fails pending calls on disconnect
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/connection.spec.ts > reverse server > keeps the new connection healthy when a replaced socket closes late
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36145 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > characterization (M2-C2): lastNickname source per assembly path — create seeds it from the message, resume starts empty and the first message re-seeds it
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > field snapshot (M2-C2): create and resume assemble identical initial ChatAgent state apart from the intended lastNickname divergence
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43851 (path /ws or /)
+
+stderr | tests/deferred.spec.ts > deferred 集成 — 超时→登记→完成→补发恰一次 > 重启恢复：注册表 pending 条目在新 bridge 实例恢复跟踪并在回合完成后补发（坏行同时降级跳过）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/bridge.spec.ts > ChatBridge > field snapshot (M2-C2): create and resume assemble identical initial ChatAgent state apart from the intended lastNickname divergence
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > 重启恢复 terminal 条目后同会话错误回合：⚠️ 运行出错照常发送（不被抑制）、零补发
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:32795 (path /ws or /)
+
+stdout | tests/bridge.spec.ts > ChatBridge > field snapshot (M2-C2): create and resume assemble identical initial ChatAgent state apart from the intended lastNickname divergence
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45217 (path /ws or /)
+
+stdout | tests/connection.spec.ts > reverse server > does not log raw message events
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34847 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > field snapshot (M2-C2): create and resume assemble identical initial ChatAgent state apart from the intended lastNickname divergence
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > inbound pipeline order: policy gate → mention gate → command router → media → quote → dispatch (M2-T0 pipeline)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35129 (path /ws or /)
+
+stderr | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > 重启恢复 terminal 条目后同会话错误回合：⚠️ 运行出错照常发送（不被抑制）、零补发
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > 重启恢复 terminal 条目后同会话错误回合：⚠️ 运行出错照常发送（不被抑制）、零补发
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45391 (path /ws or /)
+
+stderr | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > 重启恢复 terminal 条目后同会话错误回合：⚠️ 运行出错照常发送（不被抑制）、零补发
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > /stop cancelled 条目的收尾回合出错：⚠️ 运行出错照常发送（不被抑制）、零补发
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46093 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > inbound pipeline order: policy gate → mention gate → command router → media → quote → dispatch (M2-T0 pipeline)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > sendInterim bookkeeping: buffer + id backfill + recall timer, with message-id dedupe (M2-T0 interim timing)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39991 (path /ws or /)
+
+stderr | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > /stop cancelled 条目的收尾回合出错：⚠️ 运行出错照常发送（不被抑制）、零补发
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > bridge 层防双发：deferred tracked 回合错误终态时 ⚠️ 运行出错被抑制，补发终态通知恰一条
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41395 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > sendInterim bookkeeping: buffer + id backfill + recall timer, with message-id dedupe (M2-T0 interim timing)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > settleLoop drains the send chain before snapshotting: an in-flight interim is still summarized and recalled (M2-T0 interim timing)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44435 (path /ws or /)
+
+stderr | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > bridge 层防双发：deferred tracked 回合错误终态时 ⚠️ 运行出错被抑制，补发终态通知恰一条
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > 退避窗口内新回合错误收尾：⚠️ 照常发送（不被让位路径吞掉）、回合 B 不产生补发、在途回合 A 补发仍恰一次（T12 🔴-3）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42081 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > settleLoop drains the send chain before snapshotting: an in-flight interim is still summarized and recalled (M2-T0 interim timing)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > golden: private plain-text round produces exactly one text send_msg (M2-T0 golden)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34617 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > golden: private plain-text round produces exactly one text send_msg (M2-T0 golden)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > golden: group @mention with a tool call yields interim → summary card → recall → final in order (M2-T0 golden)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45565 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > golden: group @mention with a tool call yields interim → summary card → recall → final in order (M2-T0 golden)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > golden: a long final renders exactly one t2i image card segment (M2-T0 golden)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42905 (path /ws or /)
+
+stderr | tests/bridge.spec.ts > ChatBridge > golden: a long final renders exactly one t2i image card segment (M2-T0 golden)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/bridge.spec.ts > ChatBridge > sendToChat serializes per chat even for an unregistered chat (B8d/C6b send-chain decoupling)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39953 (path /ws or /)
+
+stderr | tests/connection.spec.ts > forward client > still starts in forward mode with an empty access token
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:34651
+
+stderr | tests/connection.spec.ts > heartbeat pong watchdog > terminates after two heartbeat periods without pong, but not before
+[dsh-onebot] heartbeat timeout: no pong for 75000ms (mode=reverse); terminating socket
+
+stdout | tests/connection.spec.ts > meta event logging > keeps heartbeat meta silent but still logs other meta events
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45037 (path /ws or /)
+
+stdout | tests/connection.spec.ts > meta event logging > keeps heartbeat meta silent but still logs other meta events
+[dsh-onebot] meta event; bot QQ: 10002; life_cycle
+
+stderr | tests/bridge.spec.ts > ChatBridge > sendToChat serializes per chat even for an unregistered chat (B8d/C6b send-chain decoupling)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/bridge.spec.ts (17 tests) 5254ms
+   ✓ ChatBridge > #4a: a blocked turn/end sends the user-facing notice; a completed turn stays silent  337ms
+   ✓ ChatBridge > slash /new retirement is durable: the retired file records the bare id and a restart skips it (registry round-trip)  450ms
+   ✓ ChatBridge > auto-recalls each interim individually after interimRecallMs even before turn/end  325ms
+   ✓ ChatBridge > characterization (M2-C2): lastNickname source per assembly path — create seeds it from the message, resume starts empty and the first message re-seeds it  322ms
+   ✓ ChatBridge > inbound pipeline order: policy gate → mention gate → command router → media → quote → dispatch (M2-T0 pipeline)  520ms
+   ✓ ChatBridge > sendInterim bookkeeping: buffer + id backfill + recall timer, with message-id dedupe (M2-T0 interim timing)  373ms
+   ✓ ChatBridge > settleLoop drains the send chain before snapshotting: an in-flight interim is still summarized and recalled (M2-T0 interim timing)  472ms
+   ✓ ChatBridge > golden: group @mention with a tool call yields interim → summary card → recall → final in order (M2-T0 golden)  321ms
+   ✓ ChatBridge > sendToChat serializes per chat even for an unregistered chat (B8d/C6b send-chain decoupling)  311ms
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+[dsh-onebot] giving up forward WS reconnect after 2 retries (reconnectMaxAttempts=2); check the NapCat ws address and network, then restart the plugin or reload the dsh-onebot channel to reconnect; slow self-heal retries continue every 15s (capped at 120/hour) until the peer comes back
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > gives up after reconnectMaxAttempts retries with recovery guidance and stops scheduling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:43023
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > retries forever when reconnectMaxAttempts is 0
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:45197
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > stop clears the pending reconnect timer and the dial guard
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:34513
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > survives 50 rapid stop/start cycles without ghost timers or duplicate dials
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:40797
+
+stderr | tests/connection.spec.ts > reconnect policy and port conflict (M1-B5) > reverse server logs the port and guidance on EADDRINUSE
+[dsh-onebot] reverse WS server cannot listen on 127.0.0.1:38319: port already in use (EADDRINUSE); stop the process occupying this port, or change config.port; retrying every 15s until the port is released (attempt 1)
+Error: listen EADDRINUSE: address already in use 127.0.0.1:38319
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at node:net:2728:7
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+stdout | tests/connection.spec.ts > frame cap and reverse churn guard (M1-A8) > closes with 1009 a frame that exceeds the 64MiB cap
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43797 (path /ws or /)
+
+stderr | tests/deferred.spec.ts > deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > 退避窗口内新回合错误收尾：⚠️ 照常发送（不被让位路径吞掉）、回合 B 不产生补发、在途回合 A 补发仍恰一次（T12 🔴-3）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/deferred.spec.ts > deferred 集成 — /stop 与零差异面 > /stop 终止该聊天补发跟踪，其他聊天条目不受影响并正常兑现
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35367 (path /ws or /)
+
+stdout | tests/inject.spec.ts > inject disabled (zero behavior) > a pre-existing queue file is never read when no channel is wired
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33797 (path /ws or /)
+
+stderr | tests/connection.spec.ts > frame cap and reverse churn guard (M1-A8) > closes with 1009 a frame that exceeds the 64MiB cap
+[dsh-onebot] reverse WS client error: Max payload size exceeded
+
+stderr | tests/connection.spec.ts > frame cap and reverse churn guard (M1-A8) > closes with 1009 a frame that exceeds the 64MiB cap
+[dsh-onebot] reverse WS client disconnected: 1006 
+
+stdout | tests/connection.spec.ts > frame cap and reverse churn guard (M1-A8) > rejects the 6th healthy-socket replacement within the 60s window
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39423 (path /ws or /)
+
+stderr | tests/connection.spec.ts > frame cap and reverse churn guard (M1-A8) > rejects the 6th healthy-socket replacement within the 60s window
+[dsh-onebot] rejecting reverse WS client: too many connection replacements within 60s
+
+stdout | tests/connection.spec.ts > frame cap and reverse churn guard (M1-A8) > allows paced replacements and the drop-then-redial flow
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45451 (path /ws or /)
+
+stderr | tests/connection.spec.ts > frame cap and reverse churn guard (M1-A8) > allows paced replacements and the drop-then-redial flow
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/connection.spec.ts > injected log port (M3-E3b) > falls back to the console when no log is injected (standalone usability)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39539 (path /ws or /)
+
+stderr | tests/deferred.spec.ts > deferred 集成 — /stop 与零差异面 > /stop 终止该聊天补发跟踪，其他聊天条目不受影响并正常兑现
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/deferred.spec.ts > deferred 集成 — /stop 与零差异面 > 正常完成（未超时）：零补发、零注册表写入，最终回复与基线一致
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41375 (path /ws or /)
+
+stderr | tests/connection.spec.ts > injected log port (M3-E3b) > falls back to the console when no log is injected (standalone usability)
+[dsh-onebot] dropping non-JSON WS frame
+
+stderr | tests/inject.spec.ts > inject disabled (zero behavior) > a pre-existing queue file is never read when no channel is wired
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inject.spec.ts > inject disabled (zero behavior) > a wired-but-not-started channel never polls
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46137 (path /ws or /)
+
+stderr | tests/connection.spec.ts > EADDRINUSE takeover and forward self-heal (W2-①④) > start() returns synchronously while the port is busy (startup is never blocked)
+[dsh-onebot] reverse WS server cannot listen on 127.0.0.1:40921: port already in use (EADDRINUSE); stop the process occupying this port, or change config.port; retrying every 15s until the port is released (attempt 1)
+Error: listen EADDRINUSE: address already in use 127.0.0.1:40921
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at node:net:2728:7
+    at processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+ ✓ tests/connection.spec.ts (39 tests) 4735ms
+   ✓ forward client > dials the server, sends Authorization, and reconnects  2069ms
+   ✓ frame cap and reverse churn guard (M1-A8) > closes with 1009 a frame that exceeds the 64MiB cap  592ms
+stderr | tests/deferred.spec.ts > deferred 集成 — /stop 与零差异面 > 正常完成（未超时）：零补发、零注册表写入，最终回复与基线一致
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/deferred.spec.ts (27 tests) 5024ms
+   ✓ deferred 集成 — 超时→登记→完成→补发恰一次 > 重启恢复：注册表 pending 条目在新 bridge 实例恢复跟踪并在回合完成后补发（坏行同时降级跳过）  384ms
+   ✓ deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > 重启恢复 terminal 条目后同会话错误回合：⚠️ 运行出错照常发送（不被抑制）、零补发  439ms
+   ✓ deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > /stop cancelled 条目的收尾回合出错：⚠️ 运行出错照常发送（不被抑制）、零补发  326ms
+   ✓ deferred 集成 — terminal 条目不吞错误通知 / 防双发抑制路径（T11/T12） > 退避窗口内新回合错误收尾：⚠️ 照常发送（不被让位路径吞掉）、回合 B 不产生补发、在途回合 A 补发仍恰一次（T12 🔴-3）  2223ms
+   ✓ deferred 集成 — /stop 与零差异面 > /stop 终止该聊天补发跟踪，其他聊天条目不受影响并正常兑现  418ms
+   ✓ deferred 集成 — /stop 与零差异面 > 正常完成（未超时）：零补发、零注册表写入，最终回复与基线一致  464ms
+stderr | tests/inject.spec.ts > inject disabled (zero behavior) > a wired-but-not-started channel never polls
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inject.spec.ts > inject dry-run interception > feeds the queue through the real pipeline and intercepts every outbound write including the async agent reply
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38611 (path /ws or /)
+
+stderr | tests/inject.spec.ts > inject dry-run interception > feeds the queue through the real pipeline and intercepts every outbound write including the async agent reply
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inject.spec.ts > inject dry-run interception > skips historical lines at startup and reports the count (trace + log)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40345 (path /ws or /)
+
+stdout | tests/interim.spec.ts > interim tracker > buffers interim text when interimMessages is off and sends only the final step
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44565 (path /ws or /)
+
+stdout | tests/outbound.spec.ts > outbound pipeline > renders a t2i card for long replies (image segment)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38571 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > renders a t2i card for long replies (image segment)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/outbound.spec.ts > outbound pipeline > falls back to a single plain text message when the card exceeds maxImageBytes
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37133 (path /ws or /)
+
+stderr | tests/interim.spec.ts > interim tracker > buffers interim text when interimMessages is off and sends only the final step
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interim tracker > merges ≥2 interim messages into one forward and recalls the originals at turn/end
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40445 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > falls back to a single plain text message when the card exceeds maxImageBytes
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/outbound.spec.ts > outbound pipeline > queues interim-mode final flushes while disconnected and resends them in order on reconnect (M1-B6)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44527 (path /ws or /)
+
+stderr | tests/inject.spec.ts > inject dry-run interception > skips historical lines at startup and reports the count (trace + log)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inject.spec.ts > inject dry-run interception > dry-run=false lets injected rounds really send (documented escape hatch)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45209 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > queues interim-mode final flushes while disconnected and resends them in order on reconnect (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/outbound.spec.ts > outbound pipeline > queues interim-mode final flushes while disconnected and resends them in order on reconnect (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/outbound.spec.ts > outbound pipeline > queues instant finals and error notices while disconnected and resends them in order (M1-B6)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44391 (path /ws or /)
+
+stderr | tests/interim.spec.ts > interim tracker > merges ≥2 interim messages into one forward and recalls the originals at turn/end
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interim tracker > dedupes duplicate assistant/message events for the same message id
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45149 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > queues instant finals and error notices while disconnected and resends them in order (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/outbound.spec.ts > outbound pipeline > queues instant finals and error notices while disconnected and resends them in order (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/outbound.spec.ts > outbound pipeline > does not queue interim sends while disconnected (M1-B6)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40765 (path /ws or /)
+
+stderr | tests/inject.spec.ts > inject dry-run interception > dry-run=false lets injected rounds really send (documented escape hatch)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inject.spec.ts > inject dry-run interception > a real message dispatched to the same chat clears the injected round (no collateral interception)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41437 (path /ws or /)
+
+stderr | tests/interim.spec.ts > interim tracker > dedupes duplicate assistant/message events for the same message id
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interim tracker > leaves a single interim as-is: no merge, no recall
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46411 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > does not queue interim sends while disconnected (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/interim.spec.ts > interim tracker > leaves a single interim as-is: no merge, no recall
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interim tracker > clears unmerged loop residue when a new user message arrives
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33265 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > does not queue interim sends while disconnected (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/outbound.spec.ts > outbound pipeline > caps the per-chat queue at 20 and drops the oldest while disconnected (M1-B6)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34687 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > caps the per-chat queue at 20 and drops the oldest while disconnected (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/interim.spec.ts > interim tracker > clears unmerged loop residue when a new user message arrives
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interim tracker > prunes recalledInterimIds at turn/start; the skip logic survives the prune (B8)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41843 (path /ws or /)
+
+stderr | tests/inject.spec.ts > inject dry-run interception > a real message dispatched to the same chat clears the injected round (no collateral interception)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/inject.spec.ts > inject dry-run interception > injected frames are never recorded (no inject→record→replay loop)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41795 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > caps the per-chat queue at 20 and drops the oldest while disconnected (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/outbound.spec.ts > outbound pipeline > drops queued finals older than the TTL instead of resending them (M1-B6)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35333 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > drops queued finals older than the TTL instead of resending them (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/interim.spec.ts > interim tracker > prunes recalledInterimIds at turn/start; the skip logic survives the prune (B8)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interim tracker > sends one 104-char interim as a single QQ message with one recall and a one-line, contiguously numbered summary card
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43049 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > drops queued finals older than the TTL instead of resending them (M1-B6)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/outbound.spec.ts > outbound pipeline > sendToChat while disconnected: queuable final parks and drains on reconnect, non-queuable throws (M2-T0 outbound gate)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37537 (path /ws or /)
+
+stderr | tests/interim.spec.ts > interim tracker > sends one 104-char interim as a single QQ message with one recall and a one-line, contiguously numbered summary card
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interim tracker > keeps one summary line when an interim carries a [[qq_forward]] block plus body (forward fake id still recalls)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41583 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > sendToChat while disconnected: queuable final parks and drains on reconnect, non-queuable throws (M2-T0 outbound gate)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/inject.spec.ts > inject dry-run interception > injected frames are never recorded (no inject→record→replay loop)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/outbound.spec.ts > outbound pipeline > sendToChat while disconnected: queuable final parks and drains on reconnect, non-queuable throws (M2-T0 outbound gate)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/inject.spec.ts (12 tests) 4381ms
+   ✓ inject disabled (zero behavior) > a pre-existing queue file is never read when no channel is wired  455ms
+   ✓ inject disabled (zero behavior) > a wired-but-not-started channel never polls  370ms
+   ✓ inject dry-run interception > feeds the queue through the real pipeline and intercepts every outbound write including the async agent reply  643ms
+   ✓ inject dry-run interception > skips historical lines at startup and reports the count (trace + log)  625ms
+   ✓ inject dry-run interception > dry-run=false lets injected rounds really send (documented escape hatch)  680ms
+   ✓ inject dry-run interception > a real message dispatched to the same chat clears the injected round (no collateral interception)  767ms
+   ✓ inject dry-run interception > injected frames are never recorded (no inject→record→replay loop)  826ms
+stdout | tests/outbound.spec.ts > outbound pipeline > relays host plan books and option cards to the chat (exit_plan_mode / ask_user_question)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41967 (path /ws or /)
+
+stderr | tests/interim.spec.ts > interim tracker > keeps one summary line when an interim carries a [[qq_forward]] block plus body (forward fake id still recalls)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interimRecall=false degrade switch (M3-D2b): send-only interims > sends interims live but never recalls: no auto-recall timer, no turn/end card, no delete_msg
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42595 (path /ws or /)
+
+stderr | tests/outbound.spec.ts > outbound pipeline > relays host plan books and option cards to the chat (exit_plan_mode / ask_user_question)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > newMessagePolicy — queue（默认，缺省即 queue） > 运行回合中收到 2 条新消息：按序入队 dispatch、排队提示恰 1 条、零 steer
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33039 (path /ws or /)
+
+stderr | tests/interim.spec.ts > interimRecall=false degrade switch (M3-D2b): send-only interims > sends interims live but never recalls: no auto-recall timer, no turn/end card, no delete_msg
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interimRecall=false degrade switch (M3-D2b): send-only interims > keeps every step live and ends the turn with only the final (deferred path, no card/recall)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34193 (path /ws or /)
+
+stdout | tests/outbound.spec.ts > T9: stripBoundaryLeakage > end-to-end: a final reply echoing the boundary is delivered stripped
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38465 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > newMessagePolicy — queue（默认，缺省即 queue） > 运行回合中收到 2 条新消息：按序入队 dispatch、排队提示恰 1 条、零 steer
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/interim.spec.ts > interimRecall=false degrade switch (M3-D2b): send-only interims > keeps every step live and ends the turn with only the final (deferred path, no card/recall)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/outbound.spec.ts > T9: stripBoundaryLeakage > end-to-end: a final reply echoing the boundary is delivered stripped
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/interim.spec.ts > interimRecall=false degrade switch (M3-D2b): send-only interims > combines with interimMessages=false: pure instant mode — exactly one final send
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44829 (path /ws or /)
+
+stdout | tests/steer-queue.spec.ts > newMessagePolicy — queue（默认，缺省即 queue） > turn/end 重置提示计数：下一个运行回合再排队会再次提示
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42747 (path /ws or /)
+
+stdout | tests/outbound.spec.ts > T11: monoFamilies runtime wiring > forwards config.monoFamilies to the t2i renderer on the card path
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33443 (path /ws or /)
+
+stderr | tests/interim.spec.ts > interimRecall=false degrade switch (M3-D2b): send-only interims > combines with interimMessages=false: pure instant mode — exactly one final send
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/interim.spec.ts (11 tests) 4082ms
+   ✓ interim tracker > buffers interim text when interimMessages is off and sends only the final step  352ms
+   ✓ interim tracker > merges ≥2 interim messages into one forward and recalls the originals at turn/end  518ms
+   ✓ interim tracker > dedupes duplicate assistant/message events for the same message id  383ms
+   ✓ interim tracker > prunes recalledInterimIds at turn/start; the skip logic survives the prune (B8)  585ms
+   ✓ interim tracker > sends one 104-char interim as a single QQ message with one recall and a one-line, contiguously numbered summary card  371ms
+   ✓ interim tracker > keeps one summary line when an interim carries a [[qq_forward]] block plus body (forward fake id still recalls)  368ms
+   ✓ interimRecall=false degrade switch (M3-D2b): send-only interims > sends interims live but never recalls: no auto-recall timer, no turn/end card, no delete_msg  507ms
+stderr | tests/outbound.spec.ts > T11: monoFamilies runtime wiring > forwards config.monoFamilies to the t2i renderer on the card path
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/outbound.spec.ts (45 tests) 4104ms
+   ✓ outbound pipeline > queues interim-mode final flushes while disconnected and resends them in order on reconnect (M1-B6)  319ms
+   ✓ outbound pipeline > does not queue interim sends while disconnected (M1-B6)  472ms
+   ✓ outbound pipeline > caps the per-chat queue at 20 and drops the oldest while disconnected (M1-B6)  479ms
+   ✓ outbound pipeline > drops queued finals older than the TTL instead of resending them (M1-B6)  516ms
+   ✓ outbound pipeline > relays host plan books and option cards to the chat (exit_plan_mode / ask_user_question)  376ms
+stderr | tests/steer-queue.spec.ts > newMessagePolicy — queue（默认，缺省即 queue） > turn/end 重置提示计数：下一个运行回合再排队会再次提示
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > newMessagePolicy — steer > 运行回合中的普通纯文字经 agent.steer 补充进当前任务：不新开回合、每条一条提交提示
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46101 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > newMessagePolicy — steer > 运行回合中的普通纯文字经 agent.steer 补充进当前任务：不新开回合、每条一条提交提示
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > newMessagePolicy — steer > 无运行中任务时与 0.8.1 逐字节等价：直接 dispatch、零 steer、零提示
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39799 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > newMessagePolicy — steer > 无运行中任务时与 0.8.1 逐字节等价：直接 dispatch、零 steer、零提示
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > 插话例外规则（两种模式都不进 steer） > steer 模式下带引用的消息按排队处理：引用展开照常、不 steer、有排队提示
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33015 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > 插话例外规则（两种模式都不进 steer） > steer 模式下带引用的消息按排队处理：引用展开照常、不 steer、有排队提示
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > 插话例外规则（两种模式都不进 steer） > steer 模式下图片消息按排队处理：媒体管线入口未被绕过、不 steer
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37677 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > 插话例外规则（两种模式都不进 steer） > steer 模式下图片消息按排队处理：媒体管线入口未被绕过、不 steer
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > 插话例外规则（两种模式都不进 steer） > 受限用户（[受限用户:仅问答]）自动插话不放宽：steer 模式下群成员消息仍按排队
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45485 (path /ws or /)
+
+stdout | tests/session-switch.spec.ts > /session command (bridge harness) > e2e pinned: /new → /session → /session 1 → the next plain message continues the ORIGINAL session via resume
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35339 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > 插话例外规则（两种模式都不进 steer） > 受限用户（[受限用户:仅问答]）自动插话不放宽：steer 模式下群成员消息仍按排队
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > autoSteerPolicy（T9-B，用户裁决 2026-10-12）—— steer 模式下自动插话资格 > 缺省 admin 档：普通群成员的纯文字不自动插话，按排队处理（入队+排队提示）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41923 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > autoSteerPolicy（T9-B，用户裁决 2026-10-12）—— steer 模式下自动插话资格 > 缺省 admin 档：普通群成员的纯文字不自动插话，按排队处理（入队+排队提示）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > autoSteerPolicy（T9-B，用户裁决 2026-10-12）—— steer 模式下自动插话资格 > all 档：普通群成员的纯文字放行自动插话（steer 提交+提交提示，零排队提示）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42789 (path /ws or /)
+
+stderr | tests/session-switch.spec.ts > /session command (bridge harness) > e2e pinned: /new → /session → /session 1 → the next plain message continues the ORIGINAL session via resume
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-switch.spec.ts > /session command (bridge harness) > restart path: loadMapping restores the switched-back session (un-retired entry resumes normally)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45075 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > autoSteerPolicy（T9-B，用户裁决 2026-10-12）—— steer 模式下自动插话资格 > all 档：普通群成员的纯文字放行自动插话（steer 提交+提交提示，零排队提示）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > autoSteerPolicy（T9-B，用户裁决 2026-10-12）—— steer 模式下自动插话资格 > 受限用户任何档都不自动插话：all 档下 [受限用户:仅问答] 群成员消息仍按排队
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42197 (path /ws or /)
+
+stderr | tests/session-switch.spec.ts > /session command (bridge harness) > restart path: loadMapping restores the switched-back session (un-retired entry resumes normally)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/steer-queue.spec.ts > autoSteerPolicy（T9-B，用户裁决 2026-10-12）—— steer 模式下自动插话资格 > 受限用户任何档都不自动插话：all 档下 [受限用户:仅问答] 群成员消息仍按排队
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > /steer 命令（仅管理员，两种模式下均可用） > 无运行中任务时回中文用法提示：不炸、不静默、零 steer
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42607 (path /ws or /)
+
+stdout | tests/session-switch.spec.ts > /session command (bridge harness) > bare form renders the numbered list with retire time and sets the session snapshot; out of range keeps it; non-numeric gets usage
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43455 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > /steer 命令（仅管理员，两种模式下均可用） > 无运行中任务时回中文用法提示：不炸、不静默、零 steer
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > /steer 命令（仅管理员，两种模式下均可用） > queue 模式下运行中任务也可显式 /steer：补充指令文本进 steer
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44731 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > /steer 命令（仅管理员，两种模式下均可用） > queue 模式下运行中任务也可显式 /steer：补充指令文本进 steer
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > /steer 命令（仅管理员，两种模式下均可用） > T9-A：/steer 文本经 <user_message> 边界包裹进 steer（与自动插话路径同形，含 qq/nickname 属性）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35119 (path /ws or /)
+
+stderr | tests/session-switch.spec.ts > /session command (bridge harness) > bare form renders the numbered list with retire time and sets the session snapshot; out of range keeps it; non-numeric gets usage
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-switch.spec.ts > /session command (bridge harness) > live-chat switch: current session enters the list, the target resumes its history, and switching back works
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37377 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > /steer 命令（仅管理员，两种模式下均可用） > T9-A：/steer 文本经 <user_message> 边界包裹进 steer（与自动插话路径同形，含 qq/nickname 属性）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > /steer 命令（仅管理员，两种模式下均可用） > /steer 对非管理员保持全局命令纪律：仅管理员可用
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41621 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > /steer 命令（仅管理员，两种模式下均可用） > /steer 对非管理员保持全局命令纪律：仅管理员可用
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > T8：自动回执开关（notices） > notices.queue=false：排队照常，但不发排队提示；缺省（true）行为不变由上方既有用例覆盖
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42083 (path /ws or /)
+
+stderr | tests/session-switch.spec.ts > /session command (bridge harness) > live-chat switch: current session enters the list, the target resumes its history, and switching back works
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-switch.spec.ts > /session command (bridge harness) > refuses to switch while the chat is busy (提示先 /stop) and keeps the snapshot
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42287 (path /ws or /)
+
+stderr | tests/steer-queue.spec.ts > T8：自动回执开关（notices） > notices.queue=false：排队照常，但不发排队提示；缺省（true）行为不变由上方既有用例覆盖
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/steer-queue.spec.ts > T8：自动回执开关（notices） > notices.steerAccepted=false：steer 照常受理，但不发提交提示
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33231 (path /ws or /)
+
+stderr | tests/session-switch.spec.ts > /session command (bridge harness) > refuses to switch while the chat is busy (提示先 /stop) and keeps the snapshot
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-switch.spec.ts > /session command (bridge harness) > command-level resume failure: ❌ fallback reply and the next message opens a fresh session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37165 (path /ws or /)
+
+ ✓ tests/image-shrink.spec.ts (16 tests) 2529ms
+   ✓ shrinkImage > downscales a 4000×3000 JPEG to a ≤2048 long edge  457ms
+   ✓ shrinkImage > keeps PNG output for a transparent (PNG) source  791ms
+   ✓ shrinkImage > emits JPEG output for an opaque JPEG source  389ms
+   ✓ shrinkImage > does not overwrite the source file  365ms
+stderr | tests/steer-queue.spec.ts > T8：自动回执开关（notices） > notices.steerAccepted=false：steer 照常受理，但不发提交提示
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/steer-queue.spec.ts (16 tests) 3879ms
+   ✓ newMessagePolicy — queue（默认，缺省即 queue） > 运行回合中收到 2 条新消息：按序入队 dispatch、排队提示恰 1 条、零 steer  311ms
+   ✓ T8：自动回执开关（notices） > notices.queue=false：排队照常，但不发排队提示；缺省（true）行为不变由上方既有用例覆盖  409ms
+   ✓ T8：自动回执开关（notices） > notices.steerAccepted=false：steer 照常受理，但不发提交提示  356ms
+stderr | tests/session-switch.spec.ts > /session command (bridge harness) > command-level resume failure: ❌ fallback reply and the next message opens a fresh session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-switch.spec.ts > /session command (bridge harness) > collision heal and create-collision fallback never enter the switchable list
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34953 (path /ws or /)
+
+stderr | tests/session-switch.spec.ts > /session command (bridge harness) > collision heal and create-collision fallback never enter the switchable list
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-switch.spec.ts > /session command (bridge harness) > /status shows the switchable count
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45793 (path /ws or /)
+
+stderr | tests/session-switch.spec.ts > /session command (bridge harness) > /status shows the switchable count
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-switch.spec.ts > /session command (bridge harness) > #4b: bracketed serials normalize — /session <1> and ＜1＞ switch like /session 1
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43171 (path /ws or /)
+
+stdout | tests/registry.spec.ts > ChatRegistry > preserves the chat mapping across stop()
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45205 (path /ws or /)
+
+stdout | tests/registry.spec.ts > ChatRegistry > recovers from a create id collision with a suffixed session and records the truth
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41369 (path /ws or /)
+
+stderr | tests/session-switch.spec.ts > /session command (bridge harness) > #4b: bracketed serials normalize — /session <1> and ＜1＞ switch like /session 1
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/session-switch.spec.ts (16 tests) 3535ms
+   ✓ /session command (bridge harness) > e2e pinned: /new → /session → /session 1 → the next plain message continues the ORIGINAL session via resume  380ms
+   ✓ /session command (bridge harness) > restart path: loadMapping restores the switched-back session (un-retired entry resumes normally)  361ms
+   ✓ /session command (bridge harness) > bare form renders the numbered list with retire time and sets the session snapshot; out of range keeps it; non-numeric gets usage  418ms
+   ✓ /session command (bridge harness) > live-chat switch: current session enters the list, the target resumes its history, and switching back works  510ms
+   ✓ /session command (bridge harness) > refuses to switch while the chat is busy (提示先 /stop) and keeps the snapshot  360ms
+   ✓ /session command (bridge harness) > command-level resume failure: ❌ fallback reply and the next message opens a fresh session  421ms
+   ✓ /session command (bridge harness) > #4b: bracketed serials normalize — /session <1> and ＜1＞ switch like /session 1  469ms
+stderr | tests/registry.spec.ts > ChatRegistry > recovers from a create id collision with a suffixed session and records the truth
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/registry.spec.ts > ChatRegistry > persists the retired id when a turn/end reports an id collision
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40975 (path /ws or /)
+
+stderr | tests/registry.spec.ts > ChatRegistry > persists the retired id when a turn/end reports an id collision
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/registry.spec.ts > ChatRegistry > joins the configured agent preset and attaches the session to its workspace
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37695 (path /ws or /)
+
+stdout | tests/t4-port.spec.ts > T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 开关开 + 用户主动 /new：注入尾巴，问候回合档位为 member，不冒充 user
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40367 (path /ws or /)
+
+stderr | tests/registry.spec.ts > ChatRegistry > joins the configured agent preset and attaches the session to its workspace
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/t4-port.spec.ts > T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 开关开 + 用户主动 /new：注入尾巴，问候回合档位为 member，不冒充 user
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t4-port.spec.ts > T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 评审修正：问候回合分发失败不再被 void 吞掉——warn 可见、确认照发、无 unhandled rejection
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38223 (path /ws or /)
+
+stdout | tests/registry.spec.ts > ChatRegistry > drops queued turn roles on /new so the fresh session cannot inherit them (M1-A2)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38009 (path /ws or /)
+
+stdout | tests/t2-port.spec.ts > T2 PR port: wrapUserMessage 的 mid 属性（引用闭环入站半边） > 端到端：入站 event.message_id 落进 <user_message mid="…">
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37389 (path /ws or /)
+
+stderr | tests/t4-port.spec.ts > T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 评审修正：问候回合分发失败不再被 void 吞掉——warn 可见、确认照发、无 unhandled rejection
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t4-port.spec.ts > T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 开关关（默认）：/new 不注入尾巴、不发起问候回合
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45223 (path /ws or /)
+
+stderr | tests/t2-port.spec.ts > T2 PR port: wrapUserMessage 的 mid 属性（引用闭环入站半边） > 端到端：入站 event.message_id 落进 <user_message mid="…">
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t2-port.spec.ts > T2 PR port: [[reply:mid]] 出站引用抽取（无条件启用，与入站半边成对） > 正文里的 [[reply:777]] 换成 send_msg 的 reply 引用段，标记从正文消失
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34771 (path /ws or /)
+
+stderr | tests/registry.spec.ts > ChatRegistry > drops queued turn roles on /new so the fresh session cannot inherit them (M1-A2)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/registry.spec.ts > ChatRegistry > mapping round-trip: a stopped chat resumes with the recorded preset and the live default model (M2-T0 registry)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42247 (path /ws or /)
+
+stderr | tests/registry.spec.ts > ChatRegistry > mapping round-trip: a stopped chat resumes with the recorded preset and the live default model (M2-T0 registry)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/t2-port.spec.ts > T2 PR port: [[reply:mid]] 出站引用抽取（无条件启用，与入站半边成对） > 正文里的 [[reply:777]] 换成 send_msg 的 reply 引用段，标记从正文消失
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t2-port.spec.ts > T2 PR port: [[reply:mid]] 出站引用抽取（无条件启用，与入站半边成对） > 标记写在正文中间时不抽引用，标记原样留在正文里
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34299 (path /ws or /)
+
+stdout | tests/registry.spec.ts > ChatRegistry > heals a session collision end-to-end: the chat rebuilds on a fresh id for the next message (M2-T0 registry)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46537 (path /ws or /)
+
+stderr | tests/t4-port.spec.ts > T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 开关关（默认）：/new 不注入尾巴、不发起问候回合
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t4-port.spec.ts > T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 开关开但非 /new 的退役（/workspace 切档）不带尾巴
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34809 (path /ws or /)
+
+stderr | tests/t2-port.spec.ts > T2 PR port: [[reply:mid]] 出站引用抽取（无条件启用，与入站半边成对） > 标记写在正文中间时不抽引用，标记原样留在正文里
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t2-port.spec.ts > T2 PR port: 出站防御开关（outboundDefenseEnabled） > 默认关闭：复读行、系统提示与 </text> 原样透传（与上游 0.9.19 行为一致）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36723 (path /ws or /)
+
+stderr | tests/registry.spec.ts > ChatRegistry > heals a session collision end-to-end: the chat rebuilds on a fresh id for the next message (M2-T0 registry)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/registry.spec.ts > ChatRegistry > per-chat settings survive /new: workspace, preset, mode, goal, last image and pending ref (D1-PR3)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38667 (path /ws or /)
+
+stderr | tests/t4-port.spec.ts > T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 开关开但非 /new 的退役（/workspace 切档）不带尾巴
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t4-port.spec.ts > T4 提示词文件/记忆注入接线 (installChannelScope × PromptLoader) > dm 会话建 agent 时注入 附加设定 + 我的记忆；群聊不吃记忆
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45575 (path /ws or /)
+
+stderr | tests/t2-port.spec.ts > T2 PR port: 出站防御开关（outboundDefenseEnabled） > 默认关闭：复读行、系统提示与 </text> 原样透传（与上游 0.9.19 行为一致）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t2-port.spec.ts > T2 PR port: 出站防御开关（outboundDefenseEnabled） > 开启：复读行砍成 1 行，系统提示整段截断，</text> 剥除
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36955 (path /ws or /)
+
+stderr | tests/registry.spec.ts > ChatRegistry > per-chat settings survive /new: workspace, preset, mode, goal, last image and pending ref (D1-PR3)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/registry.spec.ts > ChatRegistry > ensureChat concurrent first messages create exactly one agent per chat (M2-T0, B8a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43693 (path /ws or /)
+
+stderr | tests/t4-port.spec.ts > T4 提示词文件/记忆注入接线 (installChannelScope × PromptLoader) > dm 会话建 agent 时注入 附加设定 + 我的记忆；群聊不吃记忆
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t4-port.spec.ts > T4 提示词文件/记忆注入接线 (installChannelScope × PromptLoader) > mtime 失效：换 agent（/new 后新会话）即读到新内容
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33051 (path /ws or /)
+
+stderr | tests/t2-port.spec.ts > T2 PR port: 出站防御开关（outboundDefenseEnabled） > 开启：复读行砍成 1 行，系统提示整段截断，</text> 剥除
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t2-port.spec.ts > T2 PR port: 出站防御开关（outboundDefenseEnabled） > 开启：正文里的 [[at:QQ]] 换成真 at 段；关闭时保持单个 text 段
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41359 (path /ws or /)
+
+stderr | tests/registry.spec.ts > ChatRegistry > ensureChat concurrent first messages create exactly one agent per chat (M2-T0, B8a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/registry.spec.ts > ChatRegistry > B8c: an idle chat is evicted on the next inbound message — flushed, disposed, mapping kept, resume restores it
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34551 (path /ws or /)
+
+stderr | tests/t4-port.spec.ts > T4 提示词文件/记忆注入接线 (installChannelScope × PromptLoader) > mtime 失效：换 agent（/new 后新会话）即读到新内容
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t4-port.spec.ts > T4 提示词文件/记忆注入接线 (installChannelScope × PromptLoader) > switch off (default): no memory section even with memory files configured; no file → no 附加设定
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40081 (path /ws or /)
+
+stderr | tests/t2-port.spec.ts > T2 PR port: 出站防御开关（outboundDefenseEnabled） > 开启：正文里的 [[at:QQ]] 换成真 at 段；关闭时保持单个 text 段
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t2-port.spec.ts > T2 PR port: 出站防御开关（outboundDefenseEnabled） > 开启：正文里的 [[at:QQ]] 换成真 at 段；关闭时保持单个 text 段
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38825 (path /ws or /)
+
+stderr | tests/registry.spec.ts > ChatRegistry > B8c: an idle chat is evicted on the next inbound message — flushed, disposed, mapping kept, resume restores it
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/registry.spec.ts (35 tests) 2479ms
+   ✓ ChatRegistry > drops queued turn roles on /new so the fresh session cannot inherit them (M1-A2)  313ms
+stderr | tests/t4-port.spec.ts > T4 提示词文件/记忆注入接线 (installChannelScope × PromptLoader) > switch off (default): no memory section even with memory files configured; no file → no 附加设定
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/t4-port.spec.ts (31 tests) 2363ms
+   ✓ T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 开关关（默认）：/new 不注入尾巴、不发起问候回合  371ms
+   ✓ T4 /new 尾巴窄化 + member 档 (bridge 级, PR port 上下文尾巴) > 开关开但非 /new 的退役（/workspace 切档）不带尾巴  372ms
+stderr | tests/t2-port.spec.ts > T2 PR port: 出站防御开关（outboundDefenseEnabled） > 开启：正文里的 [[at:QQ]] 换成真 at 段；关闭时保持单个 text 段
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t2-port.spec.ts > T2 PR port: 旁白静默开关（asideOnlySilentEnabled） > 默认关闭：纯旁白照常发送
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42901 (path /ws or /)
+
+stderr | tests/t2-port.spec.ts > T2 PR port: 旁白静默开关（asideOnlySilentEnabled） > 默认关闭：纯旁白照常发送
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t2-port.spec.ts > T2 PR port: 旁白静默开关（asideOnlySilentEnabled） > 开启：纯旁白静默不发；带正文的回复不受影响
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38505 (path /ws or /)
+
+stderr | tests/t2-port.spec.ts > T2 PR port: 旁白静默开关（asideOnlySilentEnabled） > 开启：纯旁白静默不发；带正文的回复不受影响
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t2-port.spec.ts > T2 PR port: 合并转发展开带 id > 成功展开的合并转发正文以 [合并转发 id=…] 开头
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44743 (path /ws or /)
+
+stdout | tests/t1-port.spec.ts > T1 PR port: poke notice 唤醒端到端 > a group poke notice wakes the bot as a pseudo message with an at-self segment
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45175 (path /ws or /)
+
+stderr | tests/t2-port.spec.ts > T2 PR port: 合并转发展开带 id > 成功展开的合并转发正文以 [合并转发 id=…] 开头
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/t2-port.spec.ts (33 tests) 2389ms
+   ✓ T2 PR port: 出站防御开关（outboundDefenseEnabled） > 开启：正文里的 [[at:QQ]] 换成真 at 段；关闭时保持单个 text 段  437ms
+   ✓ T2 PR port: 旁白静默开关（asideOnlySilentEnabled） > 开启：纯旁白静默不发；带正文的回复不受影响  408ms
+stderr | tests/t1-port.spec.ts > T1 PR port: poke notice 唤醒端到端 > a group poke notice wakes the bot as a pseudo message with an at-self segment
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t1-port.spec.ts > T1 PR port: poke notice 唤醒端到端 > respects pokeEnabled: false and ignores pokes targeted at someone else
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41891 (path /ws or /)
+
+stdout | tests/t1-port.spec.ts > T1 PR port: poke notice 唤醒端到端 > respects pokeEnabled: false and ignores pokes targeted at someone else
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38501 (path /ws or /)
+
+stdout | tests/trace.spec.ts > traceId propagation through the bridge (traceEnabled on) > keeps one traceId from inbound to outbound for the whole message round
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37379 (path /ws or /)
+
+stderr | tests/t1-port.spec.ts > T1 PR port: poke notice 唤醒端到端 > respects pokeEnabled: false and ignores pokes targeted at someone else
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t1-port.spec.ts > T1 PR port: 唤醒词端到端 > a member wake name at the message start wakes without an @
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40605 (path /ws or /)
+
+stderr | tests/trace.spec.ts > traceId propagation through the bridge (traceEnabled on) > keeps one traceId from inbound to outbound for the whole message round
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/trace.spec.ts > traceId propagation through the bridge (traceEnabled on) > attributes the final settle-loop reply after turn/end to the initiating traceId too
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40887 (path /ws or /)
+
+stderr | tests/trace.spec.ts > traceId propagation through the bridge (traceEnabled on) > attributes the final settle-loop reply after turn/end to the initiating traceId too
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/trace.spec.ts > traceId propagation through the bridge (traceEnabled on) > records Chinese reasons for the silent-drop branches (ignoreSelf …)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35499 (path /ws or /)
+
+stderr | tests/t1-port.spec.ts > T1 PR port: 唤醒词端到端 > a member wake name at the message start wakes without an @
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t1-port.spec.ts > T1 PR port: 唤醒词端到端 > member wake names do not elevate an admin chat configured with admin-only names
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45051 (path /ws or /)
+
+stderr | tests/trace.spec.ts > traceId propagation through the bridge (traceEnabled on) > records Chinese reasons for the silent-drop branches (ignoreSelf …)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/trace.spec.ts > traceId propagation through the bridge (traceEnabled on) > every ok:false event in a live round carries a non-empty Chinese reason
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38127 (path /ws or /)
+
+stderr | tests/t1-port.spec.ts > T1 PR port: 唤醒词端到端 > member wake names do not elevate an admin chat configured with admin-only names
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t1-port.spec.ts > T1 PR port: 唤醒词端到端 > member wake names do not elevate an admin chat configured with admin-only names
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33505 (path /ws or /)
+
+stderr | tests/trace.spec.ts > traceId propagation through the bridge (traceEnabled on) > every ok:false event in a live round carries a non-empty Chinese reason
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/trace.spec.ts > traceEnabled default off (zero difference) > writes no trace file and dispatches identically without the sink
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39001 (path /ws or /)
+
+stderr | tests/t1-port.spec.ts > T1 PR port: 唤醒词端到端 > member wake names do not elevate an admin chat configured with admin-only names
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t1-port.spec.ts > T1 PR port: 私聊时间前缀取 event.time > renders [HH:MM] from the message time, not the processing time
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36877 (path /ws or /)
+
+ ✓ tests/interim-machine.spec.ts (18 tests) 1945ms
+stderr | tests/t1-port.spec.ts > T1 PR port: 私聊时间前缀取 event.time > renders [HH:MM] from the message time, not the processing time
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t1-port.spec.ts > T1 PR port: 引用消息带图落地 > lands a quoted image as a local file and appends the path note to the expansion
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40955 (path /ws or /)
+
+stderr | tests/t1-port.spec.ts > T1 PR port: 引用消息带图落地 > lands a quoted image as a local file and appends the path note to the expansion
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t1-port.spec.ts > T1 PR port: 引用消息带图落地 > keeps the text-only expansion when the quoted image fails to resolve
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36039 (path /ws or /)
+
+stderr | tests/trace.spec.ts > traceEnabled default off (zero difference) > writes no trace file and dispatches identically without the sink
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/trace.spec.ts > offline queue + proactive write trace events > the queuable park, the gate rejection and proactive writes all carry trace events with reasons
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36231 (path /ws or /)
+
+stderr | tests/t1-port.spec.ts > T1 PR port: 引用消息带图落地 > keeps the text-only expansion when the quoted image fails to resolve
+[dsh-onebot] media resolve failed: download refused: private/loopback address not allowed: http://127.0.0.1:1/nope.png
+
+stderr | tests/t1-port.spec.ts > T1 PR port: 引用消息带图落地 > keeps the text-only expansion when the quoted image fails to resolve
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/t1-port.spec.ts (7 tests) 2234ms
+   ✓ T1 PR port: poke notice 唤醒端到端 > a group poke notice wakes the bot as a pseudo message with an at-self segment  399ms
+   ✓ T1 PR port: poke notice 唤醒端到端 > respects pokeEnabled: false and ignores pokes targeted at someone else  614ms
+   ✓ T1 PR port: 唤醒词端到端 > a member wake name at the message start wakes without an @  374ms
+   ✓ T1 PR port: 唤醒词端到端 > member wake names do not elevate an admin chat configured with admin-only names  353ms
+stderr | tests/trace.spec.ts > offline queue + proactive write trace events > the queuable park, the gate rejection and proactive writes all carry trace events with reasons
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/trace.spec.ts > offline queue + proactive write trace events > the queuable park, the gate rejection and proactive writes all carry trace events with reasons
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/trace.spec.ts (14 tests) 1528ms
+   ✓ traceEnabled default off (zero difference) > writes no trace file and dispatches identically without the sink  364ms
+stdout | tests/health-ref.spec.ts > 连接故障 → QQ-CONN- 号贯穿（真实 EADDRINUSE 路径） > 绑定失败：日志行/trace jsonl（stage=connection）/healthcheck 报告三处同号逐字相等
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40039 (path /ws or /)
+
+stderr | tests/health-ref.spec.ts > 连接故障 → QQ-CONN- 号贯穿（真实 EADDRINUSE 路径） > 绑定失败：日志行/trace jsonl（stage=connection）/healthcheck 报告三处同号逐字相等
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/health-ref.spec.ts > 消息回合故障 → MF- 号贯穿 > turn/end error：⚠️ 文案尾号 / trace stage=agent / 结构化日志 / 报告三处同号逐字相等
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42641 (path /ws or /)
+
+stdout | tests/t24-title-sync.spec.ts > T24 桥接：派发回合后的标题同步门控 > 开关关（默认缺省）：派发照旧，get/refresh 均不被调用
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39333 (path /ws or /)
+
+stderr | tests/health-ref.spec.ts > 消息回合故障 → MF- 号贯穿 > turn/end error：⚠️ 文案尾号 / trace stage=agent / 结构化日志 / 报告三处同号逐字相等
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/health-ref.spec.ts > 消息回合故障 → MF- 号贯穿 > T3 deferred 错误终态：补发通知带同号、不再重复 ⚠️；trace queue 事件携带 ref
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46641 (path /ws or /)
+
+stdout | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ① 普通入站 dispatch：唯一插件会话行携带 plugin:dsh-onebot，无 retired 包装
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46487 (path /ws or /)
+
+stderr | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ① 普通入站 dispatch：唯一插件会话行携带 plugin:dsh-onebot，无 retired 包装
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ② interim 开启的回合：全程零新增插件写入，dispatch 行 kind 不漂移
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34871 (path /ws or /)
+
+stderr | tests/health-ref.spec.ts > 消息回合故障 → MF- 号贯穿 > T3 deferred 错误终态：补发通知带同号、不再重复 ⚠️；trace queue 事件携带 ref
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/health-ref.spec.ts > 消息回合故障 → MF- 号贯穿 > /retry 失败：⚠️ 重试失败 + MF- 号，trace stage=command 同号
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41827 (path /ws or /)
+
+stdout | tests/t24-title-sync.spec.ts > T24 桥接：派发回合后的标题同步门控 > 开关开+未钉住：每条消息派发后 refresh 一次，入参是该会话的活 Session 对象
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36129 (path /ws or /)
+
+stderr | tests/health-ref.spec.ts > 消息回合故障 → MF- 号贯穿 > /retry 失败：⚠️ 重试失败 + MF- 号，trace stage=command 同号
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/health-ref.spec.ts > 正常路径零发号 + export 文件名模式 > 正常回合零参考号；报告「无」；export 文件名保持无号基线；显式传号逐字入名
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40255 (path /ws or /)
+
+stdout | tests/t24-title-sync.spec.ts > T24 桥接：派发回合后的标题同步门控 > 钉住态（snapshot.source.kind==='user'）：绝不调 refresh（用户手动命名的标题永不覆盖）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43281 (path /ws or /)
+
+stderr | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ② interim 开启的回合：全程零新增插件写入，dispatch 行 kind 不漂移
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ③ steer 补递（语音转写）：第二写点同 kind，不回退到 retired 包装
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41027 (path /ws or /)
+
+stderr | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ③ steer 补递（语音转写）：第二写点同 kind，不回退到 retired 包装
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ④ 宿主转发命令（/permission、/plan）：插件侧零会话写入
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42359 (path /ws or /)
+
+stdout | tests/t24-title-sync.spec.ts > T24 桥接：派发回合后的标题同步门控 > 服务缺失（宿主未部署标题插件）：开关开也跳过，不崩、回合照常派发
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36957 (path /ws or /)
+
+stderr | tests/health-ref.spec.ts > 正常路径零发号 + export 文件名模式 > 正常回合零参考号；报告「无」；export 文件名保持无号基线；显式传号逐字入名
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/health-ref.spec.ts (7 tests) 1417ms
+   ✓ 消息回合故障 → MF- 号贯穿 > turn/end error：⚠️ 文案尾号 / trace stage=agent / 结构化日志 / 报告三处同号逐字相等  316ms
+   ✓ 正常路径零发号 + export 文件名模式 > 正常回合零参考号；报告「无」；export 文件名保持无号基线；显式传号逐字入名  378ms
+stdout | tests/t24-title-sync.spec.ts > T24 桥接：派发回合后的标题同步门控 > get 同步抛异常：只 warn 不冒泡，派发主流程不受影响
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35965 (path /ws or /)
+
+stderr | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ④ 宿主转发命令（/permission、/plan）：插件侧零会话写入
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ⑤ 持久化-重读-再写入循环：kind 不漂移；宿主 v4 准入正反例成立
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37535 (path /ws or /)
+
+stdout | tests/t24-title-sync.spec.ts > T24 桥接：派发回合后的标题同步门控 > refresh 拒绝：catch 落 warn，不产生未处理 rejection、不冒泡
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36397 (path /ws or /)
+
+ ✓ tests/t24-title-sync.spec.ts (12 tests) 1331ms
+   ✓ T24 桥接：派发回合后的标题同步门控 > 开关关（默认缺省）：派发照旧，get/refresh 均不被调用  328ms
+   ✓ T24 桥接：派发回合后的标题同步门控 > 钉住态（snapshot.source.kind==='user'）：绝不调 refresh（用户手动命名的标题永不覆盖）  305ms
+stderr | tests/session-v4-persistence.spec.ts > session v4 producer-owned source kind（持久化回归） > ⑤ 持久化-重读-再写入循环：kind 不漂移；宿主 v4 准入正反例成立
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/session-v4-persistence.spec.ts (6 tests) 1323ms
+   ✓ session v4 producer-owned source kind（持久化回归） > ② interim 开启的回合：全程零新增插件写入，dispatch 行 kind 不漂移  362ms
+stdout | tests/record-replay.spec.ts > inbound recorder (src/record.ts) > records the replayable frame plus the decision for gated drops and dispatched messages
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42883 (path /ws or /)
+
+stderr | tests/record-replay.spec.ts > inbound recorder (src/record.ts) > records the replayable frame plus the decision for gated drops and dispatched messages
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/record-replay.spec.ts > inbound recorder (src/record.ts) > redacts 6+ digit runs before serialization when inboxRedact is on
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38527 (path /ws or /)
+
+stdout | tests/reaction.spec.ts > T1 reaction 行为 > 群聊段数组 @ 机器人：回合启动时贴一次表情回执（默认 178）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41169 (path /ws or /)
+
+stdout | tests/session-preview.spec.ts > /session list previews (command e2e) > renders preview + creation + retire time + shortened id, keeps full-id payloads, and closes every handle
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45073 (path /ws or /)
+
+stderr | tests/reaction.spec.ts > T1 reaction 行为 > 群聊段数组 @ 机器人：回合启动时贴一次表情回执（默认 178）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/reaction.spec.ts > T1 reaction 行为 > CQ 码文本回退：字符串消息里的 [CQ:at,qq=bot] 同样触发
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42455 (path /ws or /)
+
+stderr | tests/record-replay.spec.ts > inbound recorder (src/record.ts) > redacts 6+ digit runs before serialization when inboxRedact is on
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/record-replay.spec.ts > inbound recorder (src/record.ts) > never records the connection accessToken (file scan)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35761 (path /ws or /)
+
+stderr | tests/reaction.spec.ts > T1 reaction 行为 > CQ 码文本回退：字符串消息里的 [CQ:at,qq=bot] 同样触发
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/reaction.spec.ts > T1 reaction 行为 > reactionEmoji 自定义透传（emoji_id = String(config.reactionEmoji)）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40163 (path /ws or /)
+
+stderr | tests/session-preview.spec.ts > /session list previews (command e2e) > renders preview + creation + retire time + shortened id, keeps full-id payloads, and closes every handle
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/record-replay.spec.ts > inbound recorder (src/record.ts) > never records the connection accessToken (file scan)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-preview.spec.ts > /session list previews (command e2e) > degrades a single broken log to 「（内容不可读）」 without breaking the rest or the snapshot
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33457 (path /ws or /)
+
+stdout | tests/record-replay.spec.ts > inbound recorder (src/record.ts) > default off: no recorder → no inbox file, identical behavior
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38971 (path /ws or /)
+
+stderr | tests/reaction.spec.ts > T1 reaction 行为 > reactionEmoji 自定义透传（emoji_id = String(config.reactionEmoji)）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/reaction.spec.ts > T1 reaction 行为 > 默认关：群聊 @ 不产生任何表情回执（零行为差异）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44443 (path /ws or /)
+
+stderr | tests/reaction.spec.ts > T1 reaction 行为 > 默认关：群聊 @ 不产生任何表情回执（零行为差异）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/reaction.spec.ts > T1 reaction 行为 > 他人 at 不贴；私聊不贴；引用唤醒与 @全体唤醒也不贴（只认显式 @ 机器人）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42109 (path /ws or /)
+
+stderr | tests/session-preview.spec.ts > /session list previews (command e2e) > degrades a single broken log to 「（内容不可读）」 without breaking the rest or the snapshot
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/session-preview.spec.ts > /session list previews (command e2e) > a read failure and a failing close still render the list; a header without createdAt omits 建立
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45687 (path /ws or /)
+
+stderr | tests/record-replay.spec.ts > inbound recorder (src/record.ts) > default off: no recorder → no inbox file, identical behavior
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/record-replay.spec.ts > offline replay (src/replay.ts) > replays recorded lines through the real pipeline with forced dry-run and summarizes decisions
+[dsh-onebot-replay] bridge ready (0 resumed chat(s))
+
+stdout | tests/record-replay.spec.ts > offline replay (src/replay.ts) > replays recorded lines through the real pipeline with forced dry-run and summarizes decisions
+[dsh-onebot-replay] agent created for private:10001 (session onebot-private-10001)
+
+stdout | tests/record-replay.spec.ts > offline replay (src/replay.ts) > replays recorded lines through the real pipeline with forced dry-run and summarizes decisions
+[dsh-onebot-replay] followup from private:10001: [22:10] <user_message qq="10001" nickname="小明" mid="5001">
+你好
+</user_message>
+
+stderr | tests/reaction.spec.ts > T1 reaction 行为 > 他人 at 不贴；私聊不贴；引用唤醒与 @全体唤醒也不贴（只认显式 @ 机器人）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/record-replay.spec.ts > offline replay (src/replay.ts) > reproduces gate drops when the caller supplies the production gates
+[dsh-onebot-replay] bridge ready (0 resumed chat(s))
+
+stdout | tests/reaction.spec.ts > T1 reaction 行为 > 回执失败静默降级（debug 日志），不影响回复管线
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41305 (path /ws or /)
+
+ ✓ tests/record-replay.spec.ts (9 tests) 1306ms
+   ✓ inbound recorder (src/record.ts) > records the replayable frame plus the decision for gated drops and dispatched messages  394ms
+   ✓ inbound recorder (src/record.ts) > redacts 6+ digit runs before serialization when inboxRedact is on  308ms
+   ✓ inbound recorder (src/record.ts) > default off: no recorder → no inbox file, identical behavior  314ms
+stderr | tests/session-preview.spec.ts > /session list previews (command e2e) > a read failure and a failing close still render the list; a header without createdAt omits 建立
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/session-preview.spec.ts (14 tests) 972ms
+   ✓ /session list previews (command e2e) > renders preview + creation + retire time + shortened id, keeps full-id payloads, and closes every handle  351ms
+   ✓ /session list previews (command e2e) > degrades a single broken log to 「（内容不可读）」 without breaking the rest or the snapshot  342ms
+stderr | tests/reaction.spec.ts > T1 reaction 行为 > 回执失败静默降级（debug 日志），不影响回复管线
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/reaction.spec.ts (7 tests) 1069ms
+stdout | tests/t7-port.spec.ts > T7 桥接：开关开/关两侧 > 开侧：同会话连发两条合并为一个回合，合成消息 mid=最后一条
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40657 (path /ws or /)
+
+stdout | tests/issue26-reply-echo.spec.ts > #26：回复正文不拼接后到/回显的用户消息 > queue：第二条消息进入下一回合（独立 followup），其原文不得出现在任何回复正文里
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33823 (path /ws or /)
+
+stdout | tests/issue61-restart-resume.spec.ts > issue #61：断电重启后首条消息 resume mapping 会话 > A. mapping 会话可 resume：与启动 resume 竞争的首条消息 join 恢复的会话，不新建不 retire
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36619 (path /ws or /)
+
+stderr | tests/issue61-restart-resume.spec.ts > issue #61：断电重启后首条消息 resume mapping 会话 > A. mapping 会话可 resume：与启动 resume 竞争的首条消息 join 恢复的会话，不新建不 retire
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue61-restart-resume.spec.ts > issue #61：断电重启后首条消息 resume mapping 会话 > B. 启动 resume 瞬态失败但日志仍在磁盘：不 retire，mapping 保留原值，首条消息重试成功
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46875 (path /ws or /)
+
+stderr | tests/issue26-reply-echo.spec.ts > #26：回复正文不拼接后到/回显的用户消息 > queue：第二条消息进入下一回合（独立 followup），其原文不得出现在任何回复正文里
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/t7-port.spec.ts > T7 桥接：开关开/关两侧 > 开侧：斜杠命令不合并，连发的普通消息也不被并进命令回合
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38697 (path /ws or /)
+
+stdout | tests/issue26-reply-echo.spec.ts > #26：回复正文不拼接后到/回显的用户消息 > steer：第一条回复发出前第二条消息插话进当前回合，其原文不得拼进该回合回复
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39587 (path /ws or /)
+
+stderr | tests/issue61-restart-resume.spec.ts > issue #61：断电重启后首条消息 resume mapping 会话 > B. 启动 resume 瞬态失败但日志仍在磁盘：不 retire，mapping 保留原值，首条消息重试成功
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue61-restart-resume.spec.ts > issue #61：断电重启后首条消息 resume mapping 会话 > C. 会话真丢了（磁盘无日志）：维持既有 retire + 新建行为（红线护栏）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44045 (path /ws or /)
+
+stdout | tests/t7-port.spec.ts > T7 桥接：开关开/关两侧 > 关侧（默认缺省）：不排队不合并，连发两条照旧两个独立回合
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41391 (path /ws or /)
+
+stderr | tests/issue26-reply-echo.spec.ts > #26：回复正文不拼接后到/回显的用户消息 > steer：第一条回复发出前第二条消息插话进当前回合，其原文不得拼进该回合回复
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/issue26-reply-echo.spec.ts (2 tests) 641ms
+   ✓ #26：回复正文不拼接后到/回显的用户消息 > queue：第二条消息进入下一回合（独立 followup），其原文不得出现在任何回复正文里  351ms
+stderr | tests/issue61-restart-resume.spec.ts > issue #61：断电重启后首条消息 resume mapping 会话 > C. 会话真丢了（磁盘无日志）：维持既有 retire + 新建行为（红线护栏）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/issue61-restart-resume.spec.ts (3 tests) 651ms
+ ✓ tests/t7-port.spec.ts (19 tests) 962ms
+   ✓ T7 桥接：开关开/关两侧 > 开侧：同会话连发两条合并为一个回合，合成消息 mid=最后一条  524ms
+stdout | tests/issue75-quote-forward.spec.ts > issue #75 批次 A: 引用合并转发展开 > expands a quoted forward into real node text and drops the bare placeholder
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38597 (path /ws or /)
+
+stdout | tests/issue61-startup-resume-toggle.spec.ts > issue #61 建议 2：startupResumeEnabled 启动恢复会话开关 > 开关关闭：启动不 resume、不 retire、evictedChats 无载体；首条消息新建会话且 mapping 正常更新
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35151 (path /ws or /)
+
+stderr | tests/issue75-quote-forward.spec.ts > issue #75 批次 A: 引用合并转发展开 > expands a quoted forward into real node text and drops the bare placeholder
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue75-quote-forward.spec.ts > issue #75 批次 A: 引用合并转发展开 > degrades to reason-code placeholders when get_forward_msg fails, returns empty, or has no text nodes
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38573 (path /ws or /)
+
+stdout | tests/prompt-style.spec.ts > 读信封的地方两种格式都认 > /steer：plain 时补充指令也是抬头 + 缩进，tag 照旧
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41343 (path /ws or /)
+
+stderr | tests/issue61-startup-resume-toggle.spec.ts > issue #61 建议 2：startupResumeEnabled 启动恢复会话开关 > 开关关闭：启动不 resume、不 retire、evictedChats 无载体；首条消息新建会话且 mapping 正常更新
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue61-startup-resume-toggle.spec.ts > issue #61 建议 2：startupResumeEnabled 启动恢复会话开关 > 开关不设置（默认）：启动仍按 mapping resume 旧会话（既有行为零变化）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43725 (path /ws or /)
+
+stderr | tests/issue75-quote-forward.spec.ts > issue #75 批次 A: 引用合并转发展开 > degrades to reason-code placeholders when get_forward_msg fails, returns empty, or has no text nodes
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue75-quote-forward.spec.ts > issue #75 批次 A: 引用合并转发展开 > lands forward-embedded images in the quote as [引用里的图片:path] notes
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38827 (path /ws or /)
+
+stderr | tests/issue61-startup-resume-toggle.spec.ts > issue #61 建议 2：startupResumeEnabled 启动恢复会话开关 > 开关不设置（默认）：启动仍按 mapping resume 旧会话（既有行为零变化）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue61-startup-resume-toggle.spec.ts > issue #61 建议 2：startupResumeEnabled 启动恢复会话开关 > 开关关闭 + mapping 指向裸派生 id 且其日志仍在磁盘：首条消息按既有碰撞防护 retire 裸 id 并落到带后缀新 id（与无 mapping 新 chat 一致）
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45869 (path /ws or /)
+
+stderr | tests/prompt-style.spec.ts > 读信封的地方两种格式都认 > /steer：plain 时补充指令也是抬头 + 缩进，tag 照旧
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/prompt-style.spec.ts > 读信封的地方两种格式都认 > /steer：plain 时补充指令也是抬头 + 缩进，tag 照旧
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38685 (path /ws or /)
+
+stderr | tests/issue75-quote-forward.spec.ts > issue #75 批次 A: 引用合并转发展开 > lands forward-embedded images in the quote as [引用里的图片:path] notes
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/issue75-quote-forward.spec.ts (3 tests) 586ms
+stderr | tests/issue61-startup-resume-toggle.spec.ts > issue #61 建议 2：startupResumeEnabled 启动恢复会话开关 > 开关关闭 + mapping 指向裸派生 id 且其日志仍在磁盘：首条消息按既有碰撞防护 retire 裸 id 并落到带后缀新 id（与无 mapping 新 chat 一致）
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/issue61-startup-resume-toggle.spec.ts (3 tests) 474ms
+stderr | tests/prompt-style.spec.ts > 读信封的地方两种格式都认 > /steer：plain 时补充指令也是抬头 + 缩进，tag 照旧
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/prompt-style.spec.ts (26 tests) 518ms
+   ✓ 读信封的地方两种格式都认 > /steer：plain 时补充指令也是抬头 + 缩进，tag 照旧  471ms
+stderr | tests/media-ext.spec.ts > matchImageExt > keeps .jpeg for JPEG content and keeps the path when the file is missing
+[dsh-onebot] image type check failed, keeping name: ENOENT: no such file or directory, open '/tmp/onebot-ext-qz74hV/gone.jpg'
+
+ ✓ tests/stt-dsh.spec.ts (8 tests) 497ms
+stdout | tests/plugin.spec.ts > plugin entry > applies, registers tools and prompt, then unwinds on disposal
+[dsh-onebot] starting (mode=reverse, media=/tmp/onebot-plugin-bMkj6Y, admins=0, trace=off)
+
+stderr | tests/plugin.spec.ts > plugin entry > applies, registers tools and prompt, then unwinds on disposal
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+stdout | tests/plugin.spec.ts > plugin entry > applies, registers tools and prompt, then unwinds on disposal
+[dsh-onebot] mounted (mode=reverse, media=/tmp/onebot-plugin-bMkj6Y, admins=0, trace=off)
+
+stderr | tests/plugin.spec.ts > plugin entry > 不写 injectEnabled 时不建注入通道：启动链走完，InjectChannel 不构造、不启动
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+stderr | tests/plugin.spec.ts > plugin entry > #61: the mount log surfaces the trace state — trace=off by default, trace=on(<level>) when enabled
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+stderr | tests/plugin.spec.ts > plugin entry > #61: the mount log surfaces the trace state — trace=off by default, trace=on(<level>) when enabled
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+ ✓ tests/media-ext.spec.ts (8 tests) 537ms
+   ✓ renaming runs before shrinking > a large PNG that would default to .jpg is shrunk to a .png  500ms
+stdout | tests/plugin.spec.ts > plugin entry > warns once at mount when workspacePath is unset; silent when configured (T3 方案 B)
+[dsh-onebot] starting (mode=forward, media=/tmp/onebot-plugin-I68e4j, admins=0, trace=off)
+[dsh-onebot] starting (mode=forward, media=/tmp/onebot-plugin-I68e4j, admins=0, trace=off)
+
+stdout | tests/plugin.spec.ts > plugin entry > warns once at mount when workspacePath is unset; silent when configured (T3 方案 B)
+[dsh-onebot] mounted (mode=forward, media=/tmp/onebot-plugin-I68e4j, admins=0, trace=off)
+[dsh-onebot] mounted (mode=forward, media=/tmp/onebot-plugin-I68e4j, admins=0, trace=off)
+
+stderr | tests/plugin.spec.ts > plugin entry > logs and unwinds the started chain when the start effect fails (#37)
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+stdout | tests/plugin.spec.ts > plugin entry > #72: forward mode is unaffected — no throw even with an empty accessToken
+[dsh-onebot] starting (mode=forward, media=/tmp/onebot-plugin-3q90LH, admins=0, trace=off)
+
+stderr | tests/plugin.spec.ts > plugin entry > #72: forward mode is unaffected — no throw even with an empty accessToken
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+stdout | tests/plugin.spec.ts > plugin entry > #72: forward mode is unaffected — no throw even with an empty accessToken
+[dsh-onebot] mounted (mode=forward, media=/tmp/onebot-plugin-3q90LH, admins=0, trace=off)
+
+stdout | tests/plugin.spec.ts > plugin entry > #72: reverse mode with a valid accessToken does not throw
+[dsh-onebot] starting (mode=reverse, media=/tmp/onebot-plugin-HfaEKC, admins=0, trace=off)
+
+stderr | tests/plugin.spec.ts > plugin entry > #72: reverse mode with a valid accessToken does not throw
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+stdout | tests/plugin.spec.ts > plugin entry > #72: reverse mode with a valid accessToken does not throw
+[dsh-onebot] mounted (mode=reverse, media=/tmp/onebot-plugin-HfaEKC, admins=0, trace=off)
+
+stdout | tests/plugin.spec.ts > plugin entry > forwards config.monoFamilies into the bridge constructor (T12 端到端接线收尾)
+[dsh-onebot] starting (mode=forward, media=/tmp/onebot-plugin-MCa2Yy, admins=0, trace=off)
+
+stderr | tests/plugin.spec.ts > plugin entry > forwards config.monoFamilies into the bridge constructor (T12 端到端接线收尾)
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+stdout | tests/plugin.spec.ts > plugin entry > forwards config.monoFamilies into the bridge constructor (T12 端到端接线收尾)
+[dsh-onebot] mounted (mode=forward, media=/tmp/onebot-plugin-MCa2Yy, admins=0, trace=off)
+
+stdout | tests/plugin.spec.ts > plugin entry > T3 lifecycle: unload while injectChannel.start() is still pending waits for start, then unwinds exactly once
+[dsh-onebot] starting (mode=forward, media=/tmp/onebot-plugin-TB6NXw, admins=0, trace=off)
+
+stderr | tests/plugin.spec.ts > plugin entry > T3 lifecycle: unload while injectChannel.start() is still pending waits for start, then unwinds exactly once
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+stderr | tests/plugin.spec.ts > plugin entry > T3 lifecycle: unload while injectChannel.start() is still pending waits for start, then unwinds exactly once
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:3001
+
+stderr | tests/plugin.spec.ts > plugin entry > T3 lifecycle: unload while injectChannel.start() is still pending waits for start, then unwinds exactly once
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:3001
+
+stderr | tests/plugin.spec.ts > plugin entry > T3 lifecycle: unload while injectChannel.start() is still pending waits for start, then unwinds exactly once
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:3001
+
+stderr | tests/plugin.spec.ts > plugin entry > T3 lifecycle: unload while injectChannel.start() is still pending waits for start, then unwinds exactly once
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:3001
+
+stdout | tests/plugin.spec.ts > plugin entry > T3 lifecycle: unload while injectChannel.start() is still pending waits for start, then unwinds exactly once
+[dsh-onebot] mounted (mode=forward, media=/tmp/onebot-plugin-TB6NXw, admins=0, trace=off)
+
+stderr | tests/plugin.spec.ts > plugin entry > T2-board: two-phase lifecycle log — mounted prints only after the start chain settles
+[dsh-onebot] 未配置 workspacePath：QQ 会话默认目录将使用宿主进程工作目录 /tmp/dsh-issue75a，建议在配置中设置 workspacePath，避免会话工作区落在宿主启动目录
+
+stderr | tests/plugin.spec.ts > plugin entry > T2-board: two-phase lifecycle log — mounted prints only after the start chain settles
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:3001
+
+ ✓ tests/plugin.spec.ts (13 tests) 416ms
+stdout | tests/issue62-write-handle-owned.spec.ts > issue #62：write-handle 占用不误 retire 且发送限频可见提示 > 启动和首条消息遇 write-handle 占用时不 retire、不新建，且 5 分钟内只提示一次
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40589 (path /ws or /)
+
+stdout | tests/stt-blocking.spec.ts > STT blocking (#68) > full pipeline: the transcript lands in the dispatched message body (no steer)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:32879 (path /ws or /)
+
+stderr | tests/issue62-write-handle-owned.spec.ts > issue #62：write-handle 占用不误 retire 且发送限频可见提示 > 启动和首条消息遇 write-handle 占用时不 retire、不新建，且 5 分钟内只提示一次
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/issue62-write-handle-owned.spec.ts (1 test) 393ms
+   ✓ issue #62：write-handle 占用不误 retire 且发送限频可见提示 > 启动和首条消息遇 write-handle 占用时不 retire、不新建，且 5 分钟内只提示一次  391ms
+stderr | tests/stt-blocking.spec.ts > STT blocking (#68) > full pipeline: the transcript lands in the dispatched message body (no steer)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/stt-blocking.spec.ts > STT blocking (#68) > full pipeline: a failing transcription dispatches only the placeholder
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38953 (path /ws or /)
+
+stdout | tests/issue56-mapping-merge.spec.ts > issue #56：saveMapping 写前合并与外部修改保护 > 手改新增条目与修改未动聊天的字段在后续 saveMapping 后均存活，并产生 warn 日志与 .bak
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36933 (path /ws or /)
+
+stderr | tests/stt-blocking.spec.ts > STT blocking (#68) > full pipeline: a failing transcription dispatches only the placeholder
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/stt-blocking.spec.ts (6 tests) 368ms
+stderr | tests/issue56-mapping-merge.spec.ts > issue #56：saveMapping 写前合并与外部修改保护 > 手改新增条目与修改未动聊天的字段在后续 saveMapping 后均存活，并产生 warn 日志与 .bak
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/issue56-mapping-merge.spec.ts > issue #56：saveMapping 写前合并与外部修改保护 > 2 私聊 + 1 群聊并发下各自独立落盘与设置互不串台
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35677 (path /ws or /)
+
+stderr | tests/issue56-mapping-merge.spec.ts > issue #56：saveMapping 写前合并与外部修改保护 > 2 私聊 + 1 群聊并发下各自独立落盘与设置互不串台
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/issue56-mapping-merge.spec.ts (2 tests) 349ms
+ ✓ tests/stt-silk.spec.ts (8 tests) 324ms
+stdout | tests/health.spec.ts > /healthcheck command > routes /healthcheck to the health summary and /healthcheck export to the archive path
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45921 (path /ws or /)
+
+stderr | tests/health.spec.ts > /healthcheck command > routes /healthcheck to the health summary and /healthcheck export to the archive path
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+ ✓ tests/health.spec.ts (10 tests) 316ms
+stdout | tests/user-questions-resolve.spec.ts > plugin entry wires userQuestions into the bridge > hands the bridge the service when the provider is a sibling
+[dsh-onebot] starting (mode=forward, media=/tmp/onebot-ask-resolve-9A9whf, admins=0, trace=off)
+
+stdout | tests/user-questions-resolve.spec.ts > plugin entry wires userQuestions into the bridge > hands the bridge the service when the provider is a sibling
+[dsh-onebot] mounted (mode=forward, media=/tmp/onebot-ask-resolve-9A9whf, admins=0, trace=off)
+
+stderr | tests/user-questions-resolve.spec.ts > plugin entry wires userQuestions into the bridge > hands the bridge the service when the provider is a sibling
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:3001
+
+stdout | tests/user-questions-resolve.spec.ts > plugin entry wires userQuestions into the bridge > loads without the service and picks it up when the provider arrives later
+[dsh-onebot] starting (mode=forward, media=/tmp/onebot-ask-resolve-fCbfc1, admins=0, trace=off)
+
+stdout | tests/user-questions-resolve.spec.ts > plugin entry wires userQuestions into the bridge > loads without the service and picks it up when the provider arrives later
+[dsh-onebot] mounted (mode=forward, media=/tmp/onebot-ask-resolve-fCbfc1, admins=0, trace=off)
+
+stderr | tests/user-questions-resolve.spec.ts > plugin entry wires userQuestions into the bridge > loads without the service and picks it up when the provider arrives later
+[dsh-onebot] forward WS error: connect ECONNREFUSED 127.0.0.1:3001
+
+ ✓ tests/user-questions-resolve.spec.ts (4 tests) 305ms
+ ✓ tests/t2i-render.spec.ts (8 tests) 292ms
+stderr | tests/media-guard.spec.ts > MediaStore.downloadUrl SSRF guards (M1-A5) > resolveInner applies the constructor maxBytes to both URL call sites
+[dsh-onebot] media resolve failed: download exceeds 8 bytes: http://public.example.com/a.jpg
+
+stderr | tests/media-guard.spec.ts > MediaStore.downloadUrl SSRF guards (M1-A5) > resolveInner applies the constructor maxBytes to both URL call sites
+[dsh-onebot] media resolve failed: download exceeds 8 bytes: http://public.example.com/b.jpg
+
+ ✓ tests/client-settings.spec.ts (60 tests) 131ms
+stderr | tests/media-guard.spec.ts > file:// refs (inbound media) > only copies refs inside fileRefRoots and denies by default
+[dsh-onebot] media resolve refused: "file:///tmp/media-ref-out-2ClDie/secret.txt" is missing or outside fileRefRoots
+
+stderr | tests/media-guard.spec.ts > file:// refs (inbound media) > only copies refs inside fileRefRoots and denies by default
+[dsh-onebot] media resolve refused: "file:///tmp/media-ref-in-MwZsnb/ok.txt" (fileRefRoots is empty, which refuses every file:// ref; only if your OneBot implementation really serves media from this path, add that directory to fileRefRoots)
+
+stderr | tests/media-guard.spec.ts > file:// refs (inbound media) > only copies refs inside fileRefRoots and denies by default
+[dsh-onebot] media resolve refused: "file:///tmp/media-ref-in-MwZsnb/link.txt" is missing or outside fileRefRoots
+
+stderr | tests/media-guard.spec.ts > local media size caps > caps base64 and file:// payloads with the configured maxBytes
+[dsh-onebot] media resolve refused: base64 payload is 100 bytes (limit 10)
+
+stderr | tests/media-guard.spec.ts > local media size caps > caps base64 and file:// payloads with the configured maxBytes
+[dsh-onebot] media resolve refused: "file:///tmp/media-local-cap-tHzfGi/big.bin" (fileRefRoots is empty, which refuses every file:// ref; only if your OneBot implementation really serves media from this path, add that directory to fileRefRoots)
+
+stderr | tests/media-guard.spec.ts > local media size caps > caps the get_record (hash-ref) base64 payload before decoding it
+[dsh-onebot] media resolve refused: base64 payload is 100 bytes (limit 10)
+
+stderr | tests/media-guard.spec.ts > segment url that is not http(s) > keeps the fileRefRoots fence when file is a file:// ref
+[dsh-onebot] media resolve refused: "file:///tmp/media-nonhttp-fence-cL7Ano/secret.txt" is missing or outside fileRefRoots
+
+stderr | tests/media-guard.spec.ts > segment url that is not http(s) > still refuses a non-http(s) url returned by resolveHash
+[dsh-onebot] media resolve failed: download refused: invalid URL: /var/qq/synthetic.jpg
+
+stderr | tests/media-guard.spec.ts > segment url that is not http(s) > leaves http(s) urls alone: downloaded directly, no get_record even when the download is refused
+[dsh-onebot] media resolve failed: download refused: private/loopback address not allowed: http://127.0.0.1/a.amr
+
+ ✓ tests/media-guard.spec.ts (32 tests) 237ms
+ ✓ tests/tools-gate.spec.ts (44 tests) 298ms
+ ✓ tests/reply-mention.spec.ts (72 tests) 161ms
+ ✓ tests/hotfix-043.spec.ts (2 tests) 114ms
+ ✓ tests/napcat-api.spec.ts (20 tests | 1 skipped) 172ms
+ ✓ tests/media-cleanup.spec.ts (5 tests) 107ms
+ ✓ tests/t2i-fonts.spec.ts (5 tests) 51ms
+ ✓ tests/t6-port.spec.ts (16 tests) 68ms
+ ✓ tests/t3-port.spec.ts (14 tests) 44ms
+ ✓ tests/cq.spec.ts (51 tests) 39ms
+ ✓ tests/t5-port.spec.ts (18 tests) 44ms
+ ✓ tests/split.spec.ts (30 tests) 25ms
+ ✓ tests/settings-remote.spec.ts (34 tests) 67ms
+ ✓ tests/chat.spec.ts (20 tests) 16ms
+ ✓ tests/t2i-parser.spec.ts (19 tests) 24ms
+ ✓ tests/t2i-measure.spec.ts (10 tests) 25ms
+ ✓ tests/poke.spec.ts (8 tests) 22ms
+ ✓ tests/config-alias.spec.ts (6 tests) 34ms
+ ✓ tests/stt-find.spec.ts (7 tests | 4 skipped) 27ms
+ ✓ tests/bystander.spec.ts (11 tests) 19ms
+ ✓ tests/sidebar-entry.spec.ts (7 tests) 12ms
+ ✓ tests/errors.spec.ts (7 tests) 13ms
+ ✓ tests/prompt.spec.ts (3 tests) 6ms
+ ✓ tests/issue46-host-meta.spec.ts (14 tests) 8ms
+
+ Test Files  67 passed (67)
+      Tests  1204 passed | 5 skipped (1209)
+   Start at  22:10:07
+   Duration  52.59s (transform 2.50s, setup 0ms, collect 27.65s, tests 108.48s, environment 20ms, prepare 6.87s)
+
