@@ -216,6 +216,7 @@ describe('T8 客户端 bundle — descriptor 契约核对（与宿主 src/settin
     expect(parsed.config.gifFramesEnabled).toBe(false)
     expect(parsed.config.inboxQueueEnabled).toBe(false)
     expect(parsed.config.inboxQueueDelayMs).toBe(600)
+    expect(parsed.config.inboxQueueMaxWaitMs).toBe(3000)
     expect(parsed.config.titleSyncEnabled).toBe(false) // T24
     expect(parsed.config.reactionOnMention).toBe(false) // T1 reaction：新键不被客户端 codec 剥掉
     expect(parsed.config.reactionEmoji).toBe(178)
@@ -234,10 +235,11 @@ describe('T8 客户端 bundle — descriptor 契约核对（与宿主 src/settin
     const updateSettings = descriptors[1] as { parameters: Array<{ codec: { schema: { parse(value: unknown): unknown } } }> }
     const patchCodec = updateSettings.parameters[0].codec.schema
     expect(patchCodec.parse({ port: 1234, mode: 'reverse' })).toEqual({ port: 1234, mode: 'reverse' })
-    expect(patchCodec.parse({ gifFramesEnabled: true, inboxQueueEnabled: true, inboxQueueDelayMs: 800 })).toEqual({
+    expect(patchCodec.parse({ gifFramesEnabled: true, inboxQueueEnabled: true, inboxQueueDelayMs: 800, inboxQueueMaxWaitMs: 45000 })).toEqual({
       gifFramesEnabled: true,
       inboxQueueEnabled: true,
       inboxQueueDelayMs: 800,
+      inboxQueueMaxWaitMs: 45000,
     })
     // T24：标题同步开关进 patch codec（防网关剥键丢编辑）。
     expect(patchCodec.parse({ titleSyncEnabled: true })).toEqual({ titleSyncEnabled: true })
@@ -261,14 +263,14 @@ describe('T8 客户端 bundle — 七组 81 键（与 host SETTINGS_GROUPS 逐�
   it('分组键序逐字对齐 host SETTINGS_GROUPS（7 组 81 键，含 T6/T7 转正键、T11 sidebarEntryEnabled、T24 titleSyncEnabled、#61 建议 2 startupResumeEnabled、消息格式 promptStyle 与 qq_napcat_api napcatApiAllow/napcatApiFileRoots）', () => {
     expect(client.GROUP_KEYS).toStrictEqual(SETTINGS_GROUPS)
     expect(groups.map((group) => group.id)).toEqual(['connection', 'permissions', 'behavior', 'bystander', 'session', 'media', 'diagnostics'])
-    expect(allFields).toHaveLength(81) // 消息格式 promptStyle + qq_napcat_api：79→81（napcatApiAllow/napcatApiFileRoots 入 permissions 组）
+    expect(allFields).toHaveLength(82) // 消息格式 promptStyle + qq_napcat_api + inboxQueueMaxWaitMs
     const clientKeys = allFields.map((field) => field.key)
-    expect(new Set(clientKeys).size).toBe(81) // 无重复
+    expect(new Set(clientKeys).size).toBe(82) // 无重复
     for (const key of clientKeys) expect([...ALL_KEYS]).toContain(key) // 无孤儿键
     // T6/T7 新增键落位
     expect(groups.find((group) => group.id === 'media')!.fields.map((field) => field.key)).toContain('gifFramesEnabled')
     expect(groups.find((group) => group.id === 'behavior')!.fields.map((field) => field.key)).toEqual(
-      expect.arrayContaining(['inboxQueueEnabled', 'inboxQueueDelayMs']),
+      expect.arrayContaining(['inboxQueueEnabled', 'inboxQueueDelayMs', 'inboxQueueMaxWaitMs']),
     )
     // T24：标题同步开关落位 behavior 组
     expect(groups.find((group) => group.id === 'behavior')!.fields.map((field) => field.key)).toContain('titleSyncEnabled')
@@ -289,7 +291,7 @@ describe('T8 客户端 bundle — 七组 81 键（与 host SETTINGS_GROUPS 逐�
 
   it('默认值逐字对齐 host SCHEMA_DEFAULTS（T8 恢复全等，无豁免；notices 走面板 5 真键不在 DEFAULTS）', () => {
     const hostDefaults = SCHEMA_DEFAULTS as Record<string, unknown>
-    expect(Object.keys(defaults)).toHaveLength(82) // 81 面板键（含 promptStyle/napcatApiAllow/napcatApiFileRoots）+ chatIdleEvictDays
+    expect(Object.keys(defaults)).toHaveLength(83) // 82 面板键 + chatIdleEvictDays
     expect('notices' in defaults).toBe(false) // notices 由 NOTICE_KEYS 面板通道承载
     expect(defaults.chatIdleEvictDays).toBe(hostDefaults.chatIdleEvictDays) // 不上面板但参与徽标对照
     expect(defaults.sidebarEntryEnabled).toBe(true) // T11：侧边栏入口默认开（用户裁定）
@@ -421,11 +423,13 @@ describe('T8 showIf 条件显隐 — 贡献者面板交互契约', () => {
     expect(level2).toContain('中间消息保留时长（毫秒）')
   })
 
-  it('autoSteerPolicy ← newMessagePolicy=steer；inboxQueueDelayMs ← inboxQueueEnabled', () => {
+  it('autoSteerPolicy ← newMessagePolicy=steer；inboxQueueDelayMs/inboxQueueMaxWaitMs ← inboxQueueEnabled', () => {
     expect(visibleLabels('behavior', {})).toContain('自动插话资格')
     expect(visibleLabels('behavior', { newMessagePolicy: 'queue' })).not.toContain('自动插话资格')
     expect(visibleLabels('behavior', {})).not.toContain('合并等待窗口（毫秒）')
+    expect(visibleLabels('behavior', {})).not.toContain('合并总封顶上限（毫秒）')
     expect(visibleLabels('behavior', { inboxQueueEnabled: true })).toContain('合并等待窗口（毫秒）')
+    expect(visibleLabels('behavior', { inboxQueueEnabled: true })).toContain('合并总封顶上限（毫秒）')
   })
 
   it('stt 联动：sttCommand/sttArgs ← sttEngine=custom、sttModel ← sttEngine=openai；memoryFiles ← memoryFilesEnabled', () => {
@@ -585,9 +589,10 @@ describe('T8 保存语义 — computePatch / computeDirtyKeys（updateSettings(p
     values.groupAllowFrom = '111\n222'
     values.gifFramesEnabled = true
     values.inboxQueueDelayMs = '800'
+    values.inboxQueueMaxWaitMs = '12000'
     const { patch, invalidKeys } = compute(values, SNAPSHOT_CONFIG)
     expect(invalidKeys).toEqual([])
-    expect(patch).toEqual({ port: 9999, mode: 'reverse', groupAllowFrom: ['111', '222'], gifFramesEnabled: true, inboxQueueDelayMs: 800 })
+    expect(patch).toEqual({ port: 9999, mode: 'reverse', groupAllowFrom: ['111', '222'], gifFramesEnabled: true, inboxQueueDelayMs: 800, inboxQueueMaxWaitMs: 12000 })
   })
 
   it('无差异时 patch 为空对象（no-op 短路，host 不递增 revision）', () => {
@@ -641,13 +646,14 @@ describe('T8 数字行内校验 — NUMBER_RANGE 对齐 host + numberRangeInvali
     raw: unknown,
   ) => string | null
 
-  it('NUMBER_RANGE 覆盖全部面板数字键（15 键，含 T7 inboxQueueDelayMs、#58 旁观三键与 T1 reaction reactionEmoji；chatIdleEvictDays 不上面板不入表）', () => {
+  it('NUMBER_RANGE 覆盖全部面板数字键（16 键，含 T7 inboxQueueDelayMs/inboxQueueMaxWaitMs、#58 旁观三键与 T1 reaction reactionEmoji；chatIdleEvictDays 不上面板不入表）', () => {
     expect(NUMBER_RANGE).toStrictEqual({
       port: [1, 65535],
       interimRecallMs: [0, undefined],
       rateLimitPerMinute: [0, undefined],
       deferredTimeoutMs: [0, undefined],
       inboxQueueDelayMs: [0, undefined],
+      inboxQueueMaxWaitMs: [0, undefined],
       textImageThreshold: [0, undefined],
       maxFileBytes: [1, 4294967296],
       outboundImageMaxBytes: [1, 104857600],
@@ -735,7 +741,7 @@ describe('T8 冲突合并 — mergeOnConflict（远端未变保留草稿、远�
     expect(merged.keptCount).toBe(1)
     expect(merged.draft.port).toBe('3000')
     expect(merged.draft.botQQ).toBe('10086')
-    expect(Object.keys(merged.draft)).toHaveLength(81)
+    expect(Object.keys(merged.draft)).toHaveLength(82)
     expect((client.computeDirtyKeys as Function)(merged.draft, next)).toEqual(['botQQ'])
   })
 

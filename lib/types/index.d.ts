@@ -174,8 +174,10 @@ export interface Config {
      *  逐字节等价）。开启后每会话一条串行链，同会话紧挨的消息并成一条投递。 */
     inboxQueueEnabled: boolean;
     /** T7 (PR port 入站连发合并)：合并窗口毫秒数（最后一条进来后等这么久，
-     *  首条起最多 3000ms 封顶）；默认 600。仅在 inboxQueueEnabled 开启时生效。 */
+     *  首条起最多按 inboxQueueMaxWaitMs 封顶）；默认 600。仅在 inboxQueueEnabled 开启时生效。 */
     inboxQueueDelayMs: number;
+    /** 连发合并总封顶（毫秒）：从同会话首条消息算起最多等这么久（0=不封顶）；默认 3000。 */
+    inboxQueueMaxWaitMs: number;
     /** 群聊旁观 (#58)：总开关，默认关。开启后未通过 @ 门控的群消息进每群
      *  环形旁听缓冲，规则触发（唤醒词/话题词/问句/机会触发）时开一次回顾
      *  回合：模型可插话，也可输出 [[不回]] 保持沉默。 */

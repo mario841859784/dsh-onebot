@@ -90,6 +90,44 @@ describe('T7 单元：InboundScheduler 连发合并', () => {
     expect(delivered[0].raw_message).toBe('m1\nm2\nm3\nm4\nm5\nm6')
   })
 
+  it('支持自定义 mergeMaxWaitMs 及 0=不封顶模式', async () => {
+    vi.useFakeTimers()
+    const capped: OneBotEvent[] = []
+    const qCapped = new InboundScheduler({
+      log: () => undefined,
+      deliver: async e => { capped.push(e) },
+      mergeWindowMs: 1000,
+      mergeMaxWaitMs: 2200,
+    })
+    void qCapped.push(makeEvent('c1'))
+    await vi.advanceTimersByTimeAsync(800)
+    void qCapped.push(makeEvent('c2'))
+    await vi.advanceTimersByTimeAsync(800)
+    void qCapped.push(makeEvent('c3'))
+    await vi.advanceTimersByTimeAsync(599) // t=2199 < 2200
+    expect(capped).toHaveLength(0)
+    await vi.advanceTimersByTimeAsync(1) // t=2200 封顶触发
+    expect(capped).toHaveLength(1)
+    expect(capped[0].raw_message).toBe('c1\nc2\nc3')
+
+    const unlimited: OneBotEvent[] = []
+    const qUnlim = new InboundScheduler({
+      log: () => undefined,
+      deliver: async e => { unlimited.push(e) },
+      mergeWindowMs: 1200,
+      mergeMaxWaitMs: 0,
+    })
+    void qUnlim.push(makeEvent('u1'))
+    for (let i = 2; i <= 4; i++) {
+      await vi.advanceTimersByTimeAsync(1000) // t=3000 仍不封顶强制 flush
+      void qUnlim.push(makeEvent('u' + String(i)))
+    }
+    expect(unlimited).toHaveLength(0)
+    await vi.advanceTimersByTimeAsync(1200)
+    expect(unlimited).toHaveLength(1)
+    expect(unlimited[0].raw_message).toBe('u1\nu2\nu3\nu4')
+  })
+
   it('全局积压超过 maxPending：丢弃一条并 warn，不投递', async () => {
     vi.useFakeTimers()
     const warns: string[] = []
@@ -270,21 +308,24 @@ describe('T7 桥接：开关开/关两侧', () => {
   }, 15000)
 })
 
-describe('T7 设置键：inboxQueueEnabled/inboxQueueDelayMs', () => {
-  it('schema 默认值与 SCHEMA_DEFAULTS 一致（开关默认关、窗口 600ms）', () => {
+describe('T7 设置键：inboxQueueEnabled/inboxQueueDelayMs/inboxQueueMaxWaitMs', () => {
+  it('schema 默认值与 SCHEMA_DEFAULTS 一致（开关默认关、窗口 600ms、封顶 3000ms）', () => {
     expect(SCHEMA_DEFAULTS.inboxQueueEnabled).toBe(false)
     expect(SCHEMA_DEFAULTS.inboxQueueDelayMs).toBe(600)
+    expect(SCHEMA_DEFAULTS.inboxQueueMaxWaitMs).toBe(3000)
   })
 
-  it('validatePatch：布尔与数字均可写，负数窗口被拒', () => {
-    expect(validatePatch({ inboxQueueEnabled: true, inboxQueueDelayMs: 1000 }))
-      .toEqual({ inboxQueueEnabled: true, inboxQueueDelayMs: 1000 })
+  it('validatePatch：布尔与非负数字均可写，负数窗口或封顶被拒', () => {
+    expect(validatePatch({ inboxQueueEnabled: true, inboxQueueDelayMs: 1000, inboxQueueMaxWaitMs: 45000 }))
+      .toEqual({ inboxQueueEnabled: true, inboxQueueDelayMs: 1000, inboxQueueMaxWaitMs: 45000 })
+    expect(validatePatch({ inboxQueueMaxWaitMs: 0 })).toEqual({ inboxQueueMaxWaitMs: 0 })
     expect(() => validatePatch({ inboxQueueDelayMs: -1 })).toThrow()
+    expect(() => validatePatch({ inboxQueueMaxWaitMs: -1 })).toThrow()
     expect(() => validatePatch({ inboxQueueEnabled: 'yes' })).toThrow()
   })
 
-  it('behavior 组键序：deferredTimeoutMs 之后追加两键（0.10.0 重排后组尾再续 ignoreSelf/sidebarEntryEnabled）', () => {
-    expect(SETTINGS_GROUPS.behavior.slice(-4)).toEqual(['inboxQueueDelayMs', 'titleSyncEnabled', 'ignoreSelf', 'sidebarEntryEnabled'])
-    expect(SETTINGS_GROUPS.behavior.slice(-6, -4)).toEqual(['deferredTimeoutMs', 'inboxQueueEnabled'])
+  it('behavior 组键序：deferredTimeoutMs 之后追加三键（0.10.0 重排后组尾再续 ignoreSelf/sidebarEntryEnabled）', () => {
+    expect(SETTINGS_GROUPS.behavior.slice(-4)).toEqual(['inboxQueueMaxWaitMs', 'titleSyncEnabled', 'ignoreSelf', 'sidebarEntryEnabled'])
+    expect(SETTINGS_GROUPS.behavior.slice(-7, -4)).toEqual(['deferredTimeoutMs', 'inboxQueueEnabled', 'inboxQueueDelayMs'])
   })
 })
