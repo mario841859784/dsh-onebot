@@ -1,0 +1,8 @@
+=== M1 旧六分支对 0.3.0-alpha.1（预期空=失配坐实）===
+npm warn exec The following package was not found and will be installed: semver@7.8.6
+EXIT=1
+=== M2 新分支建议值对 0.3.0-alpha.1（预期回显=覆盖坐实）===
+0.3.0-alpha.1
+EXIT=0
+=== M3 D1 事实：cordis 4.2.0-alpha.4 对 ^4.0.2（预期空）===
+EXIT=1

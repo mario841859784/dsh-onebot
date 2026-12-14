@@ -1,0 +1,843 @@
+
+ RUN  v3.2.7 /vol2/@appshare/Harness/workspace/project1/dsh-onebot
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > routes slash commands before the model: /new opens a fresh session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45419 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands > routes slash commands before the model: /new opens a fresh session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40191 (path /ws or /)
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > routes slash commands before the model: /new opens a fresh session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41181 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > routes slash commands before the model: /new opens a fresh session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > routes slash commands before the model: /stop cancels, unknown goes to the model
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43645 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > routes slash commands before the model: /new opens a fresh session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > routes slash commands before the model: /stop cancels, unknown goes to the model
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40401 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > routes slash commands before the model: /new opens a fresh session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > routes slash commands before the model: /stop cancels, unknown goes to the model
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46233 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > routes slash commands before the model: /stop cancels, unknown goes to the model
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > blocks slash commands for non-admin users
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:32869 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > routes slash commands before the model: /stop cancels, unknown goes to the model
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > blocks slash commands for non-admin users
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43129 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > routes slash commands before the model: /stop cancels, unknown goes to the model
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > blocks slash commands for non-admin users
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45201 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > blocks slash commands for non-admin users
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > renders the member /help card (memberVisible rows only) for a non-admin (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44521 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > blocks slash commands for non-admin users
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > renders the member /help card (memberVisible rows only) for a non-admin (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46293 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > blocks slash commands for non-admin users
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > renders the member /help card (memberVisible rows only) for a non-admin (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42151 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > renders the member /help card (memberVisible rows only) for a non-admin (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /new retires the chat agent and starts a fresh session on the next message
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33601 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > renders the member /help card (memberVisible rows only) for a non-admin (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /new retires the chat agent and starts a fresh session on the next message
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35069 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > renders the member /help card (memberVisible rows only) for a non-admin (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /new retires the chat agent and starts a fresh session on the next message
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34809 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /new retires the chat agent and starts a fresh session on the next message
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /model shows the current model and switches with provider/model
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38861 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /new retires the chat agent and starts a fresh session on the next message
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /model shows the current model and switches with provider/model
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40815 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /new retires the chat agent and starts a fresh session on the next message
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /model shows the current model and switches with provider/model
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38743 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /model shows the current model and switches with provider/model
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /model --default rewrites the deployment default without touching the session selection (M2-C5a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45865 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /model shows the current model and switches with provider/model
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /model --default rewrites the deployment default without touching the session selection (M2-C5a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39507 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /model shows the current model and switches with provider/model
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /model --default rewrites the deployment default without touching the session selection (M2-C5a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44823 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /model --default rewrites the deployment default without touching the session selection (M2-C5a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /model rejects unknown argument combinations with the usage line (M2-C5a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34867 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /model --default rewrites the deployment default without touching the session selection (M2-C5a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /model rejects unknown argument combinations with the usage line (M2-C5a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39345 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /model --default rewrites the deployment default without touching the session selection (M2-C5a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /model rejects unknown argument combinations with the usage line (M2-C5a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37325 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /model rejects unknown argument combinations with the usage line (M2-C5a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /workspace switches the directory for the next session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40563 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /model rejects unknown argument combinations with the usage line (M2-C5a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /workspace switches the directory for the next session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33515 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /model rejects unknown argument combinations with the usage line (M2-C5a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /workspace switches the directory for the next session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41305 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /workspace switches the directory for the next session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /id /ver /status report the session state
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34309 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /workspace switches the directory for the next session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /workspace switches the directory for the next session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /id /ver /status report the session state
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37231 (path /ws or /)
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /id /ver /status report the session state
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39647 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /id /ver /status report the session state
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /goal /plan /mode set per-chat state and forward to host plan command
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41127 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /id /ver /status report the session state
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /id /ver /status report the session state
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /goal /plan /mode set per-chat state and forward to host plan command
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44643 (path /ws or /)
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /goal /plan /mode set per-chat state and forward to host plan command
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46695 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /goal /plan /mode set per-chat state and forward to host plan command
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > forwards host commands with the 4-arg execute signature dsh 0.1.5-rc.1 requires (empty attachments array in slot 3, AbortSignal in slot 4) and unwraps the settled { commandId, result } wrapper
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42607 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /goal /plan /mode set per-chat state and forward to host plan command
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /goal /plan /mode set per-chat state and forward to host plan command
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > forwards host commands with the 4-arg execute signature dsh 0.1.5-rc.1 requires (empty attachments array in slot 3, AbortSignal in slot 4) and unwraps the settled { commandId, result } wrapper
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41653 (path /ws or /)
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > forwards host commands with the 4-arg execute signature dsh 0.1.5-rc.1 requires (empty attachments array in slot 3, AbortSignal in slot 4) and unwraps the settled { commandId, result } wrapper
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35941 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > forwards host commands with the 4-arg execute signature dsh 0.1.5-rc.1 requires (empty attachments array in slot 3, AbortSignal in slot 4) and unwraps the settled { commandId, result } wrapper
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41677 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > forwards host commands with the 4-arg execute signature dsh 0.1.5-rc.1 requires (empty attachments array in slot 3, AbortSignal in slot 4) and unwraps the settled { commandId, result } wrapper
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38609 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > forwards host commands with the 4-arg execute signature dsh 0.1.5-rc.1 requires (empty attachments array in slot 3, AbortSignal in slot 4) and unwraps the settled { commandId, result } wrapper
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45513 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /permission numeric index resolves against the live available list (no snapshot)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44755 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/commands.spec.ts > commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /permission numeric index resolves against the live available list (no snapshot)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35545 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands > slash /permission numeric index resolves against the live available list (no snapshot)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45407 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /permission numeric index resolves against the live available list (no snapshot)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /permission bare form renders the Chinese menu (← 当前 + usage line); preset names outside the default two show 部署自定义, never a guess
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33947 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /permission numeric index resolves against the live available list (no snapshot)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/commands.spec.ts > commands > slash /permission numeric index resolves against the live available list (no snapshot)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /permission bare form renders the Chinese menu (← 当前 + usage line); preset names outside the default two show 部署自定义, never a guess
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42091 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands > slash /permission bare form renders the Chinese menu (← 当前 + usage line); preset names outside the default two show 部署自定义, never a guess
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37963 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /permission bare form renders the Chinese menu (← 当前 + usage line); preset names outside the default two show 部署自定义, never a guess
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /permission falls back to the raw host relay + QQ hint when the reply shape changes (parse-failure guard, no crash)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46351 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /permission bare form renders the Chinese menu (← 当前 + usage line); preset names outside the default two show 部署自定义, never a guess
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/commands.spec.ts > commands > slash /permission bare form renders the Chinese menu (← 当前 + usage line); preset names outside the default two show 部署自定义, never a guess
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /permission falls back to the raw host relay + QQ hint when the reply shape changes (parse-failure guard, no crash)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43463 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands > slash /permission falls back to the raw host relay + QQ hint when the reply shape changes (parse-failure guard, no crash)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40375 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /permission falls back to the raw host relay + QQ hint when the reply shape changes (parse-failure guard, no crash)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /permission without a live chat asks to open a session first and never reaches the host (same gate as /plan)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41861 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /permission falls back to the raw host relay + QQ hint when the reply shape changes (parse-failure guard, no crash)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/commands.spec.ts > commands > slash /permission falls back to the raw host relay + QQ hint when the reply shape changes (parse-failure guard, no crash)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /permission without a live chat asks to open a session first and never reaches the host (same gate as /plan)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34175 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands > /permission without a live chat asks to open a session first and never reaches the host (same gate as /plan)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41605 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /permission without a live chat asks to open a session first and never reaches the host (same gate as /plan)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /retry re-feeds the last user message; /new clears it
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33721 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /permission without a live chat asks to open a session first and never reaches the host (same gate as /plan)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/commands.spec.ts > commands > /permission without a live chat asks to open a session first and never reaches the host (same gate as /plan)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /retry re-feeds the last user message; /new clears it
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42807 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands > slash /retry re-feeds the last user message; /new clears it
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43993 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /retry re-feeds the last user message; /new clears it
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /preset switches the agent preset for the next session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41161 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /retry re-feeds the last user message; /new clears it
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /preset switches the agent preset for the next session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34311 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /retry re-feeds the last user message; /new clears it
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /preset switches the agent preset for the next session
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39107 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /preset switches the agent preset for the next session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /ocr recognizes the most recent inbound image
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36671 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /preset switches the agent preset for the next session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /ocr recognizes the most recent inbound image
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35259 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /preset switches the agent preset for the next session
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /ocr recognizes the most recent inbound image
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46181 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /ocr recognizes the most recent inbound image
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > command messages carrying media skip media downloads (M1-C6a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39849 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /ocr recognizes the most recent inbound image
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > command messages carrying media skip media downloads (M1-C6a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39923 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /ocr recognizes the most recent inbound image
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > command messages carrying media skip media downloads (M1-C6a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42531 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > command messages carrying media skip media downloads (M1-C6a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /ocr resolves the image registered from a command message (M1-C6a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38465 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > command messages carrying media skip media downloads (M1-C6a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /ocr resolves the image registered from a command message (M1-C6a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40749 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > command messages carrying media skip media downloads (M1-C6a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /ocr resolves the image registered from a command message (M1-C6a)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40377 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /ocr resolves the image registered from a command message (M1-C6a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /help lists the full routed command table for an admin (M2-T0 command table)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43939 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /ocr resolves the image registered from a command message (M1-C6a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /help lists the full routed command table for an admin (M2-T0 command table)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36423 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /ocr resolves the image registered from a command message (M1-C6a)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > slash /help lists the full routed command table for an admin (M2-T0 command table)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40529 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > slash /help lists the full routed command table for an admin (M2-T0 command table)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35387 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > slash /help lists the full routed command table for an admin (M2-T0 command table)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40325 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > slash /help lists the full routed command table for an admin (M2-T0 command table)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40821 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /healthcheck is an equivalent alias of /doctor: same handler, same output (T1 rename)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35377 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stderr | tests/commands.spec.ts > commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /healthcheck is an equivalent alias of /doctor: same handler, same output (T1 rename)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39509 (path /ws or /)
+
+stdout | tests/commands.spec.ts > commands > /healthcheck is an equivalent alias of /doctor: same handler, same output (T1 rename)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38375 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /healthcheck is an equivalent alias of /doctor: same handler, same output (T1 rename)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /doctor test sends a marker through the full outbound pipeline and reports success with latency (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:44117 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /healthcheck is an equivalent alias of /doctor: same handler, same output (T1 rename)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /doctor test sends a marker through the full outbound pipeline and reports success with latency (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37255 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /healthcheck is an equivalent alias of /doctor: same handler, same output (T1 rename)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /doctor test sends a marker through the full outbound pipeline and reports success with latency (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33103 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /doctor test sends a marker through the full outbound pipeline and reports success with latency (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /doctor test reports a send failure describeError-style without crashing the router (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36719 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /doctor test sends a marker through the full outbound pipeline and reports success with latency (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /doctor test reports a send failure describeError-style without crashing the router (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:32853 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /doctor test sends a marker through the full outbound pipeline and reports success with latency (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /doctor test reports a send failure describeError-style without crashing the router (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39775 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /doctor test reports a send failure describeError-style without crashing the router (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35169 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /doctor test reports a send failure describeError-style without crashing the router (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42139 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /doctor test reports a send failure describeError-style without crashing the router (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33651 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41843 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40137 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40697 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > command errors carry a how-to-fix usage/next-step line (usability audit)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43149 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > command errors carry a how-to-fix usage/next-step line (usability audit)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36067 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > command errors carry a how-to-fix usage/next-step line (usability audit)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45405 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > command errors carry a how-to-fix usage/next-step line (usability audit)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > unknown command with a close match suggests candidates and is consumed (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45997 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > command errors carry a how-to-fix usage/next-step line (usability audit)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > unknown command with a close match suggests candidates and is consumed (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40977 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > command errors carry a how-to-fix usage/next-step line (usability audit)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > unknown command with a close match suggests candidates and is consumed (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39889 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > unknown command with a close match suggests candidates and is consumed (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > unknown command without a close match is intercepted by default (unknownCommand: intercept)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39529 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > unknown command with a close match suggests candidates and is consumed (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > unknown command without a close match is intercepted by default (unknownCommand: intercept)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41615 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > unknown command with a close match suggests candidates and is consumed (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > unknown command without a close match is intercepted by default (unknownCommand: intercept)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36937 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > unknown command without a close match is intercepted by default (unknownCommand: intercept)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > unknownCommand: passthrough restores the fall-through to the model (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36415 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > unknown command without a close match is intercepted by default (unknownCommand: intercept)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > unknownCommand: passthrough restores the fall-through to the model (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45627 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > unknown command without a close match is intercepted by default (unknownCommand: intercept)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > unknownCommand: passthrough restores the fall-through to the model (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39835 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > unknownCommand: passthrough restores the fall-through to the model (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > a path-like first token (/tmp/x) is not a command and still falls through under default intercept (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41213 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > unknownCommand: passthrough restores the fall-through to the model (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > a path-like first token (/tmp/x) is not a command and still falls through under default intercept (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45169 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > unknownCommand: passthrough restores the fall-through to the model (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > a path-like first token (/tmp/x) is not a command and still falls through under default intercept (R1)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34751 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > a path-like first token (/tmp/x) is not a command and still falls through under default intercept (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > non-admin unknown slash commands still hit the admin gate, not the suggestion path (R1 regression)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37951 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > a path-like first token (/tmp/x) is not a command and still falls through under default intercept (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > non-admin unknown slash commands still hit the admin gate, not the suggestion path (R1 regression)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43505 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > a path-like first token (/tmp/x) is not a command and still falls through under default intercept (R1)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands > non-admin unknown slash commands still hit the admin gate, not the suggestion path (R1 regression)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40797 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands > non-admin unknown slash commands still hit the admin gate, not the suggestion path (R1 regression)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39215 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands > non-admin unknown slash commands still hit the admin gate, not the suggestion path (R1 regression)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:32805 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands > non-admin unknown slash commands still hit the admin gate, not the suggestion path (R1 regression)
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33479 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36457 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:39213 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45723 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45725 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:45649 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34543 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34851 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40863 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34201 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46639 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:35247 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:43353 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33741 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36653 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:40737 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > #17: a throwing model.current() degrades /model and /status to the deployment default instead of crashing
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36013 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > #17: a throwing model.current() degrades /model and /status to the deployment default instead of crashing
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:41401 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > commands · serial selection (R2) > #17: a throwing model.current() degrades /model and /status to the deployment default instead of crashing
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:36647 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > commands · serial selection (R2) > #17: a throwing model.current() degrades /model and /status to the deployment default instead of crashing
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > T1 PR port: /stop 清 pendingTurnRoles > clears queued turn roles on /stop so a later host turn is not elevated by a stale role
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:46789 (path /ws or /)
+
+stderr | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > commands · serial selection (R2) > #17: a throwing model.current() degrades /model and /status to the deployment default instead of crashing
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > T1 PR port: /stop 清 pendingTurnRoles > clears queued turn roles on /stop so a later host turn is not elevated by a stale role
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:34293 (path /ws or /)
+
+stderr | tests/commands.spec.ts > commands · serial selection (R2) > #17: a throwing model.current() degrades /model and /status to the deployment default instead of crashing
+[dsh-onebot] reverse WS client disconnected: 1005 
+
+stdout | tests/commands.spec.ts > T1 PR port: /stop 清 pendingTurnRoles > clears queued turn roles on /stop so a later host turn is not elevated by a stale role
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:38523 (path /ws or /)
+
+stdout | .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts > T1 PR port: /stop 清 pendingTurnRoles > does not touch the queue when nothing is pending (no empty-array churn on other chats)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:33361 (path /ws or /)
+
+stdout | .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts > T1 PR port: /stop 清 pendingTurnRoles > does not touch the queue when nothing is pending (no empty-array churn on other chats)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:37095 (path /ws or /)
+
+stdout | tests/commands.spec.ts > T1 PR port: /stop 清 pendingTurnRoles > does not touch the queue when nothing is pending (no empty-array churn on other chats)
+[dsh-onebot] reverse WS server listening on ws://127.0.0.1:42027 (path /ws or /)
+
+ ✓ .agents/worktrees/dsh-f107cbd9-d4e2/tests/commands.spec.ts (46 tests) 13051ms
+   ✓ commands > routes slash commands before the model: /stop cancels, unknown goes to the model  332ms
+   ✓ commands > slash /model shows the current model and switches with provider/model  323ms
+   ✓ commands > slash /workspace switches the directory for the next session  328ms
+   ✓ commands > slash /id /ver /status report the session state  323ms
+   ✓ commands > slash /goal /plan /mode set per-chat state and forward to host plan command  574ms
+   ✓ commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)  429ms
+   ✓ commands > slash /retry re-feeds the last user message; /new clears it  322ms
+   ✓ commands > slash /preset switches the agent preset for the next session  367ms
+   ✓ commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)  938ms
+   ✓ commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)  818ms
+   ✓ commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)  422ms
+   ✓ commands > command errors carry a how-to-fix usage/next-step line (usability audit)  370ms
+   ✓ commands > unknown command with a close match suggests candidates and is consumed (R1)  320ms
+   ✓ commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path  375ms
+   ✓ commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing  316ms
+   ✓ commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears  315ms
+   ✓ commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists  315ms
+   ✓ commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected  366ms
+   ✓ commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains  376ms
+ ✓ .agents/worktrees/dsh-da4aa451-9d45/tests/commands.spec.ts (46 tests) 13091ms
+   ✓ commands > routes slash commands before the model: /stop cancels, unknown goes to the model  328ms
+   ✓ commands > slash /model shows the current model and switches with provider/model  331ms
+   ✓ commands > slash /workspace switches the directory for the next session  316ms
+   ✓ commands > slash /id /ver /status report the session state  318ms
+   ✓ commands > slash /goal /plan /mode set per-chat state and forward to host plan command  571ms
+   ✓ commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)  407ms
+   ✓ commands > slash /retry re-feeds the last user message; /new clears it  322ms
+   ✓ commands > slash /preset switches the agent preset for the next session  373ms
+   ✓ commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)  933ms
+   ✓ commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)  819ms
+   ✓ commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)  422ms
+   ✓ commands > command errors carry a how-to-fix usage/next-step line (usability audit)  377ms
+   ✓ commands > unknown command with a close match suggests candidates and is consumed (R1)  317ms
+   ✓ commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path  373ms
+   ✓ commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing  318ms
+   ✓ commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears  321ms
+   ✓ commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists  319ms
+   ✓ commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected  375ms
+   ✓ commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains  388ms
+ ✓ tests/commands.spec.ts (46 tests) 13126ms
+   ✓ commands > routes slash commands before the model: /stop cancels, unknown goes to the model  332ms
+   ✓ commands > slash /model shows the current model and switches with provider/model  328ms
+   ✓ commands > slash /workspace switches the directory for the next session  321ms
+   ✓ commands > slash /id /ver /status report the session state  321ms
+   ✓ commands > slash /goal /plan /mode set per-chat state and forward to host plan command  572ms
+   ✓ commands > slash /permission renders the parsed Chinese menu, maps QQ aliases, and marks host errors (host forward like /plan)  425ms
+   ✓ commands > slash /retry re-feeds the last user message; /new clears it  332ms
+   ✓ commands > slash /preset switches the agent preset for the next session  376ms
+   ✓ commands > rejects every routed slash command for a non-admin with no side effects (M2-T0 command table)  937ms
+   ✓ commands > /silent: default 30-minute window drops normal messages, keeps commands, and lifts early (T3-board)  819ms
+   ✓ commands > /silent <分钟> sets a custom window, invalid input gets the usage line, and members cannot silence (T3-board)  428ms
+   ✓ commands > command errors carry a how-to-fix usage/next-step line (usability audit)  379ms
+   ✓ commands > unknown command with a close match suggests candidates and is consumed (R1)  318ms
+   ✓ commands · serial selection (R2) > /workspace bare form renders a numbered snapshot with the current marker; /workspace <序号> runs the original switch path  370ms
+   ✓ commands · serial selection (R2) > /workspace <序号> out of range keeps the snapshot so the user can retry without re-listing  317ms
+   ✓ commands · serial selection (R2) > expired pending selection: numeric replies get the lazy-TTL hint and the snapshot clears  326ms
+   ✓ commands · serial selection (R2) > pure-numeric args keep the original semantics when no live snapshot exists  320ms
+   ✓ commands · serial selection (R2) > /model two-level serial selection: providers → models → session-only switch; --default unaffected  384ms
+   ✓ commands · serial selection (R2) > /preset bare form numbers the presets; /preset <序号> runs the original switch path; out of range retains  374ms
+
+ Test Files  3 passed (3)
+      Tests  138 passed (138)
+   Start at  19:34:12
+   Duration  15.51s (transform 2.96s, setup 0ms, collect 5.79s, tests 39.27s, environment 1ms, prepare 450ms)
+

@@ -1,0 +1,93 @@
+linked host packages from: /vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules
+=== Compiling src → lib (tsc Version 5.9.3, dsh install: /vol2/@appdata/Harness/server/0.3.0-alpha.1/node_modules) ===
+=== Build complete ===
+lib/:
+total 3072
+drwxr-xr-x  4 Harness   Harness   4096 Dec  7 07:31 .
+drwx------ 13 841859784 Users     4096 Dec 14 19:28 ..
+-rwxr-xr-x  1 Harness   Harness   2828 Dec 14 19:28 ask-foreground.js
+-rwxr-xr-x  1 Harness   Harness   9977 Dec 14 19:28 ask-tool.js
+-rwxr-xr-x  1 Harness   Harness  85754 Dec 14 19:28 bridge.js
+-rwxr-xr-x  1 Harness   Harness   9167 Dec 14 19:28 bystander.js
+-rwxr-xr-x  1 Harness   Harness   5968 Dec 14 19:28 card-relay.js
+-rwxr-xr-x  1 Harness   Harness   7060 Dec 14 19:28 chat-tails.js
+-rwxr-xr-x  1 Harness   Harness  11544 Dec 14 19:28 chat.js
+-rwxr-xr-x  1 Harness   Harness 170938 Dec 14 19:28 client.js
+-rwxr-xr-x  1 Harness   Harness  73135 Dec 14 19:28 commands.js
+-rwxr-xr-x  1 Harness   Harness  31164 Dec 14 19:28 connection.js
+-rwxr-xr-x  1 Harness   Harness  22336 Dec 14 19:28 cq.js
+-rwxr-xr-x  1 Harness   Harness  23431 Dec 14 19:28 deferred.js
+-rwxr-xr-x  1 Harness   Harness   1241 Dec 14 19:28 errors.js
+-rwxr-xr-x  1 Harness   Harness   6804 Dec 14 19:28 gif-sheet.js
+-rwxr-xr-x  1 Harness   Harness  14752 Dec 14 19:28 health.js
+-rwxr-xr-x  1 Harness   Harness   6628 Dec 14 19:28 image-shrink.js
+-rwxr-xr-x  1 Harness   Harness   7585 Dec 14 19:28 inbound-queue.js
+-rwxr-xr-x  1 Harness   Harness  46475 Dec 14 19:28 inbound.js
+-rwxr-xr-x  1 Harness   Harness  51335 Dec 14 19:28 index.js
+-rwxr-xr-x  1 Harness   Harness  10725 Dec 14 19:28 inject.js
+-rwxr-xr-x  1 Harness   Harness  16459 Dec 14 19:28 interim.js
+-rwxr-xr-x  1 Harness   Harness  26029 Dec 14 19:28 media.js
+-rwxr-xr-x  1 Harness   Harness  14617 Dec 14 19:28 napcat-api.js
+-rwxr-xr-x  1 Harness   Harness    827 Dec 14 19:28 notices.js
+-rwxr-xr-x  1 Harness   Harness  42930 Dec 14 19:28 outbound.js
+-rwxr-xr-x  1 Harness   Harness   2371 Dec 14 19:28 poke.js
+-rwxr-xr-x  1 Harness   Harness   3329 Dec 14 19:28 prompt-setup.js
+-rwxr-xr-x  1 Harness   Harness  12831 Dec 14 19:28 prompt.js
+-rwxr-xr-x  1 Harness   Harness   7667 Dec 14 19:28 qq-faces.js
+-rwxr-xr-x  1 Harness   Harness   2477 Dec 14 19:28 question-answer.js
+-rwxr-xr-x  1 Harness   Harness  10407 Dec 14 19:28 record.js
+-rwxr-xr-x  1 Harness   Harness   3930 Dec 14 19:28 ref.js
+-rwxr-xr-x  1 Harness   Harness  70919 Dec 14 19:28 registry.js
+-rwxr-xr-x  1 Harness   Harness  10961 Dec 14 19:28 replay.js
+-rwxr-xr-x  1 Harness   Harness  36477 Dec 14 19:28 settings-remote.js
+-rwxr-xr-x  1 Harness   Harness   4607 Dec 14 19:28 split.js
+-rwxr-xr-x  1 Harness   Harness  15138 Dec 14 19:28 stt.js
+drwxr-xr-x  2 Harness   Harness   4096 Nov  4 10:02 t2i
+-rwxr-xr-x  1 Harness   Harness  27327 Dec 14 19:28 tools.js
+-rwxr-xr-x  1 Harness   Harness  16259 Dec 14 19:28 trace.js
+drwxr-xr-x  3 Harness   Harness   4096 Dec  7 07:30 types
+
+lib/types/:
+total 2688
+drwxr-xr-x 3 Harness Harness  4096 Dec  7 07:30 .
+drwxr-xr-x 4 Harness Harness  4096 Dec  7 07:31 ..
+-rwxr-xr-x 1 Harness Harness  2858 Dec 14 19:28 ask-foreground.d.ts
+-rwxr-xr-x 1 Harness Harness  4873 Dec 14 19:28 ask-tool.d.ts
+-rwxr-xr-x 1 Harness Harness 45093 Dec 14 19:28 bridge.d.ts
+-rwxr-xr-x 1 Harness Harness  4931 Dec 14 19:28 bystander.d.ts
+-rwxr-xr-x 1 Harness Harness  3675 Dec 14 19:28 card-relay.d.ts
+-rwxr-xr-x 1 Harness Harness  2427 Dec 14 19:28 chat-tails.d.ts
+-rwxr-xr-x 1 Harness Harness  9695 Dec 14 19:28 chat.d.ts
+-rwxr-xr-x 1 Harness Harness    56 Dec 14 19:28 client.d.ts
+-rwxr-xr-x 1 Harness Harness 15088 Dec 14 19:28 commands.d.ts
+-rwxr-xr-x 1 Harness Harness  7967 Dec 14 19:28 connection.d.ts
+-rwxr-xr-x 1 Harness Harness  5995 Dec 14 19:28 cq.d.ts
+-rwxr-xr-x 1 Harness Harness  9407 Dec 14 19:28 deferred.d.ts
+-rwxr-xr-x 1 Harness Harness   945 Dec 14 19:28 errors.d.ts
+-rwxr-xr-x 1 Harness Harness  1430 Dec 14 19:28 gif-sheet.d.ts
+-rwxr-xr-x 1 Harness Harness  4306 Dec 14 19:28 health.d.ts
+-rwxr-xr-x 1 Harness Harness  1657 Dec 14 19:28 image-shrink.d.ts
+-rwxr-xr-x 1 Harness Harness  4751 Dec 14 19:28 inbound-queue.d.ts
+-rwxr-xr-x 1 Harness Harness 17857 Dec 14 19:28 inbound.d.ts
+-rwxr-xr-x 1 Harness Harness 17296 Dec 14 19:28 index.d.ts
+-rwxr-xr-x 1 Harness Harness  4757 Dec 14 19:28 inject.d.ts
+-rwxr-xr-x 1 Harness Harness 10967 Dec 14 19:28 interim.d.ts
+-rwxr-xr-x 1 Harness Harness  6750 Dec 14 19:28 media.d.ts
+-rwxr-xr-x 1 Harness Harness  5368 Dec 14 19:28 napcat-api.d.ts
+-rwxr-xr-x 1 Harness Harness  1426 Dec 14 19:28 notices.d.ts
+-rwxr-xr-x 1 Harness Harness 18751 Dec 14 19:28 outbound.d.ts
+-rwxr-xr-x 1 Harness Harness  1886 Dec 14 19:28 poke.d.ts
+-rwxr-xr-x 1 Harness Harness  1711 Dec 14 19:28 prompt-setup.d.ts
+-rwxr-xr-x 1 Harness Harness  2574 Dec 14 19:28 prompt.d.ts
+-rwxr-xr-x 1 Harness Harness   498 Dec 14 19:28 qq-faces.d.ts
+-rwxr-xr-x 1 Harness Harness   969 Dec 14 19:28 question-answer.d.ts
+-rwxr-xr-x 1 Harness Harness  4567 Dec 14 19:28 record.d.ts
+-rwxr-xr-x 1 Harness Harness  3996 Dec 14 19:28 ref.d.ts
+-rwxr-xr-x 1 Harness Harness 25051 Dec 14 19:28 registry.d.ts
+-rwxr-xr-x 1 Harness Harness  2089 Dec 14 19:28 replay.d.ts
+-rwxr-xr-x 1 Harness Harness 13866 Dec 14 19:28 settings-remote.d.ts
+-rwxr-xr-x 1 Harness Harness  1693 Dec 14 19:28 split.d.ts
+-rwxr-xr-x 1 Harness Harness  4959 Dec 14 19:28 stt.d.ts
+drwxr-xr-x 2 Harness Harness  4096 Nov  4 10:02 t2i
+-rwxr-xr-x 1 Harness Harness  2292 Dec 14 19:28 tools.d.ts
+-rwxr-xr-x 1 Harness Harness  9658 Dec 14 19:28 trace.d.ts
