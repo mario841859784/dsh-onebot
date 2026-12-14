@@ -180,8 +180,10 @@ export interface Config {
    *  逐字节等价）。开启后每会话一条串行链，同会话紧挨的消息并成一条投递。 */
   inboxQueueEnabled: boolean
   /** T7 (PR port 入站连发合并)：合并窗口毫秒数（最后一条进来后等这么久，
-   *  首条起最多 3000ms 封顶）；默认 600。仅在 inboxQueueEnabled 开启时生效。 */
+   *  首条起最多按 inboxQueueMaxWaitMs 封顶）；默认 600。仅在 inboxQueueEnabled 开启时生效。 */
   inboxQueueDelayMs: number
+  /** 连发合并总封顶（毫秒）：从同会话首条消息算起最多等这么久（0=不封顶）；默认 3000。 */
+  inboxQueueMaxWaitMs: number
   /** 群聊旁观 (#58)：总开关，默认关。开启后未通过 @ 门控的群消息进每群
    *  环形旁听缓冲，规则触发（唤醒词/话题词/问句/机会触发）时开一次回顾
    *  回合：模型可插话，也可输出 [[不回]] 保持沉默。 */
@@ -385,7 +387,9 @@ export const Config: Z<Config> = z.object({
   inboxQueueEnabled: z.boolean().default(false)
     .description('入站连发合并（T7 PR 移植）：开启后每个会话一条串行链（先到先答，带图慢消息不再插队），同会话紧挨的几条消息并成一条投递（斜杠命令不合并、注入消息不合并直接串行）；全局积压超过 50 条丢弃一条并记警告；已知代价：每条消息延迟约一个合并窗口（默认 600ms）才投递；默认关闭——关闭时不排队不合并，与上游行为逐字节等价'),
   inboxQueueDelayMs: z.number().default(600)
-    .description('连发合并窗口（毫秒，T7 PR 移植）：同会话最后一条消息进来后等这么久再合并投递，从首条算起最多 3000ms 封顶；仅在 inboxQueueEnabled 开启时生效；0=立即投递（等同关闭合并，串行链仍生效）'),
+    .description('连发合并窗口（毫秒，T7 PR 移植）：同会话最后一条消息进来后等这么久再合并投递，从首条算起最多按 inboxQueueMaxWaitMs（默认 3000ms）封顶；仅在 inboxQueueEnabled 开启时生效；0=立即投递（等同关闭合并，串行链仍生效）'),
+  inboxQueueMaxWaitMs: z.number().default(3000)
+    .description('连发合并总封顶（毫秒）：同会话从第一条消息算起最多等待这么久就合并投递，避免持续发消息一直顺延；仅在 inboxQueueEnabled 开启时生效；0=不封顶（仅等合并窗口）'),
   bystanderEnabled: z.boolean().default(false)
     .description('群聊旁观：开启后未被 @ 的群消息进每群旁听缓冲，命中触发条件（提到唤醒词/话题词/明显提问/群内持续活跃）时开一次「回顾回合」，机器人可插话也可沉默（[[不回]]）；默认关'),
   bystanderCapacity: z.number().default(50)
@@ -809,6 +813,7 @@ export function apply(ctx: Context, config: Config): void {
       // 侧缺省兜底：开关默认关、窗口默认 600ms）。
       inboxQueueEnabled: config.inboxQueueEnabled,
       inboxQueueDelayMs: config.inboxQueueDelayMs,
+      inboxQueueMaxWaitMs: config.inboxQueueMaxWaitMs,
       bystanderEnabled: config.bystanderEnabled,
       bystanderCapacity: config.bystanderCapacity,
       bystanderTopics: config.bystanderTopics,

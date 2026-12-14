@@ -48,7 +48,7 @@ export interface InboundSchedulerOptions {
     maxPending?: number;
     /** 合并窗口毫秒数（缺省 INBOUND_MERGE_WINDOW_MS；接线 inboxQueueDelayMs）。 */
     mergeWindowMs?: number;
-    /** 首条起最长等待毫秒数（缺省 INBOUND_MERGE_MAX_WAIT_MS）。 */
+    /** 首条起最长等待毫秒数（缺省 INBOUND_MERGE_MAX_WAIT_MS；0=不封顶；接线 inboxQueueMaxWaitMs）。 */
     mergeMaxWaitMs?: number;
 }
 export declare class InboundScheduler {

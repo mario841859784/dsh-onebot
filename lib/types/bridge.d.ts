@@ -166,9 +166,12 @@ export interface BridgeConfig {
      * 不合并、注入消息不排队不合并直接串行），全局积压 50 条超限丢弃并 warn。 */
     inboxQueueEnabled?: boolean;
     /** T7 (PR port 入站连发合并)：合并窗口毫秒数——最后一条进来后等这么久再
-     * 投递，从首条算起最多 3000ms 封顶；absent → 600。仅在 inboxQueueEnabled
-     * 开启时生效（开关与延迟设置项同一配置组）。 */
+     * 投递，从首条算起最多按 inboxQueueMaxWaitMs 封顶；absent → 600。仅在
+     * inboxQueueEnabled 开启时生效（开关与延迟设置项同一配置组）。 */
     inboxQueueDelayMs?: number;
+    /** 连发合并总封顶毫秒数——从同会话首条消息算起最多等这么久就合并投递；
+     * absent → 3000；0 = 不封顶（仅等合并窗口）。仅在 inboxQueueEnabled 开启时生效。 */
+    inboxQueueMaxWaitMs?: number;
     /** T24 (PR port 会话标题同步)：QQ 用户消息派发回合后触发宿主会话标题刷新
      * （每条消息一次，等价宿主自动标题 all-prompts 的原行为——QQ 派发的
      * source.kind 'plugin:dsh-onebot' 不触发宿主 onUserMessage，本开关补上）；

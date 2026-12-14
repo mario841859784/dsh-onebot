@@ -94,7 +94,7 @@ export interface InboundSchedulerOptions {
   maxPending?: number
   /** 合并窗口毫秒数（缺省 INBOUND_MERGE_WINDOW_MS；接线 inboxQueueDelayMs）。 */
   mergeWindowMs?: number
-  /** 首条起最长等待毫秒数（缺省 INBOUND_MERGE_MAX_WAIT_MS）。 */
+  /** 首条起最长等待毫秒数（缺省 INBOUND_MERGE_MAX_WAIT_MS；0=不封顶；接线 inboxQueueMaxWaitMs）。 */
   mergeMaxWaitMs?: number
 }
 
@@ -144,7 +144,9 @@ export class InboundScheduler {
     })
     if (slot.timer !== undefined) clearTimeout(slot.timer)
     const elapsed = Date.now() - slot.firstAt
-    const wait = Math.max(0, Math.min(this.mergeWindowMs, this.mergeMaxWaitMs - elapsed))
+    const wait = this.mergeMaxWaitMs > 0
+      ? Math.max(0, Math.min(this.mergeWindowMs, this.mergeMaxWaitMs - elapsed))
+      : this.mergeWindowMs
     slot.timer = setTimeout(() => this.flush(key), wait)
     return done
   }
