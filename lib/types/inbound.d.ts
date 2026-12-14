@@ -302,8 +302,13 @@ export declare class InboundPipeline {
      * longer returns a silent placeholder: the resId plus a short reason
      * (api-error / empty-response / no-text-nodes) stays in the model context
      * so it can self-serve via the whitelisted get_forward_msg tool.
+     *
+     * Real nested forwards inside a node (type:'forward' segments) recurse one
+     * level at a time up to FORWARD_MAX_DEPTH layers in total; `visited` keeps
+     * every resId already expanded on this chain so a self-referencing forward
+     * cannot loop. Inbound/quote callers use the defaults (top-level call).
      */
-    expandForward(forwardId: string): Promise<{
+    expandForward(forwardId: string, depth?: number, visited?: Set<string>): Promise<{
         text: string;
         media: MediaRef[];
     }>;
