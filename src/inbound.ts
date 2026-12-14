@@ -962,8 +962,17 @@ export class InboundPipeline {
    * longer returns a silent placeholder: the resId plus a short reason
    * (api-error / empty-response / no-text-nodes) stays in the model context
    * so it can self-serve via the whitelisted get_forward_msg tool.
+   *
+   * Real nested forwards inside a node (type:'forward' segments) recurse one
+   * level at a time up to FORWARD_MAX_DEPTH layers in total; `visited` keeps
+   * every resId already expanded on this chain so a self-referencing forward
+   * cannot loop. Inbound/quote callers use the defaults (top-level call).
    */
-  async expandForward(forwardId: string): Promise<{ text: string; media: MediaRef[] }> {
+  async expandForward(
+    forwardId: string,
+    depth = 1,
+    visited: Set<string> = new Set([forwardId]),
+  ): Promise<{ text: string; media: MediaRef[] }> {
     try {
       // NapCat's get_forward_msg accepts `message_id` or `id`; sending both
       // also covers go-cqhttp-style implementations. Its response nodes are
@@ -988,8 +997,9 @@ export class InboundPipeline {
         // NapCat v4 puts the message at the TOP level of the node (no data
         // wrapper); OneBot node segments keep data.message/data.content, and
         // go-cqhttp-style implementations use the flat sender/content shape.
-        const text = nodeContentText(
+        const text = await nodeContentText(
           nodeData?.message ?? nodeData?.content ?? node.message ?? node.content, name, media, lines,
+          depth, visited, resId => this.expandForward(resId, depth + 1, visited),
         )
         if (text !== '') lines.push(name + ': ' + text)
       }
@@ -1047,6 +1057,8 @@ function placeholderFor(ref: MediaRef): string {
 /** Combined-forward expansion caps: at most 50 node lines / 8000 characters. */
 const FORWARD_MAX_LINES = 50
 const FORWARD_MAX_CHARS = 8000
+/** 总展开层数上限：顶层合并转发是第 1 层，节点内嵌套转发最多再展开到第 2 层。 */
+const FORWARD_MAX_DEPTH = 2
 
 /**
  * Cap expanded forward lines at 50 nodes / 8000 characters so a huge merged
@@ -1075,34 +1087,73 @@ function truncateForwardLines(lines: readonly string[]): string[] {
  * owning node's nickname). Nested node segments recurse: their text joins
  * `lines` as their own "name: text" entry instead of being swallowed as
  * '[非文本]'.
+ *
+ * Real nested forwards (type:'forward' with an id/resId) expand recursively
+ * through `expandNested` while the total depth stays within FORWARD_MAX_DEPTH;
+ * each expansion's lines join `lines` so the FORWARD_MAX_LINES/FORWARD_MAX_CHARS
+ * caps and the get_forward_msg self-serve marker keep applying. A resId already
+ * seen on this chain (`visited`) or past the depth cap degrades to a one-line
+ * placeholder instead of looping or flooding.
  */
-function nodeContentText(content: unknown, ownerName: string, media: MediaRef[], lines: string[]): string {
+async function nodeContentText(
+  content: unknown,
+  ownerName: string,
+  media: MediaRef[],
+  lines: string[],
+  depth: number,
+  visited: Set<string>,
+  expandNested: (resId: string) => Promise<{ text: string; media: MediaRef[] }>,
+): Promise<string> {
   if (Array.isArray(content)) {
-    return content
-      .map(seg => {
-        const s = seg as { type?: string; data?: Record<string, unknown> }
-        if (s?.type === 'text') return String(s.data?.text ?? '')
-        if (s?.type === 'face') return '😀'
-        if (s?.type === 'image') {
-          media.push({
-            kind: 'image',
-            url: typeof s.data?.url === 'string' && s.data.url !== '' ? s.data.url : undefined,
-            file: typeof s.data?.file === 'string' && s.data.file !== '' ? s.data.file : undefined,
-            name: ownerName,
-          })
-          return '[图片]'
+    const parts: string[] = []
+    for (const seg of content) {
+      const s = seg as { type?: string; data?: Record<string, unknown> }
+      if (s?.type === 'text') { parts.push(String(s.data?.text ?? '')); continue }
+      if (s?.type === 'face') { parts.push('😀'); continue }
+      if (s?.type === 'image') {
+        media.push({
+          kind: 'image',
+          url: typeof s.data?.url === 'string' && s.data.url !== '' ? s.data.url : undefined,
+          file: typeof s.data?.file === 'string' && s.data.file !== '' ? s.data.file : undefined,
+          name: ownerName,
+        })
+        parts.push('[图片]')
+        continue
+      }
+      if (s?.type === 'node' && typeof s.data === 'object' && s.data !== null) {
+        const nested = s.data as { nickname?: string; user_id?: number | string; message?: unknown; content?: unknown }
+        const nestedName = nested.nickname ?? String(nested.user_id ?? ownerName)
+        const nestedText = await nodeContentText(nested.message ?? nested.content, nestedName, media, lines, depth, visited, expandNested)
+        if (nestedText !== '') lines.push(nestedName + ': ' + nestedText)
+        continue
+      }
+      if (s?.type === 'forward') {
+        // Real nested forward: NapCat puts the id at data.id, go-cqhttp-style
+        // implementations use data.resId (same fallback as parseMessage).
+        const raw = s.data?.id ?? s.data?.resId
+        const resId = typeof raw === 'string' && raw !== '' ? raw
+          : typeof raw === 'number' && Number.isFinite(raw) ? String(raw) : undefined
+        if (resId === undefined) { parts.push('[非文本]'); continue }
+        if (visited.has(resId)) {
+          parts.push('[嵌套合并转发 id=' + resId + ' 已展开过，跳过以防循环]')
+          continue
         }
-        if (s?.type === 'node' && typeof s.data === 'object' && s.data !== null) {
-          const nested = s.data as { nickname?: string; user_id?: number | string; message?: unknown; content?: unknown }
-          const nestedName = nested.nickname ?? String(nested.user_id ?? ownerName)
-          const nestedText = nodeContentText(nested.message ?? nested.content, nestedName, media, lines)
-          if (nestedText !== '') lines.push(nestedName + ': ' + nestedText)
-          return ''
+        if (depth + 1 > FORWARD_MAX_DEPTH) {
+          parts.push('[嵌套合并转发 id=' + resId + ' 已达展开深度上限，可用 get_forward_msg 自查]')
+          continue
         }
-        return '[非文本]'
-      })
-      .join('')
-      .trim()
+        visited.add(resId)
+        // expandForward never throws: failures degrade to the reason-code
+        // placeholder inside the returned text, so the nested forward stays
+        // visible in the expansion without blocking the outer one.
+        const expansion = await expandNested(resId)
+        for (const line of expansion.text.split('\n')) lines.push(line)
+        media.push(...expansion.media)
+        continue
+      }
+      parts.push('[非文本]')
+    }
+    return parts.join('').trim()
   }
   if (typeof content === 'string') return content.trim()
   return ''
