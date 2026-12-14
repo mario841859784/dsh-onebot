@@ -276,6 +276,12 @@ export declare class InboundPipeline {
      */
     expandQuote(messageId: string, verifiedData?: QuotedMessageData): Promise<string>;
     /**
+     * 引用里的一张图：落成本地文件并产出 `[引用里的图片:path]` 注记（含 GIF
+     * 分帧，跟随主开关）。url/file 都缺、解析失败或拿不到路径时返回空串，
+     * 单图失败静默跳过，不影响引用展开的主路径。
+     */
+    private quoteImageNote;
+    /**
      * Fetch an inbound QQ file to a local path. NapCat's get_file may return
      * container-internal paths unreachable from this host, so:
      *   0. group chats prefer the group direct link (get_group_file_url —
