@@ -123,6 +123,13 @@ interface TimerRecord {
   cancelled: boolean
 }
 
+interface DeliveryRun {
+  entry: DeferredEntry
+  cancelled: boolean
+  wake?: () => void
+  isCurrent: () => boolean
+}
+
 /** Send-failure classification: 'retryable' = the message definitively did
  * NOT reach QQ（断连 / 网关明确拒绝）→ bounded retry; 'uncertain' = the
  * action timed out or failed outside the gateway — the message may still
@@ -208,6 +215,8 @@ export class DeferredDelivery {
   /** Session ids with a delivery loop in flight（防双发 in-flight 守卫：
    * 重试退避窗口内新回合 turn/end 不得再起第二条重试循环）。 */
   private readonly delivering = new Set<string>()
+  /** One identity-bearing generation per active delivery; never serialized. */
+  private readonly deliveryRuns = new Map<string, DeliveryRun>()
 
   constructor(ctx: DeferredContext, options: DeferredOptions = {}) {
     this.ctx = ctx
@@ -263,7 +272,7 @@ export class DeferredDelivery {
     if (entry === undefined) return false
     if (entry.state !== 'pending') return false
     if (ref !== undefined) entry.ref = ref
-    if (this.delivering.has(sessionId)) {
+    if (this.deliveryRuns.get(sessionId)?.entry === entry) {
       // 防双发 in-flight 守卫：首发失败后的重试退避窗口内同会话新回合收尾，
       // 让位给在途补发循环——只刷新时间戳（新回合的文字已由
       // onAssistantMessage 捕获进 resultText），不并发启动第二条重试循环
@@ -291,6 +300,11 @@ export class DeferredDelivery {
     for (const entry of this.entries.values()) {
       if (entry.chatId !== chatId || entry.state !== 'pending') continue
       entry.state = 'cancelled'
+      const delivery = this.deliveryRuns.get(entry.sessionId)
+      if (delivery?.entry === entry) {
+        delivery.cancelled = true
+        delivery.wake?.()
+      }
       entry.reason = '用户已停止该聊天的生成（/stop），补发跟踪终止'
       entry.updatedAt = this.now()
       this.ctx.trace?.(chatId, { stage: 'notice', ok: true, reason: TRACE_REASONS.deferredCancelled, data: { sessionId: entry.sessionId } })
@@ -306,6 +320,10 @@ export class DeferredDelivery {
    * 落盘，重启后恢复跟踪）。 */
   stopAll(): void {
     for (const sessionId of [...this.timers.keys()]) this.clearTimer(sessionId)
+    for (const delivery of this.deliveryRuns.values()) {
+      delivery.cancelled = true
+      delivery.wake?.()
+    }
   }
 
   // ------------------------------------------------------------ timeout
@@ -368,14 +386,27 @@ export class DeferredDelivery {
   // ------------------------------------------------------------ delivery
 
   private async deliverWithRetry(entry: DeferredEntry, text: string): Promise<void> {
+    if (entry.state !== 'pending' || this.entries.get(entry.sessionId) !== entry || this.deliveryRuns.get(entry.sessionId)?.entry === entry) return
+    const delivery: DeliveryRun = {
+      entry,
+      cancelled: false,
+      isCurrent: () =>
+        !delivery.cancelled &&
+        !this.ctx.isStopping() &&
+        entry.state === 'pending' &&
+        this.entries.get(entry.sessionId) === entry &&
+        this.deliveryRuns.get(entry.sessionId) === delivery,
+    }
+    this.deliveryRuns.set(entry.sessionId, delivery)
     this.delivering.add(entry.sessionId)
     try {
       for (let attempt = 1; attempt <= DEFERRED_MAX_SEND_ATTEMPTS; attempt += 1) {
-        if (this.ctx.isStopping()) return // 条目保持 pending：重启后恢复跟踪续投
+        if (!delivery.isCurrent()) return // 已取消、被新代替代或插件正在停止：不再发起新发送
         entry.attempts = attempt
         try {
           await this.ctx.sendToChat(entry.chatId, text, {})
         } catch (error) {
+          if (!delivery.isCurrent()) return
           const described = describeError(error)
           if (classifySendError(error) === 'uncertain') {
             entry.state = 'uncertain'
@@ -390,7 +421,8 @@ export class DeferredDelivery {
             const backoff = DEFERRED_RETRY_BACKOFF_MS[attempt - 1] ?? DEFERRED_RETRY_BACKOFF_MS[DEFERRED_RETRY_BACKOFF_MS.length - 1] ?? 10_000
             this.ctx.log('debug', '超时补发第 ' + attempt + ' 次发送明确失败，' + Math.round(backoff / 1000) + 's 后重试: ' + described)
             this.ctx.trace?.(entry.chatId, { stage: 'queue', ok: false, reason: TRACE_REASONS.deferredRetryable + '（第 ' + attempt + '/' + DEFERRED_MAX_SEND_ATTEMPTS + ' 次）: ' + described, data: { sessionId: entry.sessionId, attempt, ...(entry.ref !== undefined ? { ref: entry.ref } : {}) } })
-            await this.sleep(backoff)
+            await this.sleep(backoff, delivery)
+            if (!delivery.isCurrent()) return
             continue
           }
           entry.state = 'failed'
@@ -401,6 +433,7 @@ export class DeferredDelivery {
           void this.save()
           return
         }
+        if (!delivery.isCurrent()) return
         entry.state = 'delivered'
         entry.reason = '超时补发已送达'
         entry.updatedAt = this.now()
@@ -410,13 +443,28 @@ export class DeferredDelivery {
         return
       }
     } finally {
-      this.delivering.delete(entry.sessionId)
+      if (this.deliveryRuns.get(entry.sessionId) === delivery) {
+        this.deliveryRuns.delete(entry.sessionId)
+        this.delivering.delete(entry.sessionId)
+      }
     }
   }
 
-  private sleep(ms: number): Promise<void> {
+  private sleep(ms: number, delivery?: DeliveryRun): Promise<void> {
+    if (delivery?.isCurrent() === false) return Promise.resolve()
     return new Promise(resolve => {
-      this.scheduleFn(() => resolve(), ms)
+      let handle: unknown
+      let settled = false
+      const wake = (): void => {
+        if (settled) return
+        settled = true
+        if (handle !== undefined) this.cancelFn(handle)
+        if (delivery?.wake === wake) delete delivery.wake
+        resolve()
+      }
+      if (delivery !== undefined) delivery.wake = wake
+      handle = this.scheduleFn(wake, ms)
+      if (settled) this.cancelFn(handle)
     })
   }
 
