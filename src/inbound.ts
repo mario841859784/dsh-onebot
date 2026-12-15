@@ -79,6 +79,10 @@ export interface NormalizedInbound {
 export interface QuotedMessageData {
   message?: unknown
   raw_message?: string
+  message_type?: string
+  group_id?: string | number
+  user_id?: string | number
+  peer_id?: string | number
   sender?: { user_id?: string | number; nickname?: string }
 }
 
@@ -293,6 +297,7 @@ export interface InboundPipelineOptions {
  * turn dispatch stays behind the context callback.
  */
 export class InboundPipeline {
+  private activeQuoteChatId: ChatId | undefined
   private readonly ctx: InboundContext
   /** W2-② dedup knobs (see InboundPipelineOptions). */
   private readonly dedupMaxEntries: number
@@ -389,16 +394,23 @@ export class InboundPipeline {
             // The reply segment's optional qq is not authoritative. Resolve the
             // original author before commands, media I/O or busy-turn dispatch.
             verifiedQuote = await this.ctx.call('get_msg', { message_id: messageId }) as QuotedMessageData | undefined
-            const author = String(verifiedQuote?.sender?.user_id ?? '')
-            mentioned = author === bot
-            // Stable reasons preserve trace same-cause dedup while distinguishing
-            // an unavailable original from missing or non-bot author information.
-            if (verifiedQuote == null) {
+            if (verifiedQuote != null && isCrossChatQuote(chatId, verifiedQuote, bot)) {
+              verifiedQuote = undefined
+              mentioned = false
               mentionDropReason = TRACE_REASONS.inboundReplyLookupFailed
-            } else if (author === '') {
-              mentionDropReason = TRACE_REASONS.inboundReplyAuthorUnknown
-            } else if (!mentioned) {
-              mentionDropReason = TRACE_REASONS.inboundReplyOtherAuthor
+              this.ctx.log('warn', '引用消息归属与当前聊天不一致，已拒绝跨聊唤醒: chat=' + chatId + ' id=' + messageId)
+            } else {
+              const author = String(verifiedQuote?.sender?.user_id ?? '')
+              mentioned = author === bot
+              // Stable reasons preserve trace same-cause dedup while distinguishing
+              // an unavailable original from missing or non-bot author information.
+              if (verifiedQuote == null) {
+                mentionDropReason = TRACE_REASONS.inboundReplyLookupFailed
+              } else if (author === '') {
+                mentionDropReason = TRACE_REASONS.inboundReplyAuthorUnknown
+              } else if (!mentioned) {
+                mentionDropReason = TRACE_REASONS.inboundReplyOtherAuthor
+              }
             }
           } catch (error) {
             // Deleted/unknown quotes and lookup failures must never wake the bot.
@@ -473,7 +485,15 @@ export class InboundPipeline {
     let quote = ''
     if (inbound.replyId !== undefined) {
       // Keep the bridge's expansion seam while reusing this message's lookup.
-      quote = await this.ctx.expandQuote(inbound.replyId, verifiedQuote)
+      const prevQuoteChatId = this.activeQuoteChatId
+      this.activeQuoteChatId = chatId
+      let quotePromise: Promise<string>
+      try {
+        quotePromise = this.ctx.expandQuote(inbound.replyId, verifiedQuote)
+      } finally {
+        this.activeQuoteChatId = prevQuoteChatId
+      }
+      quote = await quotePromise
     }
     let forward = ''
     if (inbound.forwardId !== undefined) {
@@ -748,7 +768,8 @@ export class InboundPipeline {
    * @param verifiedData - optional response fetched by this inbound message's gate.
    * @returns the existing [引用] text, or an empty string when expansion fails.
    */
-  async expandQuote(messageId: string, verifiedData?: QuotedMessageData): Promise<string> {
+  async expandQuote(messageId: string, verifiedData?: QuotedMessageData, chatId?: ChatId): Promise<string> {
+    const targetChatId = chatId ?? this.activeQuoteChatId
     const numericId = numericReplyId(messageId)
     if (numericId === undefined) {
       // An invalid quote must not block explicit @ / private entry points;
@@ -760,6 +781,12 @@ export class InboundPipeline {
     try {
       // Local to one message: no cross-chat cache or shared mutable quote state.
       const data = verifiedData ?? await this.ctx.call('get_msg', { message_id: numericId }) as QuotedMessageData
+      const selfId = this.ctx.selfId() || this.ctx.config.botQQ
+      if (data != null && isCrossChatQuote(targetChatId, data, selfId)) {
+        this.ctx.log('warn', '引用消息归属与当前聊天不一致，已阻止跨聊展开: chat=' + targetChatId + ' id=' + messageId)
+        currentTrace()?.emit('quote', { ok: false, reason: '引用消息不属于当前聊天，已拒绝跨聊展开' })
+        return ''
+      }
       const segments = Array.isArray(data.message) ? data.message as OneBotSegment[] : undefined
       const raw = typeof data.raw_message === 'string' ? data.raw_message : ''
       // Issue #75 批次 A: 引用合并转发要拿到被引用消息的 forwardId ——
@@ -1157,4 +1184,40 @@ async function nodeContentText(
   }
   if (typeof content === 'string') return content.trim()
   return ''
+}
+
+/**
+ * Return true when a get_msg payload explicitly belongs to a different chat
+ * than chatId (preventing crafted [CQ:reply,id=...] from leaking messages
+ * across groups or from private DMs into a group). Payloads that omit
+ * message_type/group_id/peer_id stay allowed for adapter compatibility.
+ */
+export function isCrossChatQuote(chatId: ChatId | undefined, data: QuotedMessageData, selfId?: string): boolean {
+  if (chatId === undefined) return false
+  const sep = chatId.indexOf(':')
+  if (sep <= 0) return false
+  const kind = chatId.slice(0, sep)
+  const target = chatId.slice(sep + 1)
+  const groupId = data.group_id !== undefined && String(data.group_id) !== '' && String(data.group_id) !== '0'
+    ? String(data.group_id)
+    : undefined
+  if (kind === 'group') {
+    if (data.message_type !== undefined && data.message_type !== 'group') return true
+    if (groupId !== undefined && groupId !== target) return true
+    return false
+  }
+  if (kind === 'private') {
+    if (data.message_type !== undefined && data.message_type !== 'private') return true
+    if (groupId !== undefined) return true
+    const peerId = data.peer_id !== undefined && String(data.peer_id) !== '' && String(data.peer_id) !== '0'
+      ? String(data.peer_id)
+      : undefined
+    if (peerId !== undefined && peerId !== target) return true
+    const userId = data.user_id !== undefined && String(data.user_id) !== '' && String(data.user_id) !== '0'
+      ? String(data.user_id)
+      : undefined
+    if (userId !== undefined && selfId !== undefined && selfId !== '' && userId !== target && userId !== selfId) return true
+    return false
+  }
+  return false
 }

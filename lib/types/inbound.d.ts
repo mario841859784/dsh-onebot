@@ -50,6 +50,10 @@ export interface NormalizedInbound {
 export interface QuotedMessageData {
     message?: unknown;
     raw_message?: string;
+    message_type?: string;
+    group_id?: string | number;
+    user_id?: string | number;
+    peer_id?: string | number;
     sender?: {
         user_id?: string | number;
         nickname?: string;
@@ -232,6 +236,7 @@ export interface InboundPipelineOptions {
  * turn dispatch stays behind the context callback.
  */
 export declare class InboundPipeline {
+    private activeQuoteChatId;
     private readonly ctx;
     /** W2-② dedup knobs (see InboundPipelineOptions). */
     private readonly dedupMaxEntries;
@@ -274,7 +279,7 @@ export declare class InboundPipeline {
      * @param verifiedData - optional response fetched by this inbound message's gate.
      * @returns the existing [引用] text, or an empty string when expansion fails.
      */
-    expandQuote(messageId: string, verifiedData?: QuotedMessageData): Promise<string>;
+    expandQuote(messageId: string, verifiedData?: QuotedMessageData, chatId?: ChatId): Promise<string>;
     /**
      * 引用里的一张图：落成本地文件并产出 `[引用里的图片:path]` 注记（含 GIF
      * 分帧，跟随主开关）。url/file 都缺、解析失败或拿不到路径时返回空串，
@@ -323,3 +328,10 @@ export declare class InboundPipeline {
  * @returns the exact numeric id, or undefined when no safe request can be made.
  */
 export declare function numericReplyId(messageId: string): number | undefined;
+/**
+ * Return true when a get_msg payload explicitly belongs to a different chat
+ * than chatId (preventing crafted [CQ:reply,id=...] from leaking messages
+ * across groups or from private DMs into a group). Payloads that omit
+ * message_type/group_id/peer_id stay allowed for adapter compatibility.
+ */
+export declare function isCrossChatQuote(chatId: ChatId | undefined, data: QuotedMessageData, selfId?: string): boolean;
