@@ -390,4 +390,35 @@ describe('wake-name gate (T1 PR port: 唤醒词)', () => {
     expect(h.emit).not.toHaveBeenCalled()
     expect(h.dispatchFollowup).toHaveBeenCalledTimes(1)
   })
+
+  it('rejects cross-chat get_msg at the reply-mention gate even when sender is the bot', async () => {
+    const h = makeHarness({
+      replyData: {
+        message_type: 'private',
+        user_id: 22222,
+        sender: { user_id: Number(BOT), nickname: 'Bot' },
+        message: [{ type: 'text', data: { text: 'private secret' } }],
+      },
+    })
+    await runWithTrace(h.trace, () => h.pipeline.processInbound(inbound([reply, body])))
+    expect(h.dispatchFollowup).not.toHaveBeenCalled()
+    expect(h.expandQuote).not.toHaveBeenCalled()
+  })
+
+  it('blocks cross-chat quote expansion in expandQuote even when explicitly @-mentioned', async () => {
+    const h = makeHarness({
+      replyData: {
+        message_type: 'group',
+        group_id: 999999,
+        sender: { user_id: 12345, nickname: 'Other' },
+        message: [{ type: 'text', data: { text: 'other group secret' } }],
+      },
+    })
+    // Run the real InboundPipeline.expandQuote via the 2-arg seam
+    h.expandQuote.mockImplementation((id, verified) => h.pipeline.expandQuote(id, verified))
+    await runWithTrace(h.trace, () => h.pipeline.processInbound(inbound([reply, atBot, body])))
+    expect(h.dispatchFollowup).toHaveBeenCalledTimes(1)
+    const promptArg = String(h.dispatchFollowup.mock.calls[0]?.[1] ?? '')
+    expect(promptArg).not.toContain('other group secret')
+  })
 })
