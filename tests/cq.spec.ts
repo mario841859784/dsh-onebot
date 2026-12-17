@@ -436,3 +436,41 @@ describe('faceToEmoji', () => {
     setFaceStyle('name')
   })
 })
+
+describe('parseMessage card BV id & markdown segments', () => {
+  it('surfaces Bilibili BV id from JSON card when not already in rendered text', () => {
+    const payload = JSON.stringify({
+      app: 'com.tencent.miniapp_01',
+      meta: {
+        detail_1: {
+          title: '哔哩哔哩',
+          desc: '测试视频标题',
+          qqdocurl: 'https://b23.tv/abc123',
+          extra: { bvid: 'BV1xx411c7mD' },
+        },
+      },
+    })
+    const parsed = parseMessage([{ type: 'json', data: { data: payload } }], '')
+    expect(parsed.text).toContain('测试视频标题')
+    expect(parsed.text).toContain(' | BV=BV1xx411c7mD]')
+  })
+
+  it('does not duplicate BV id when the card link already contains it', () => {
+    const payload = JSON.stringify({
+      meta: {
+        news: {
+          title: '已有 BV 的链接',
+          jumpUrl: 'https://www.bilibili.com/video/BV1xx411c7mD',
+        },
+      },
+    })
+    const parsed = parseMessage([{ type: 'json', data: { data: payload } }], '')
+    expect(parsed.text.match(/BV1xx411c7mD/g)?.length).toBe(1)
+  })
+
+  it('parses native markdown segments with content, text fallback, and empty placeholder', () => {
+    expect(parseMessage([{ type: 'markdown', data: { content: '**加粗** 正文' } }], '').text).toBe('**加粗** 正文')
+    expect(parseMessage([{ type: 'markdown', data: { text: '旧版字段内容' } }], '').text).toBe('旧版字段内容')
+    expect(parseMessage([{ type: 'markdown', data: { content: '   ' } }], '').text).toBe('[Markdown]')
+  })
+})

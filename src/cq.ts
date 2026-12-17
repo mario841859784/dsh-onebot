@@ -349,7 +349,15 @@ function cardFromJson(raw: unknown): string {
     cardStrings(source, keys).map(cardPlain).filter(field => field !== '')
   const fields = [plain(block, CARD_TEXT_KEYS), plain(inner, CARD_TEXT_KEYS), plain(card, ['prompt']), plain(card, ['desc'])]
     .find(list => list.length > 0) ?? []
-  return cardText(fields, [...cardStrings(block, CARD_LINK_KEYS), ...cardStrings(inner, CARD_LINK_KEYS)])
+  const rendered = cardText(fields, [...cardStrings(block, CARD_LINK_KEYS), ...cardStrings(inner, CARD_LINK_KEYS)])
+  // Keep upstream fields/escaping and surface Bilibili BV id when not already present in rendered text.
+  let source = typeof raw === 'string' ? raw : ''
+  if (source === '') {
+    try { source = JSON.stringify(card) } catch { /* Parsed objects may be cyclic. */ }
+  }
+  const bv = source.match(/\bBV[0-9A-Za-z]{10}\b/u)?.[0]
+  if (bv === undefined || rendered.includes(bv)) return rendered
+  return rendered === CARD_PLACEHOLDER ? `[卡片:BV=${bv}]` : `${rendered.slice(0, -1)} | BV=${bv}]`
 }
 
 /**
@@ -456,6 +464,11 @@ export function parseMessage(segments: OneBotSegment[] | undefined, raw: string)
       case 'xml':
         textParts.push(cardFromXml(seg.data.data))
         break
+      case 'markdown': {
+        const md = String(seg.data.content ?? seg.data.text ?? '').trim()
+        textParts.push(md || '[Markdown]')
+        break
+      }
       case 'mface':
         // Market sticker: keep the image when a url exists, label it like a sticker.
         if (seg.data.url) {
