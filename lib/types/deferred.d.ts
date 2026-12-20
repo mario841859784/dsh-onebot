@@ -146,7 +146,8 @@ export declare class DeferredDelivery {
      * 落盘，重启后恢复跟踪）。 */
     stopAll(): void;
     private armTimer;
-    private clearTimer;
+    /** Stop waiting for model output without settling any pending delivery. */
+    clearTimer(sessionId: string): void;
     /** The silent window elapsed while the turn is still running: register the
      * entry, tell the chat, and mute the turn（takePendingText 清空 loopPending，
      * 正常终局路径不再有内容可刷）。 */

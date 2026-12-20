@@ -321,7 +321,8 @@ export class DeferredDelivery {
     if (!record.cancelled) this.timers.set(sessionId, record)
   }
 
-  private clearTimer(sessionId: string): void {
+  /** Stop waiting for model output without settling any pending delivery. */
+  clearTimer(sessionId: string): void {
     const timer = this.timers.get(sessionId)
     if (timer === undefined) return
     timer.cancelled = true

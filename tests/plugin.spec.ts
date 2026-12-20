@@ -15,10 +15,14 @@ import { apply, Config, name, defaultMediaDir } from '../src/index.js'
 const bridgeDepsCaptured = vi.hoisted(() => [] as Array<{ config?: { monoFamilies?: readonly string[] } }>)
 /** Issue #37: start/stop call counters so the failure-rollback is observable. */
 const bridgeLifecycle = vi.hoisted(() => ({ startCalls: 0, stopCalls: 0, failStart: false }))
+const channel = vi.hoisted(() => ({ connected: () => false, sendText: vi.fn(), registerQuietSource: vi.fn(() => () => {}) }))
 vi.mock('../src/bridge.js', () => ({
   ChatBridge: class {
     constructor(deps: { config?: { monoFamilies?: readonly string[] } }) {
       bridgeDepsCaptured.push(deps)
+    }
+    channelPort() {
+      return channel
     }
     start(): void {
       bridgeLifecycle.startCalls++
@@ -147,6 +151,7 @@ describe('plugin entry', () => {
     // apply() registers its lifecycle via ctx.effect; capture the disposer.
     const effectSpy = vi.spyOn(ctx as { effect: (cb: () => unknown, label?: string) => unknown }, 'effect')
     apply(ctx as never, config)
+    expect(ctx.get('onebotChannel')).toBe(channel)
 
     // New design (§3.24): channel tools and the platform section register per
     // agent scope (installChannelScope in bridge.ts); the plugin scope stays

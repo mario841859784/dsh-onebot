@@ -266,6 +266,7 @@ export function makeEvent(type: string, data: unknown): SessionEvent {
 
 /** Compact harness for the slash-command tests (options inject stubs). */
 export async function makeCmdHarness(opts?: {
+  actionRatePerMinute?: number
   /** Mention gate for group messages; absent = the default true. */
   requireMention?: boolean
   agentPresets?: unknown
@@ -353,6 +354,7 @@ export async function makeCmdHarness(opts?: {
       ...(opts?.interimRecall !== undefined ? { interimRecall: opts.interimRecall } : {}),
       ...(opts?.rateLimitPerMinute !== undefined ? { rateLimitPerMinute: opts.rateLimitPerMinute } : {}),
       sendErrorNotice: true,
+      ...{ actionRatePerMinute: opts?.actionRatePerMinute },
       // T8: auto-receipt notice override (absent = both on).
       ...(opts?.notices !== undefined ? { notices: opts.notices } : {}),
       // T2/T11: preferred mono families for t2i code text (absent = undefined).
@@ -434,7 +436,7 @@ export async function makeCmdHarness(opts?: {
     }))
   }
   const chats = () => (bridge as unknown as {
-    chats: Map<string, { agent: { session: { id: string } }, lastFollowup: string | undefined, busy: boolean }>
+    chats: Map<string, { agent: { session: { id: string }; status: string }, lastFollowup: string | undefined, busy: boolean }>
   }).chats
   return { ctx, sessionIds, capturedMeta, captured, sessions, mediaDir, connection, bridge, client, outbound, sendText, sendTextAs, sendGroupTextAs, chats }
 }
