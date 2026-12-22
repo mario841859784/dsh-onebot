@@ -1872,6 +1872,20 @@ export class ChatBridge {
     // through via next() (fail-open to the 300s→pending path).
     ;(agentCtx as { on: (event: string, listener: (request: unknown, next: () => Promise<unknown>) => unknown) => () => void })
       .on('user-questions/request', (request, next) => this.onForegroundQuestionRequest(request as ForegroundQuestionRequest, next))
+    // B1: the host claims the inbox inside the pre-step waterfall, before it
+    // appends user/message (a rejected or early-failing turn never does), so
+    // mark a quiet source here to keep turn/end's notices suppressed too.
+    ;(agentCtx as { on: (event: string, listener: (payload: unknown) => unknown) => () => void })
+      .on('agent/inbox/claimed', payload => {
+        const { agent, message } = payload as {
+          agent: { session: Session }
+          message: { source?: { kind?: string } }
+        }
+        const kind = message.source?.kind
+        if (typeof kind !== 'string' || !this.quietSourceKinds.has(kind)) return
+        this.quietSessions.add(agent.session)
+        this.deferred.clearTimer(agent.session.id)
+      })
   }
 
   // ------------------------------------------------------------ typing
