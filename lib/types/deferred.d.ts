@@ -119,6 +119,8 @@ export declare class DeferredDelivery {
     /** Session ids with a delivery loop in flight（防双发 in-flight 守卫：
      * 重试退避窗口内新回合 turn/end 不得再起第二条重试循环）。 */
     private readonly delivering;
+    /** One identity-bearing generation per active delivery; never serialized. */
+    private readonly deliveryRuns;
     constructor(ctx: DeferredContext, options?: DeferredOptions);
     /** turn/start: arm (or re-arm) the silent-wait window for the session.
      * A session with a pending entry（重启恢复的跟踪中会话）does not re-arm —

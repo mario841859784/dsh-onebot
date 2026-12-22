@@ -13,6 +13,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 
 import { InboundPipeline, normalizeOneBot11 } from '../src/inbound.js'
+import { isCrossChatQuote } from '../src/inbound.js'
 import type { NormalizedInbound } from '../src/inbound.js'
 
 import { makeCmdHarness, makeEvent, makeHarness } from './helpers/bridge-harness.js'
@@ -1289,5 +1290,26 @@ describe('群聊旁观 (#58)', () => {
     h.client.close()
     await h.bridge.stop()
     await h.connection.stop()
+  })
+})
+
+describe('isCrossChatQuote — 同聊引用边界守卫', () => {
+  it('拒绝群聊引用私聊消息或跨群消息', () => {
+    expect(isCrossChatQuote('group:100', { message_type: 'private', user_id: 200 }, '999')).toBe(true)
+    expect(isCrossChatQuote('group:100', { message_type: 'group', group_id: 200 }, '999')).toBe(true)
+    expect(isCrossChatQuote('group:100', { message_type: 'group', group_id: 100 }, '999')).toBe(false)
+  })
+
+  it('拒绝私聊引用群消息或第三人私聊消息，放行本会话双方消息', () => {
+    expect(isCrossChatQuote('private:200', { message_type: 'group', group_id: 100 }, '999')).toBe(true)
+    expect(isCrossChatQuote('private:200', { message_type: 'private', peer_id: 300 }, '999')).toBe(true)
+    expect(isCrossChatQuote('private:200', { message_type: 'private', user_id: 300 }, '999')).toBe(true)
+    expect(isCrossChatQuote('private:200', { message_type: 'private', user_id: 200 }, '999')).toBe(false)
+    expect(isCrossChatQuote('private:200', { message_type: 'private', user_id: 999 }, '999')).toBe(false)
+  })
+
+  it('兼容未携带 message_type/group_id 的极简适配器响应', () => {
+    expect(isCrossChatQuote('group:100', { sender: { user_id: 200, nickname: 'A' }, message: [] }, '999')).toBe(false)
+    expect(isCrossChatQuote('private:200', { sender: { user_id: 200, nickname: 'A' }, message: [] }, '999')).toBe(false)
   })
 })
