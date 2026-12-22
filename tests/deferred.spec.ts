@@ -774,3 +774,90 @@ describe('deferred 集成 — /stop 与零差异面', () => {
     await h.connection.stop()
   }, 60_000)
 })
+
+describe('deferred 单元 — 取消/停止时的代际隔离与退避中断', () => {
+  it('重试退避期间收到 /stop（cancelChat）：立即取消退避定时器且不再发起后续重发', async () => {
+    const scheduler = new FakeScheduler()
+    let sendCalls = 0
+    const { ctx } = makeUnitCtx({
+      sendToChat: async (_chatId, text) => {
+        if (text.startsWith(DEFERRED_PREFIX)) {
+          sendCalls += 1
+          throw new OneBotNotConnectedError()
+        }
+        return ['1']
+      },
+    })
+    const delivery = new DeferredDelivery(ctx, { schedule: scheduler.schedule, cancel: scheduler.cancel })
+    registerUnit(scheduler, delivery, 'private:10001', 's-cancel-backoff')
+    delivery.onAssistantMessage('private:10001', 's-cancel-backoff', { content: [{ type: 'text', text: '最终结果' }] })
+    delivery.onTurnEnd('private:10001', 's-cancel-backoff', { kind: 'completed' })
+    await flush()
+
+    expect(sendCalls).toBe(1)
+    expect(scheduler.active()).toHaveLength(1)
+
+    delivery.cancelChat('private:10001')
+    await flush()
+
+    expect(scheduler.active()).toHaveLength(0)
+    expect(delivery.snapshot().find(e => e.sessionId === 's-cancel-backoff')?.state).toBe('cancelled')
+    expect(sendCalls).toBe(1)
+  })
+
+  it('发送在途期间收到 /stop：发送落定后不把 cancelled 覆写回 delivered', async () => {
+    const scheduler = new FakeScheduler()
+    let releaseSend!: () => void
+    const { ctx } = makeUnitCtx({
+      sendToChat: async (_chatId, text) => {
+        if (text.startsWith(DEFERRED_PREFIX)) {
+          await new Promise<void>(resolve => { releaseSend = resolve })
+        }
+        return ['1']
+      },
+    })
+    const delivery = new DeferredDelivery(ctx, { schedule: scheduler.schedule, cancel: scheduler.cancel })
+    registerUnit(scheduler, delivery, 'private:10001', 's-cancel-inflight')
+    delivery.onAssistantMessage('private:10001', 's-cancel-inflight', { content: [{ type: 'text', text: '在途正文' }] })
+    delivery.onTurnEnd('private:10001', 's-cancel-inflight', { kind: 'completed' })
+    await flush()
+
+    delivery.cancelChat('private:10001')
+    releaseSend()
+    await flush()
+
+    expect(delivery.snapshot().find(e => e.sessionId === 's-cancel-inflight')?.state).toBe('cancelled')
+  })
+
+  it('stopAll 在重试退避期间触发：取消退避定时器并保持条目 pending 供重启恢复', async () => {
+    const scheduler = new FakeScheduler()
+    let stopping = false
+    let sendCalls = 0
+    const { ctx } = makeUnitCtx({
+      isStopping: () => stopping,
+      sendToChat: async (_chatId, text) => {
+        if (text.startsWith(DEFERRED_PREFIX)) {
+          sendCalls += 1
+          throw new OneBotNotConnectedError()
+        }
+        return ['1']
+      },
+    })
+    const delivery = new DeferredDelivery(ctx, { schedule: scheduler.schedule, cancel: scheduler.cancel })
+    registerUnit(scheduler, delivery, 'private:10001', 's-stop-backoff')
+    delivery.onAssistantMessage('private:10001', 's-stop-backoff', { content: [{ type: 'text', text: '待恢复正文' }] })
+    delivery.onTurnEnd('private:10001', 's-stop-backoff', { kind: 'completed' })
+    await flush()
+
+    expect(sendCalls).toBe(1)
+    expect(scheduler.active()).toHaveLength(1)
+
+    stopping = true
+    delivery.stopAll()
+    await flush()
+
+    expect(scheduler.active()).toHaveLength(0)
+    expect(delivery.snapshot().find(e => e.sessionId === 's-stop-backoff')?.state).toBe('pending')
+    expect(sendCalls).toBe(1)
+  })
+})
