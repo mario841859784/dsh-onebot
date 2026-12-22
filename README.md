@@ -27,7 +27,7 @@
 | 类别 | 能力 |
 |---|---|
 | 连接 | 反向 WS（NapCat ws-reverse 拨入，默认端口 8643）或正向 WS（拨出，默认 ws://127.0.0.1:3001）；断线自动重连（2s→60s 退避） |
-| 入站 | 私聊/群聊、段数组优先解析（CQ 字符串回退）、CQ 反转义、@/回复触发检测（fail-closed；回复仅认机器人自己的消息）、图片四路解析（url/base64/file/hash）、大图自动压缩（长边 ≤`inboundImageMaxPx`，GIF 不压）、文件段双通道接收（CDN 直链 get_private_file_url + get_file base64/url 回退）、表情 id→emoji/卡片/戳一戳段类型、引用消息自动取原文（get_msg）、合并转发自动展开（get_forward_msg）、群聊 @ 表情回执（`reactionOnMention`：被显式 @ 后回合启动时给该消息贴表情回执，仅 NapCat/SnowLuma） |
+| 入站 | 私聊/群聊、段数组优先解析（CQ 字符串回退）、CQ 反转义、@/回复触发检测（fail-closed；回复仅认机器人自己的消息；引用归属与当前聊天不一致时拒绝展开/唤醒，0.13.0 起）、图片四路解析（url/base64/file/hash）、大图自动压缩（长边 ≤`inboundImageMaxPx`，GIF 不压）、文件段双通道接收（CDN 直链 get_private_file_url + get_file base64/url 回退）、表情 id→emoji/卡片/戳一戳段类型、引用消息自动取原文（get_msg）、合并转发自动展开（get_forward_msg）、群聊 @ 表情回执（`reactionOnMention`：被显式 @ 后回合启动时给该消息贴表情回执，仅 NapCat/SnowLuma）、JSON 卡片提取 B 站 BV 号（渲染文本缺 BV 时补 `BV=…`）与 `markdown` 消息段按文本解析进上下文（0.13.0 起） |
 | 语音 | ffmpeg 转 16kHz WAV + whisper 转写（openai-whisper / whisper.cpp / 自定义命令；或 `dsh` 引擎交给宿主 speechToText 服务，见 `sttEngine`）；**非阻塞**：语音消息先以 [语音] 占位进入回合（不阻塞回复），转写完成后以「（语音转写：…）」补递（默认超时 60s）；转写失败/超时保留 [语音] 占位 |
 | 文字图 | t2i 卡片渲染器（@napi-rs/canvas）：标题/粗斜体/删除线/引用/列表/代码块/表格/行内 code 胶囊/彩色 emoji/中文标点禁则；与 Hermes 原版同款数值（800px/26px/禁则集合/右缘 790） |
 | 出站 | 正文 ≤ `textImageThreshold`（默认 150）字符单条发送、**超过阈值渲染 t2i 文字图卡片**（AstrBot 风格：标题/引用/列表/表格/代码块/彩色 emoji；渲染失败、PNG 超 `outboundImageMaxBytes` 或 `<=0` 禁用卡片时回退单条纯文本）、Markdown 剥离为 QQ 纯文本、[[qq_forward]] 合并转发（群/私聊）、**实时中间消息**（interimMessages：每条中间文本立即发出、实时可见；各自在 `interimRecallMs`（默认 90s）后自动单独撤回；回合结束时先把整轮中间消息渲染成一张 **t2i 小结卡**、立即撤回仍在屏幕上的原文、再发送最终回复——不用回合末合并转发，避免长回合「原文超 2 分钟撤不回+转发卡重复」；`interimRecall: false` 时降级为只发不撤（无小结卡、不撤回））、**宿主「计划书/提问卡」自动中继**（模型调用 exit_plan_mode 时把计划全文发到 QQ；**ask_user_question QQ 桥接**（0.9.11）：问题渲染成 QQ 选项卡、群友回复选项/`答:`/`跳过` 即回传答案，等待期内即时结算，300s 未答转 pending 后仍可回答，见「群聊权限分档与 ask_user_question 桥接」）、正在输入提示（set_input_status，仅私聊） |
@@ -48,7 +48,7 @@
 | 表情回执 | 仅 NapCat/SnowLuma（set_msg_emoji_like）；其他实现静默跳过，不影响回复 |
 | 可选依赖 | 语音转写需 ffmpeg + whisper CLI；t2i 文字图在 Linux 需 Noto CJK 字体 |
 
-最后验证：2026-12-14（0.12.0 扩范围批次：engines.dsh 与 @deepseek-ai/* peer 追加 0.3.0 线分支——DSH_ROOT=0.3.0-alpha.1 实链宿主构建、npx tsc --noEmit 零错误、vitest 3575 用例全绿（15 skipped）、semver 矩阵实测见 docs/semver-matrix.md；M0 安全语义保持：reverse 空 token 拒绝启动、默认仅监听 127.0.0.1 为 BREAKING 变更，见下方配置表说明）。
+最后验证：2026-12-23（0.13.0 发版批次：合入 #79/#80/#81/#83——DSH_ROOT=0.3.0-rc.4 ./scripts/build.sh 通过、npx vitest run 全绿（196 文件 3601 passed + 15 skipped，含 .agents/worktrees 副本；#83 重点回归 3 文件 46 用例）；含 #79 跨聊引用拒绝与 #80 延迟补发代际隔离修复、#81 卡片 BV 号/markdown 段、#83 `onebotChannel` 服务；M0 安全语义保持：reverse 空 token 拒绝启动、默认仅监听 127.0.0.1 为 BREAKING 变更，见下方配置表说明）。
 
 ## 安装
 
@@ -369,6 +369,16 @@ chat 回退到下一条消息新建会话，不会卡死。损坏（碰撞/恢�
 - 呼吸感（0.9.10 起）：相邻两段的发送间隔由插件配置 `segments.intervalMs` 控制（0–3000，默认 `0` = 不等待），工具的可选参数 `intervalMs` 可按次覆盖（同样截断到 0–3000）；插件页开关 `segments.enabled`（默认 `true`）置 `false` 后本工具下线；
 - 主动写操作，受 `actionRatePerMinute` 闸约束。
 
+## onebotChannel 服务（0.13.0）
+
+插件通过 Cordis 提供 `onebotChannel` 服务（公开类型 `OneBotChannel` 从 `dsh-onebot-qq` 导出），供其他插件向 QQ 发消息或声明「静默来源」：
+
+- `connected(): boolean` — 当前 QQ 连接是否可用于发送（插件停止中或断线时为 `false`）；
+- `sendText(chatId, text): Promise<string | undefined>` — 向指定聊天发纯文本（`private:<QQ号>` 或 `group:<群号>`），复用完整出站管线（分段、Markdown 剥离、队列与频控、出站审计），返回最后一条消息 id；
+- `registerQuietSource(kind): () => void` — 登记静默来源 kind（如 `plugin:my-scheduler`），返回注销函数。命中该 kind 的入站消息（`agent/inbox/claimed` 被认领时即标记，覆盖 pre-step 拒绝/出错路径）对应回合不向 QQ 发中间消息、超时补发、回合错误/拦截提示、提问卡与 steer 用法提示等；`kind` 为全局按 kind 生效、不区分聊天/会话（0.13.0 边界，注册方自行保证 kind 唯一并在卸载时注销）。
+
+说明：`Context.onebotChannel` 在类型上声明为非可选（未加载本插件时类型仍存在），使用前仍需确认服务可用。
+
 ## dm / group 访问策略（初始化必选）
 
 私聊（`dmPolicy`）与群聊（`groupPolicy`）各自三选一，选项含义如下：
@@ -508,4 +518,3 @@ chat 回退到下一条消息新建会话，不会卡死。损坏（碰撞/恢�
 ## License
 
 BSD-3-Clause
-

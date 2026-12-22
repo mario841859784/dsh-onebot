@@ -1104,3 +1104,12 @@ docker restart 会丢登录态（需重新扫码/QCE 登录）
 - fix(inbound): 引用合并转发展开为实际内容，引用路径接 expandForward（PR #77, fixes #75）
 - fix(inbound): 嵌套合并转发递归展开（PR #78, fixes #75）
 - **发版说明**：单笔 chore(release): 0.12.1 → 远端 reconcile（merge origin/main 并入 #77/#78）→ push → npm stage publish（bypass-2FA token 走 staged publishing，先例 t7-stage.log）；批准后 npm view 核验与 live 升级由编排者接手。证据：docs/release-0120-evidence/t10-stage.log。
+
+## 2026-12-23 收口 0.13.0（minor：开放 PR #79/#80/#81/#83 合入，新增 onebotChannel 服务与静默来源）
+
+- **定位**：0.12.1 之后首个 minor——main 上合入的 4 个 PR 打包发版（2 修复 + 2 特性），零配置破坏、零新增依赖；engines.dsh / peer 兼容声明沿 0.12.0/0.12.1 原样携带。
+- fix(inbound): 拒绝跨聊引用展开与 reply-mention 唤醒绕过——被引用消息归属（message_type/group_id/peer_id）与当前聊天不一致时不再展开引用内容、不把引用当 @ 唤醒（PR #79）
+- fix(deferred): 延迟补发按代际隔离，`/stop` 或 stopAll 取消在途退避重试并唤醒等待；旧代际不再把新条目写成已送达/已取消（PR #80）
+- feat(cq): JSON 卡片提取 B 站 BV 号（渲染文本缺 BV 时补 `BV=…`）；`markdown` 消息段按文本解析进上下文（PR #81）
+- feat(bridge): 新增 `ctx.provide('onebotChannel')` 服务——`connected()` / `sendText(chatId, text)`（走完整出站队列、频控与审计）/ `registerQuietSource(kind)`（登记静默来源 kind，返回注销函数；该来源回合不向 QQ 发中间消息、超时补发、错误/拦截提示、提问卡与 steer 用法提示等）；inbox claim 时即标记静默会话，覆盖 pre-step 拒绝/出错路径（PR #83, fixes #82）
+- **发版说明**：单笔 chore(release): 0.13.0 → push + tag v0.13.0 → npm stage publish（bypass-2FA token 走 staged publishing，先例 t7-stage.log）；批准后 npm view 核验由编排者接手。证据：docs/pr-processing-evidence/t10-release-0130.log、t10-summary.md。
