@@ -19,10 +19,18 @@ import type Z from '@deepseek-ai/schemastery'
 import type { OneBotEvent } from './connection.js'
 import { createPokeHandler } from './poke.js'
 import { setFaceStyle } from './cq.js'
-import type { BridgeDeps, WorkspaceRegistryLike } from './bridge.js'
+import type { BridgeDeps, OneBotChannel, WorkspaceRegistryLike } from './bridge.js'
 import type { AccessPolicyConfig } from './chat.js'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
+
+export type { OneBotChannel } from './bridge.js'
+
+declare module '@deepseek-ai/cordis' {
+  interface Context {
+    onebotChannel: OneBotChannel
+  }
+}
 
 // R1 部署加固：peer 依赖解析失败/关键模块缺失时必须显眼报错并 fail-loud，
 // 不能静默不挂载。静态 import 会在本模块任何代码运行之前就以晦涩的
@@ -866,6 +874,8 @@ export function apply(ctx: Context, config: Config): void {
     configSnapshot: () => redactSnapshot(config as unknown as Record<string, unknown>),
     log,
   })
+
+  ctx.provide('onebotChannel', bridge.channelPort())
 
   // W3/T4 (P3): connection faults mint QQ-CONN-… references through the
   // bridge (registry + trace + structured log); the transport appends the

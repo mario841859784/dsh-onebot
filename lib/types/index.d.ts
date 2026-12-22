@@ -16,6 +16,13 @@ import type { Session, SessionStore } from '@deepseek-ai/dsh-session';
 import type { ModelSelection } from '@deepseek-ai/dsh-agent';
 import type Z from '@deepseek-ai/schemastery';
 import type { OneBotEvent } from './connection.js';
+import type { OneBotChannel } from './bridge.js';
+export type { OneBotChannel } from './bridge.js';
+declare module '@deepseek-ai/cordis' {
+    interface Context {
+        onebotChannel: OneBotChannel;
+    }
+}
 type Context = CordisContext & {
     tools: ToolRuntime;
     systemPrompt: SystemPrompt;
@@ -338,4 +345,3 @@ export declare function resolveDeprecatedConfig(config: Config): Config;
 export declare function logMetaEvent(selfId: string, event: OneBotEvent, minLevel?: Config['logLevel']): void;
 /** Mount the plugin. */
 export declare function apply(ctx: Context, config: Config): void;
-export {};

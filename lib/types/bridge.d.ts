@@ -22,6 +22,11 @@ import type { TraceSink } from './trace.js';
 import type { InjectChannel } from './inject.js';
 import type { InboundRecorder } from './record.js';
 import type { TraceStage } from './trace.js';
+export interface OneBotChannel {
+    connected(): boolean;
+    sendText(chatId: ChatId, text: string): Promise<string | undefined>;
+    registerQuietSource(kind: string): () => void;
+}
 /** T2 (P1): the queue notice sent to a chat when a message arrives while its
  * task is running under the default 'queue' policy — at most ONE per running
  * turn (the flag resets at turn/end) so a burst of queued messages never
@@ -417,6 +422,8 @@ export declare class ChatBridge {
      * running turn (one notice per turn; cleared at turn/end and on chat
      * removal — bounded by the chat population). */
     private readonly queueNoticeChats;
+    private readonly quietSessions;
+    private readonly quietSourceKinds;
     /** #62: per-chat last-sent timestamp for WRITE_HANDLE_OWNED_NOTICE. */
     private readonly writeHandleNoticeAt;
     /** T2-B2: the chat's outstanding ask_user_question batch, keyed by chat id
@@ -474,6 +481,7 @@ export declare class ChatBridge {
     }>;
     /** Whether the connection is usable for sends. */
     get connected(): boolean;
+    channelPort(): OneBotChannel;
     /**
      * Send plain text to a chat with the full outbound pipeline (forward
      * blocks, Markdown strip, sentence splitting).
@@ -645,7 +653,7 @@ export declare class ChatBridge {
     /** T2 (P1): the single agent.steer write point — one createUserMessage with
      * the producer-owned source kind (the session-v4 guard counts the source
      * write points; this and dispatchFollowup are the only two). Shared by the 'steer' policy and /steer.
-     * Returns false when the chat has no live agent (nothing was steered). */
+     * Returns false when the chat has no live agent or its turn is quiet. */
     private steerMessage;
     /**
      * T2 (P1): the busy-turn policy seam (inbound ctx.interceptBusyTurn).

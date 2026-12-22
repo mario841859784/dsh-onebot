@@ -58,6 +58,13 @@ import type { HealthDeps } from './health.js'
 import { FailureRefRegistry, failureRefSuffix } from './ref.js'
 import type { FailureRefKind } from './ref.js'
 import type { TraceStage } from './trace.js'
+
+export interface OneBotChannel {
+  connected(): boolean
+  sendText(chatId: ChatId, text: string): Promise<string | undefined>
+  registerQuietSource(kind: string): () => void
+}
+
 /** T2 (P1): the queue notice sent to a chat when a message arrives while its
  * task is running under the default 'queue' policy — at most ONE per running
  * turn (the flag resets at turn/end) so a burst of queued messages never
@@ -449,6 +456,8 @@ export class ChatBridge {
    * running turn (one notice per turn; cleared at turn/end and on chat
    * removal — bounded by the chat population). */
   private readonly queueNoticeChats = new Set<ChatId>()
+  private readonly quietSessions = new WeakSet<Session>()
+  private readonly quietSourceKinds = new Set<string>()
   /** #62: per-chat last-sent timestamp for WRITE_HANDLE_OWNED_NOTICE. */
   private readonly writeHandleNoticeAt = new Map<ChatId, number>()
   /** T2-B2: the chat's outstanding ask_user_question batch, keyed by chat id
@@ -729,6 +738,20 @@ export class ChatBridge {
   /** Whether the connection is usable for sends. */
   get connected(): boolean {
     return this.deps.connection.connected
+  }
+
+  channelPort(): OneBotChannel {
+    return {
+      connected: () => !this.stopping && this.connected,
+      sendText: (chatId, text) => this.sendSegments(chatId, [{ type: 'text', data: { text } }]),
+      registerQuietSource: kind => {
+        if (typeof kind !== 'string' || !kind.trim()) {
+          throw new TypeError('quiet source kind must be a non-empty string')
+        }
+        this.quietSourceKinds.add(kind)
+        return () => { this.quietSourceKinds.delete(kind) }
+      },
+    }
   }
 
   /**
@@ -1146,6 +1169,8 @@ export class ChatBridge {
     if (request.wait?.timed !== true || typeof callId !== 'string' || callId === '') return next()
     const chatId = this.chatIdForAgent(request.agent)
     if (chatId === undefined) return next()
+    const session = this.chats.get(chatId)?.agent.session
+    if (session !== undefined && this.quietSessions.has(session)) return next()
     const questions = (Array.isArray(request.questions) ? request.questions : [])
       .map(question => (question !== null && typeof question === 'object' ? (question as { id?: unknown }).id : undefined))
       .filter((id): id is string => typeof id === 'string')
@@ -1351,10 +1376,10 @@ export class ChatBridge {
   /** T2 (P1): the single agent.steer write point — one createUserMessage with
    * the producer-owned source kind (the session-v4 guard counts the source
    * write points; this and dispatchFollowup are the only two). Shared by the 'steer' policy and /steer.
-   * Returns false when the chat has no live agent (nothing was steered). */
+   * Returns false when the chat has no live agent or its turn is quiet. */
   private steerMessage(chatId: ChatId, text: string): boolean {
     const chat = this.chats.get(chatId)
-    if (chat === undefined) return false
+    if (chat === undefined || this.quietSessions.has(chat.agent.session)) return false
     chat.agent.steer(createUserMessage({
       content: [{ type: 'text', text }],
       source: { kind: 'plugin:dsh-onebot' },
@@ -1385,6 +1410,10 @@ export class ChatBridge {
   private async interceptBusyTurn(chatId: ChatId, text: string, role: UserRole, nickname: string | undefined, plain: boolean, message?: InboundMessageInfo): Promise<boolean> {
     const chat = this.chats.get(chatId)
     if (chat === undefined || chat.agent.status !== 'running') return false
+    if (this.quietSessions.has(chat.agent.session)) {
+      await this.dispatchFollowup(chatId, text, role, nickname, message !== undefined ? { message } : undefined)
+      return true
+    }
     // The restricted-member soft limit ([受限用户:仅问答]) is never widened by
     // the steer policy: restricted senders' messages queue like everyone
     // else's media. The condition mirrors the RESTRICTED_PREFIX application
@@ -1574,6 +1603,11 @@ export class ChatBridge {
       // drop it so later plain text stops being intercepted as answers.
       const source = (event.data as { source?: { kind?: string } }).source
       if (source?.kind === 'user-question-reply') this.activeQuestion.delete(chatId)
+      if (typeof source?.kind === 'string' && this.quietSourceKinds.has(source.kind)) {
+        this.quietSessions.add(session)
+        // The host emits turn/start before claiming the user message.
+        this.deferred.clearTimer(session.id)
+      }
       return
     }
     if (event.type === 'turn/start') {
@@ -1590,10 +1624,11 @@ export class ChatBridge {
       chat.busy = true
       // T3 (P2): arm the deferred silent-wait window for this turn（每次模型
       // 输出重置；turn/end 解除；deferredTimeoutMs<=0 时为 no-op）。
-      this.deferred.onTurnStart(chatId, session.id)
+      if (!this.quietSessions.has(session)) this.deferred.onTurnStart(chatId, session.id)
       return
     }
     if (event.type === 'assistant/message') {
+      if (this.quietSessions.has(session)) return
       // T4 (PR port 上下文尾巴)：模型输出也记进尾巴（开关开启时；沉默哨兵
       // 回合模型没公开说什么，不记）。放在 deferred 判断前——超时补发跟踪的
       // 消息同样是真实模型输出，尾巴照记。
@@ -1612,6 +1647,7 @@ export class ChatBridge {
       return
     }
     if (event.type === 'turn/end') {
+      const quiet = this.quietSessions.delete(session)
       const reason = event.data.reason
       // T4 (P3): a message-turn fault mints ONE MF- reference before any
       // consumer runs — the trace event (data.ref), the structured log line,
@@ -1623,8 +1659,8 @@ export class ChatBridge {
       // T3 (P2): complete a deferred entry（补发异步进行）；true = the turn was
       // under deferred tracking — the terminal-state notice rides the补发
       // path, so the normal error notice below is suppressed（同一故障不双发）.
-      const deferredTracked = this.deferred.onTurnEnd(chatId, session.id, reason, errorRef)
-      this.interim.onTurnEnd(chatId, chat)
+      const deferredTracked = !quiet && this.deferred.onTurnEnd(chatId, session.id, reason, errorRef)
+      if (!quiet) this.interim.onTurnEnd(chatId, chat)
       if (reason.kind === 'error') {
         // T4: the ok:false agent event is emitted by mintFailureRef (with
         // data.ref) — no second event for the same decision point.
@@ -1639,7 +1675,7 @@ export class ChatBridge {
           && /persisted log on disk that does not match this live session|id collision/i.test(message)) {
           void this.healSessionCollision(chatId)
         }
-        if (!deferredTracked && this.deps.config.sendErrorNotice) {
+        if (!quiet && !deferredTracked && this.deps.config.sendErrorNotice) {
           this.sendToChat(chatId, '⚠️ 运行出错：' + message + failureRefSuffix(errorRef), { queuable: true }).catch((error: unknown) => {
             // pipeline-hooks.md #21: the send failure used to be swallowed.
             this.deps.log('debug', '错误通知发送失败: ' + describeError(error))
@@ -1652,13 +1688,13 @@ export class ChatBridge {
       // and reads it as the bot ignoring them. Same fault-notice discipline
       // as the error branch above: queuable send; a deferred-tracked turn
       // keeps its single terminal notice on the补发 path instead.
-      if (reason.kind === 'blocked' && !deferredTracked && this.deps.config.sendErrorNotice) {
+      if (!quiet && reason.kind === 'blocked' && !deferredTracked && this.deps.config.sendErrorNotice) {
         this.sendToChat(chatId, '⚠️ 该消息未生成回复：回合在开始处理前被系统拦截，请稍后重发。', { queuable: true }).catch((error: unknown) => {
           this.deps.log('debug', '拦截提示发送失败: ' + describeError(error))
           trace?.emit('notice', { ok: false, reason: TRACE_REASONS.noticeErrorSendFailed })
         })
       }
-      this.stopTyping(chat)
+      if (!quiet || chat.typingTimer !== undefined) this.stopTyping(chat)
       chat.lastActivityAt = Date.now()
       chat.busy = false
       // T2 (P1): the turn that armed the queue notice is over — a later
@@ -1836,6 +1872,20 @@ export class ChatBridge {
     // through via next() (fail-open to the 300s→pending path).
     ;(agentCtx as { on: (event: string, listener: (request: unknown, next: () => Promise<unknown>) => unknown) => () => void })
       .on('user-questions/request', (request, next) => this.onForegroundQuestionRequest(request as ForegroundQuestionRequest, next))
+    // B1: the host claims the inbox inside the pre-step waterfall, before it
+    // appends user/message (a rejected or early-failing turn never does), so
+    // mark a quiet source here to keep turn/end's notices suppressed too.
+    ;(agentCtx as { on: (event: string, listener: (payload: unknown) => unknown) => () => void })
+      .on('agent/inbox/claimed', payload => {
+        const { agent, message } = payload as {
+          agent: { session: Session }
+          message: { source?: { kind?: string } }
+        }
+        const kind = message.source?.kind
+        if (typeof kind !== 'string' || !this.quietSourceKinds.has(kind)) return
+        this.quietSessions.add(agent.session)
+        this.deferred.clearTimer(agent.session.id)
+      })
   }
 
   // ------------------------------------------------------------ typing
