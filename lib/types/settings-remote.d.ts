@@ -45,7 +45,7 @@
  */
 /** 宿主 dsh-workspace 注册表（src/bridge.ts:152 已有结构面；本模块只读消费
  *  list()，不打开 registry 内部态——import type 零运行时依赖，不改 bridge.ts）。 */
-import type { WorkspaceRegistryLike } from './bridge.js';
+import { type WorkspaceRegistryLike } from './bridge.js';
 /** patch insert 中 dsh-onebot 主条目的 id（T1 §2/§3：唯一持久层条目）。 */
 export declare const ENTRY_ID = "dsh-onebot";
 /** Typert Remote 命名空间 = cordis 服务键（T1 §4）。 */

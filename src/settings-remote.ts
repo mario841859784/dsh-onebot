@@ -50,7 +50,7 @@ import type { Context } from '@deepseek-ai/cordis'
 
 /** 宿主 dsh-workspace 注册表（src/bridge.ts:152 已有结构面；本模块只读消费
  *  list()，不打开 registry 内部态——import type 零运行时依赖，不改 bridge.ts）。 */
-import type { WorkspaceRegistryLike } from './bridge.js'
+import { workspaceDirectory, type WorkspaceRegistryLike } from './bridge.js'
 
 /** patch insert 中 dsh-onebot 主条目的 id（T1 §2/§3：唯一持久层条目）。 */
 export const ENTRY_ID = 'dsh-onebot'
@@ -424,7 +424,7 @@ export function listWorkspaces(registry: WorkspaceRegistryLike | undefined): Wor
   try {
     const workspaces = registry.list().map((workspace) => ({
       id: String(workspace?.id ?? ''),
-      path: String(workspace?.path ?? ''),
+      path: String(workspaceDirectory(registry, workspace) ?? ''),
       sessionCount: Array.isArray(workspace?.sessionIds) ? workspace.sessionIds.length : 0,
     }))
     return { available: true, workspaces }

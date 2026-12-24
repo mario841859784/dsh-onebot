@@ -62,7 +62,7 @@ function runApply(config: Record<string, unknown> | Error | null) {
     effect: (_fn: unknown, label: string) => { effectLabels.push(label) },
     locale: { register: () => () => {}, bind: () => (key: string) => `t:${key}` },
     remote: { $mount: async () => () => {} },
-    get: (name: string) => (name === 'remote.onebotSettings' ? remote : undefined),
+    get: (name: string) => (name === 'remote:onebotSettings' ? remote : undefined),
     slots: {
       inject: (name: string, register: () => unknown) => {
         injected.push(name)

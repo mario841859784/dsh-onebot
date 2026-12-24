@@ -74,21 +74,27 @@ type Context = CordisContext & {
     workspaceRegistry: {
         resolveByPath(path: string): Promise<{
             id: string;
-            path: string;
+            path?: string;
+            defaultEnvironmentId?: string;
             sessionIds: readonly string[];
             attachSession(sessionId: string): Promise<void>;
         } | undefined>;
         create(path: string, title?: string): Promise<{
             id: string;
-            path: string;
+            path?: string;
+            defaultEnvironmentId?: string;
             sessionIds: readonly string[];
             attachSession(sessionId: string): Promise<void>;
         }>;
         list(): Array<{
             id: string;
-            path: string;
+            path?: string;
+            defaultEnvironmentId?: string;
             sessionIds: readonly string[];
         }>;
+        environments?: {
+            mainDirectory(id: string): string;
+        };
     };
     commands: {
         execute(agent: unknown, line: string, submittedAttachments: readonly unknown[], signal: AbortSignal): Promise<{

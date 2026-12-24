@@ -42,13 +42,13 @@
 
 | 项 | 要求 |
 |---|---|
-| dsh | ≥ 0.1.5-rc.1（`engines.dsh`：0.1.5/0.1.6/0.1.7 全线 + 0.2.0 线 ≥0.2.0-rc.1 + 0.3.0 线 ≥0.3.0-alpha.1；@deepseek-ai/* peer 依赖同范围，JsonValue 由 dsh-util-values 提供） |
+| dsh | ≥ 0.1.5-rc.1（`engines.dsh`：0.1.5/0.1.6/0.1.7 全线 + 0.2.0 线 ≥0.2.0-rc.1 + 0.3.0 线 ≥0.3.0-alpha.1 + 0.4.0 线 ≥0.4.0-alpha.1；@deepseek-ai/* peer 依赖同范围，JsonValue 由 dsh-util-values 提供） |
 | Node.js | ≥ 22 |
 | OneBot 11 实现 | NapCat / Lagrange / LLOneBot / go-cqhttp / SnowLuma（reverse 或 forward WebSocket） |
 | 表情回执 | 仅 NapCat/SnowLuma（set_msg_emoji_like）；其他实现静默跳过，不影响回复 |
 | 可选依赖 | 语音转写需 ffmpeg + whisper CLI；t2i 文字图在 Linux 需 Noto CJK 字体 |
 
-最后验证：2026-12-23（0.13.0 发版批次：合入 #79/#80/#81/#83——DSH_ROOT=0.3.0-rc.4 ./scripts/build.sh 通过、npx vitest run 全绿（196 文件 3601 passed + 15 skipped，含 .agents/worktrees 副本；#83 重点回归 3 文件 46 用例）；含 #79 跨聊引用拒绝与 #80 延迟补发代际隔离修复、#81 卡片 BV 号/markdown 段、#83 `onebotChannel` 服务；M0 安全语义保持：reverse 空 token 拒绝启动、默认仅监听 127.0.0.1 为 BREAKING 变更，见下方配置表说明）。
+最后验证：2026-12-24（0.14.0 适配批次：适配 DSH 0.4.0-alpha.1——DSH_ROOT=/vol2/@appdata/Harness/server/0.4.0-alpha.1/node_modules ./scripts/build.sh 通过、npx tsc --noEmit 0 错误、npx vitest run 全绿（196 文件 3603 passed + 15 skipped，含 .agents/worktrees 副本）；含工作区环境 API 适配（defaultEnvironmentId + environments.mainDirectory，兼容旧宿主 path）与客户端 Remote 关联键 `remote:onebotSettings` 迁移；engines.dsh/peer 追加 0.4.0 线分支；M0 安全语义保持：reverse 空 token 拒绝启动、默认仅监听 127.0.0.1 为 BREAKING 变更，见下方配置表说明）。
 
 ## 安装
 

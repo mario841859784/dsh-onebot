@@ -15,8 +15,8 @@ import { MediaStore } from '../src/media.js'
 import { makeCmdHarness } from './helpers/bridge-harness.js'
 
 describe('commands', () => {
-  it('packageVersion resolves 0.13.0 under ESM (no "?")', () => {
-    expect(packageVersion()).toBe('0.13.0')
+  it('packageVersion resolves 0.14.0 under ESM (no "?")', () => {
+    expect(packageVersion()).toBe('0.14.0')
   })
 
   it('routes slash commands before the model: /new opens a fresh session', async () => {
@@ -1077,6 +1077,42 @@ describe('commands · serial selection (R2)', () => {
       expect(h.outbound.some(f => JSON.stringify(f.params).includes('工作区已切换'))).toBe(true)
     })
     expect(pendingOf(h)).toBeUndefined()
+
+    h.client.close()
+    await h.bridge.stop()
+    await h.connection.stop()
+  }, 60_000)
+
+  it('/workspace resolves workspace directories through environments.mainDirectory on the 0.4.0-alpha.1 shape (no Workspace.path)', async () => {
+    const otherDir = mkdtempSync(join(tmpdir(), 'onebot-ws5-'))
+    const h = await makeCmdHarness()
+    const modern = {
+      resolveByPath: vi.fn(async () => undefined),
+      create: vi.fn(),
+      list: vi.fn(() => [
+        { id: 'w-cur', defaultEnvironmentId: 'env-cur', sessionIds: ['s1'], attachSession: vi.fn() },
+        { id: 'w-other', defaultEnvironmentId: 'env-other', sessionIds: [], attachSession: vi.fn() },
+      ]),
+      environments: { mainDirectory: (id: string) => (id === 'env-cur' ? h.mediaDir : otherDir) },
+    }
+    ;(h.bridge as unknown as { deps: { workspaceRegistry?: unknown } }).deps.workspaceRegistry = modern
+    h.sendText('你好')
+    await vi.waitFor(() => expect(h.captured.followups).toHaveLength(1))
+
+    h.sendText('/workspace')
+    await vi.waitFor(() => {
+      const text = h.outbound.map(f => JSON.stringify(f.params)).join('\n')
+      expect(text).toContain('1. ' + h.mediaDir + '（1 会话） ← 当前')
+      expect(text).toContain('2. ' + otherDir + '（0 会话）')
+    })
+    expect(pendingOf(h)?.items.map(i => i.payload)).toEqual([h.mediaDir, otherDir])
+
+    h.sendText('/workspace list')
+    await vi.waitFor(() => {
+      const text = h.outbound.map(f => JSON.stringify(f.params)).join('\n')
+      expect(text).toContain('w-cur  ' + h.mediaDir)
+      expect(text).toContain('w-other  ' + otherDir)
+    })
 
     h.client.close()
     await h.bridge.stop()

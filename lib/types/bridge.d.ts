@@ -263,10 +263,22 @@ export interface SessionPersistenceLike {
      * ownership and works while a live writer holds the session. */
     open(id: SessionId, access: 'read'): Promise<SessionReadHandleLike>;
 }
-/** Workspace registry (dsh-workspace): durable workspace membership. */
+/** Workspace environment store (dsh-workspace 0.4.0-alpha.1+): a Workspace no
+ *  longer stores its directory; its default environment's main directory is
+ *  the one new Sessions start in. */
+export interface WorkspaceEnvironmentStoreLike {
+    mainDirectory(id: string): string;
+}
+/** Workspace registry (dsh-workspace): durable workspace membership.
+ *  0.4.0-alpha.1 removed `Workspace.path` in favor of `defaultEnvironmentId`
+ *  plus `registry.environments.mainDirectory(id)`; both fields stay optional so
+ *  one code path serves old and new hosts. */
 export interface WorkspaceLike {
     id: string;
-    path: string;
+    /** Legacy host (<0.4.0-alpha.1): the workspace's stored directory. */
+    path?: string;
+    /** DSH >=0.4.0-alpha.1: id of the workspace's default environment. */
+    defaultEnvironmentId?: string;
     sessionIds: readonly string[];
     attachSession(sessionId: string): Promise<void>;
 }
@@ -275,7 +287,14 @@ export interface WorkspaceRegistryLike {
     resolveByPath(path: string): Promise<WorkspaceLike | undefined>;
     create(path: string, title?: string): Promise<WorkspaceLike>;
     list(): WorkspaceLike[];
+    /** DSH >=0.4.0-alpha.1 environment store (absent on older hosts). */
+    environments?: WorkspaceEnvironmentStoreLike;
 }
+/** Resolve one workspace's directory across host versions: the default
+ *  environment's main directory when the host owns environments
+ *  (0.4.0-alpha.1+), otherwise the legacy `path`. Undefined when neither
+ *  yields a usable spelling (callers display a fallback or skip the entry). */
+export declare function workspaceDirectory(registry: WorkspaceRegistryLike | undefined, workspace: WorkspaceLike | undefined): string | undefined;
 /** Default model service (dsh-agent-default-model): read/save the default selection. */
 export interface AgentDefaultModelLike {
     currentSelection(): ModelSelection | undefined;

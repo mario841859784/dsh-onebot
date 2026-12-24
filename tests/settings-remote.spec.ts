@@ -461,6 +461,30 @@ describe('onebotSettings remote — W7 listWorkspaces（workspace 注册表只�
     })
   })
 
+  it('0.4.0-alpha.1 形态：Workspace 无 path，目录取 environments.mainDirectory(defaultEnvironmentId)；缺失/抛错回退旧 path 或空串', () => {
+    const modern = {
+      list: () => [
+        { id: 'ws-new', defaultEnvironmentId: 'env-1', sessionIds: ['s1', 's2'] },
+        { id: 'ws-broken', defaultEnvironmentId: 'env-missing', sessionIds: [] },
+        { id: 'ws-fallback', defaultEnvironmentId: 'env-missing', path: '/legacy/ws', sessionIds: ['s3'] },
+      ],
+      environments: {
+        mainDirectory: (id: string) => {
+          if (id === 'env-1') return '/vol2/ws/gamma'
+          throw new Error('unknown environment')
+        },
+      },
+    } as unknown as WorkspaceRegistryLike
+    expect(listWorkspaces(modern)).toEqual({
+      available: true,
+      workspaces: [
+        { id: 'ws-new', path: '/vol2/ws/gamma', sessionCount: 2 },
+        { id: 'ws-broken', path: '', sessionCount: 0 },
+        { id: 'ws-fallback', path: '/legacy/ws', sessionCount: 1 },
+      ],
+    })
+  })
+
   it('降级态：registry 缺席（undefined）/ 形状不符 / list() 抛错 → available=false 空列表，绝不抛错', () => {
     expect(listWorkspaces(undefined)).toEqual({ available: false, workspaces: [] })
     expect(listWorkspaces({} as unknown as WorkspaceRegistryLike)).toEqual({ available: false, workspaces: [] })

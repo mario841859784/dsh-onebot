@@ -23,7 +23,7 @@ import {
 } from './chat.js'
 import type { PendingSelection, SessionSwitchOutcome, SwitchableSession } from './registry.js'
 import { fileToBase64 } from './media.js'
-import type { AgentDefaultModelLike, AgentPresetsLike, BridgeConfig, BridgeDeps, LlmCatalogPort, SessionPersistenceLike, SessionPreviewEvent, SessionReadHandleLike, WorkspaceRegistryLike } from './bridge.js'
+import { workspaceDirectory, type AgentDefaultModelLike, type AgentPresetsLike, type BridgeConfig, type BridgeDeps, type LlmCatalogPort, type SessionPersistenceLike, type SessionPreviewEvent, type SessionReadHandleLike, type WorkspaceLike, type WorkspaceRegistryLike } from './bridge.js'
 import { describeError } from './errors.js'
 import { failureRefSuffix, isFailureRef } from './ref.js'
 import type { TraceStage } from './trace.js'
@@ -654,8 +654,9 @@ async function handleWorkspaceCommand(ctx: CommandContext, chatId: ChatId, arg: 
     let out = `当前工作目录：${cwd} ${suffix}\n用法：/workspace <目录路径> 切换；/workspace list 列出全部`
     // R2: snapshot the numbered list — a following `/workspace <序号>` switches
     // without re-typing the path (payload = the exact path; lazy 5-min TTL).
-    try {
-      const list = ctx.workspaceRegistry?.list() ?? []
+  try {
+      const registry = ctx.workspaceRegistry
+      const list = registry?.list() ?? []
       if (list.length > 0) {
         let cwdReal = cwd
         try {
@@ -663,11 +664,17 @@ async function handleWorkspaceCommand(ctx: CommandContext, chatId: ChatId, arg: 
         } catch {
           // marker comparison falls back to the raw cwd
         }
-        out += '\n工作区列表：\n' + list.map((w, i) => `${i + 1}. ${w.path}（${w.sessionIds.length} 会话）${w.path === cwd || w.path === cwdReal ? ' ← 当前' : ''}`).join('\n')
+        // Rows whose directory cannot be resolved (no environment and no legacy
+        // path) stay visible in `/workspace list` but are omitted from the
+        // numbered switch snapshot, because a pick carries the directory.
+        const rows = list
+          .map(w => ({ workspace: w, path: workspaceDirectory(registry, w) }))
+          .filter((row): row is { workspace: WorkspaceLike; path: string } => row.path !== undefined)
+        out += '\n工作区列表：\n' + rows.map((row, i) => `${i + 1}. ${row.path}（${row.workspace.sessionIds.length} 会话）${row.path === cwd || row.path === cwdReal ? ' ← 当前' : ''}`).join('\n')
         out += '\n回复 /workspace <序号> 切换。'
         ctx.setPendingSelection(chatId, {
           kind: 'workspace',
-          items: list.map(w => ({ label: w.path, payload: w.path })),
+          items: rows.map(row => ({ label: row.path, payload: row.path })),
           createdAt: Date.now(),
         })
       }
@@ -679,12 +686,13 @@ async function handleWorkspaceCommand(ctx: CommandContext, chatId: ChatId, arg: 
   }
   if (arg === 'list') {
     try {
-      const list = ctx.workspaceRegistry?.list() ?? []
+      const registry = ctx.workspaceRegistry
+      const list = registry?.list() ?? []
       if (list.length === 0) {
         await ctx.sendToChat(chatId, '（没有任何 workspace 记录）')
         return
       }
-      await ctx.sendToChat(chatId, list.map(w => `${w.id}  ${w.path}（${w.sessionIds.length} 会话）`).join('\n'))
+      await ctx.sendToChat(chatId, list.map(w => `${w.id}  ${workspaceDirectory(registry, w) ?? '（目录未知）'}（${w.sessionIds.length} 会话）`).join('\n'))
     } catch (error) {
       ctx.log('debug', 'workspace list failed: ' + String(error))
       await ctx.sendToChat(chatId, '❌ 无法列出工作区。\n发 /workspace 查看当前工作目录。')

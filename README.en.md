@@ -43,13 +43,13 @@ User(QQ) ←→ NapCat ←→ dsh-onebot plugin ←→ dsh Agent (one per chat)
 
 | Item | Requirement |
 |---|---|
-| dsh | ≥ 0.1.5-rc.1 (`engines.dsh`: full 0.1.5/0.1.6/0.1.7 lines + 0.2.0 line ≥0.2.0-rc.1 + 0.3.0 line ≥0.3.0-alpha.1; @deepseek-ai/* peer deps same range, JsonValue provided by dsh-util-values) |
+| dsh | ≥ 0.1.5-rc.1 (`engines.dsh`: full 0.1.5/0.1.6/0.1.7 lines + 0.2.0 line ≥0.2.0-rc.1 + 0.3.0 line ≥0.3.0-alpha.1 + 0.4.0 line ≥0.4.0-alpha.1; @deepseek-ai/* peer deps same range, JsonValue provided by dsh-util-values) |
 | Node.js | ≥ 22 |
 | OneBot 11 impl | NapCat / Lagrange / LLOneBot / go-cqhttp / SnowLuma (reverse or forward WebSocket) |
 | Emoji reaction receipt | NapCat/SnowLuma only (set_msg_emoji_like); other implementations skip silently, reply path unaffected |
 | Optional deps | Voice transcription needs ffmpeg + whisper CLI; t2i text images need Noto CJK fonts on Linux |
 
-Last verified: 2026-12-23 (0.13.0 release batch: merged #79/#80/#81/#83 — ./scripts/build.sh clean against DSH_ROOT=0.3.0-rc.4, npx vitest run all green (196 files, 3601 passed + 15 skipped, including .agents/worktrees copies; #83 regression 3 files / 46 tests); includes the #79 cross-chat quote refusal and #80 deferred-delivery generation guard, #81 card BV id/markdown segments, and the #83 onebotChannel service; M0 security semantics unchanged: reverse mode refuses an empty accessToken and defaults to 127.0.0.1, see the BREAKING note under the config table).
+Last verified: 2026-12-24 (0.14.0 adaptation batch: DSH 0.4.0-alpha.1 adaptation — ./scripts/build.sh clean against DSH_ROOT=/vol2/@appdata/Harness/server/0.4.0-alpha.1/node_modules, npx tsc --noEmit 0 errors, npx vitest run all green (196 files, 3603 passed + 15 skipped, including .agents/worktrees copies); includes workspace environment API adaptation (defaultEnvironmentId + environments.mainDirectory with legacy path fallback) and client Remote association key migration to `remote:onebotSettings`; engines.dsh/peer deps add the 0.4.0 line; M0 security semantics unchanged: reverse mode refuses an empty accessToken and defaults to 127.0.0.1, see the BREAKING note under the config table).
 
 ## Installation
 

@@ -14,7 +14,8 @@ declare const document: any;
  *   - 面板注册：`ctx.slots.inject('plugins.bundle.config', () => ctx.slots.register(
  *     {name, key, locale}, render))`（keyed，key = 组合包 npm 包名）。
  *   - 数据通道：Typert Remote（`ctx.remote.$mount(ONEBOT_SETTINGS_REMOTE)` 后
- *     `ctx.get('remote.onebotSettings')`）；所有读写经 Remote 调 host 侧，host 经
+ *     `ctx.get('remote:onebotSettings')`；0.4.0-alpha.1 起关联服务键用 `:`，
+ *     属性访问 `ctx.remote.onebotSettings` 不变）；所有读写经 Remote 调 host 侧，host 经
  *     configEditor.edit 写 profile patch 中 dsh-onebot 条目的 config 覆盖行
  *     （T1 §3：设置页/手改 patch/宿主原生设置页三方同源）。
  *
@@ -2379,10 +2380,11 @@ window.__ModuleLoader__.load({
 			ctx.effect(function () { return ctx.locale.register(NS, { zh: zh, en: en }); }, "onebot-settings: dictionaries");
 			var t = ctx.locale.bind(NS);
 
-			// namespace 是独立 Cordis 服务：必须挂载后 ctx.get() 获取，
-			// 直接读 ctx.remote.onebotSettings 会要求预先注入并死锁（先例同款注释）。
+			// namespace 是独立 Cordis 服务（关联键 `remote:<namespace>`，0.4.0-alpha.1
+			// 起用 `:`）：必须挂载后 ctx.get() 获取，直接读 ctx.remote.onebotSettings
+			// 会要求预先注入并死锁（先例同款注释）。
 			var disposeRemote = await ctx.remote.$mount(ONEBOT_SETTINGS_REMOTE);
-			var remote = ctx.get("remote." + REMOTE_NS);
+			var remote = ctx.get("remote:" + REMOTE_NS);
 			if (remote === undefined) throw new Error("onebot-settings Remote 挂载后不可用");
 
 			ctx.slots.inject("plugins.bundle.config", function () { return ctx.slots.register(

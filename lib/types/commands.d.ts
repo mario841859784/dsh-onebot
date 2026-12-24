@@ -12,7 +12,7 @@ import type { OneBotConnection } from './connection.js';
 import type { MediaRef } from './cq.js';
 import { type ChatId, type UserRole } from './chat.js';
 import type { PendingSelection, SessionSwitchOutcome, SwitchableSession } from './registry.js';
-import type { AgentDefaultModelLike, AgentPresetsLike, BridgeConfig, BridgeDeps, LlmCatalogPort, SessionPersistenceLike, SessionPreviewEvent, WorkspaceRegistryLike } from './bridge.js';
+import { type AgentDefaultModelLike, type AgentPresetsLike, type BridgeConfig, type BridgeDeps, type LlmCatalogPort, type SessionPersistenceLike, type SessionPreviewEvent, type WorkspaceRegistryLike } from './bridge.js';
 import type { TraceStage } from './trace.js';
 import { type NoticeSetting } from './notices.js';
 /** Narrow view of a live chat the command handlers may read or mutate —

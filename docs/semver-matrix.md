@@ -198,3 +198,70 @@ npx semver 3.20.0-alpha.3 3.20.0-alpha.4 3.19.0 3.21.0-0 \
 `npx semver 4.2.0-alpha.4 -r '^4.0.2'` 实测为空：宿主实链 cordis 4.2.0-alpha.4 不满足
 插件声明 `^4.0.2`（node-semver 预发布规则，严格 satisfies=false）。本轮 cordis 未扩；
 安装门是否因 cordis peer 告警/拒绝，待发版阶段（npm pack / live 安装）实链验证后定。
+
+## 0.4.0 线追加分支（0.14.0，2026-12-24 实测）
+
+### 背景
+
+宿主 dsh 0.4.0-alpha.1 下旧范围（0.3.0 分支上限 `<0.4.0-0`）不满足：semver 预发布
+排序中 `0.4.0-alpha.1` 大于 `0.4.0-0`，旧范围实测为空（即上文 0.3.0 矩阵节记录的
+`0.4.0-alpha.1=false`）；宿主 `dsh-app-boot` `evaluatePluginCompatibility` 对
+`engines.dsh` 失配且未豁免的插件会跳过整个 bundle。2026-12-24 宿主实链盘点
+（只读）：全部 `@deepseek-ai/dsh-*` = 0.4.0-alpha.1、`@deepseek-ai/cordis` =
+4.2.2-alpha.3、`@deepseek-ai/schemastery` = 3.20.2-alpha.3。
+
+0.14.0 起 `engines.dsh` 与 7 个 dsh-* peer（dsh-agent / dsh-llm / dsh-session /
+dsh-system-prompt / dsh-tools / dsh-typert-protocol / dsh-util-values）追加：
+
+```
+|| >=0.4.0-alpha.1 <0.5.0-0
+```
+
+分支下限 = 实测覆盖的 `0.4.0-alpha.1`（本轮 build/tsc/vitest 全绿），排除未实测的
+`0.4.0-alpha.0`；`<0.5.0-0` 上界挡住未来 0.5.0 线（含其一切预发布）。
+
+`@deepseek-ai/schemastery` peer 追加 `|| >=3.20.2-alpha.3 <3.21.0-0`（宿主实链
+版本；旧分支 `>=3.20.0-alpha.4 <3.21.0-0` 对 3.20.2-alpha.3 实测为 false——
+node-semver 预发布元组必须同 major.minor.patch）。
+`@deepseek-ai/cordis ^4.0.2` 未扩（沿用 0.12.0 的 D1 决策：对宿主 4.2.2-alpha.3
+严格 satisfies=false，安装门实测待发版阶段实链验证）。
+
+### 验证矩阵
+
+工具：宿主 `<server>/node_modules/semver` 的 `semver.satisfies`（宿主
+`evaluatePluginCompatibility` 传 `includePrerelease: true`；下表两种模式结论
+一致）。命令：
+
+```sh
+node -e '
+const semver = require("/vol2/@appdata/Harness/server/0.4.0-alpha.1/node_modules/semver");
+const range = ">=0.1.5-rc.1 <0.1.6-0 || >=0.1.6-alpha.1 <0.1.7-0 || >=0.1.7-alpha.1 <0.2.0-0 || >=0.2.0-rc.1 <0.3.0-0 || >=0.2.1-0 <0.3.0-0 || >=0.2.2-0 <0.2.3-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-alpha.1 <0.5.0-0";
+for (const v of ["0.3.0-alpha.1","0.3.0-rc.4","0.4.0-alpha.0","0.4.0-alpha.1",
+                 "0.4.0-beta.1","0.4.0","0.4.5","0.5.0-alpha.1"])
+  console.log(v, "=>", semver.satisfies(v, range, { includePrerelease: true }));
+'
+```
+
+| 版本 | 期望 | 实测 |
+| --- | --- | --- |
+| 0.3.0-alpha.1（旧分支回归点） | true | true |
+| 0.3.0-rc.4（旧分支回归点） | true | true |
+| 0.4.0-alpha.0 | false | false |
+| 0.4.0-alpha.1 | true | true |
+| 0.4.0-beta.1 | true | true |
+| 0.4.0 | true | true |
+| 0.4.5 | true | true |
+| 0.5.0-alpha.1 | false | false |
+
+schemastery 新范围
+`^3.18.0 || >=3.18.6-alpha.1 <3.19.0-0 || >=3.20.0-alpha.4 <3.21.0-0 || >=3.20.2-alpha.3 <3.21.0-0`：
+
+| 版本 | 期望 | 实测 |
+| --- | --- | --- |
+| 3.20.0-alpha.4 | true | true |
+| 3.20.1-alpha.1 | false | false |
+| 3.20.2-alpha.3（宿主实链） | true | true |
+| 3.20.2 | true | true |
+| 3.21.0-alpha.1 | false | false |
+
+对照：旧范围（0.3.0 分支为上限）下 `0.4.0-alpha.1` 实测为空（失配坐实）。
